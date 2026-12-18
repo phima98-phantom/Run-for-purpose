@@ -7,7 +7,8 @@ const CONFIG = {
   photo: 'philip.webp',          // portrait on Who am I
   avatar: 'philip-avatar.webp',  // round photo on the home page
   // Legal notice (Impressum) and privacy policy
-  owner: { name: 'Philip Mader', street: 'Moorbachweg 34', city: '31535 Neustadt', country: ['Germany','Deutschland','Alemania'] },
+  // street/city optional: leave empty to show only name and e-mail
+  owner: { name: 'Philip Mader', street: '', city: '', country: ['Germany','Deutschland','Alemania'] },
   email: 'info@runsforpurpose.org'  // contact e-mail for the legal notice
 };
 const RACE = new Date('2027-03-14T08:30:00+01:00');
@@ -603,13 +604,13 @@ $('#chips').addEventListener('click', e => { const b = e.target.closest('button'
 const LEGAL_UPDATED = ['18 December 2026', '18. Dezember 2026', '18 de diciembre de 2026'];
 function legalHtml(){
   const o = CONFIG.owner;
-  const adr = `<address>${esc(o.name)}<br>${esc(o.street)}<br>${esc(o.city)}<br>${esc(o.country[L])}${CONFIG.email ? `<br>${['E-mail','E-Mail','Correo electrónico'][L]}: <a href="mailto:${esc(CONFIG.email)}">${esc(CONFIG.email)}</a>` : ''}</address>`;
+  const adr = `<address>${esc(o.name)}${o.street ? `<br>${esc(o.street)}<br>${esc(o.city)}<br>${esc(o.country[L])}` : ''}${CONFIG.email ? `<br>${['E-mail','E-Mail','Correo electrónico'][L]}: <a href="mailto:${esc(CONFIG.email)}">${esc(CONFIG.email)}</a>` : ''}</address>`;
   const X = [
 // ---------- EN ----------
 `<h1 id="legal-h">Legal notice &amp; privacy</h1>
 <h2>Legal notice</h2>
-<p>Information pursuant to § 18 (1) of the German Interstate Media Treaty (MStV):</p>${adr}
-<p>Responsible for the content: ${esc(o.name)}, address as above.</p>
+<p>Contact:</p>${adr}
+<p>Responsible for the content: ${esc(o.name)}, contact as above.</p>
 <p>Runs for Purpose is a private, non-commercial project. I do not receive any money through this website. Donations are made directly on the donation page of the Fundació Esclerosi Múltiple (FEM) and go entirely to the foundation.</p>
 <h3>Liability for links</h3>
 <p>This website links to external websites, for example the donation page and social networks. I have no influence on their content; the respective provider is responsible for it. If I become aware of unlawful content, I will remove the link.</p>
@@ -628,8 +629,8 @@ function legalHtml(){
 // ---------- DE ----------
 `<h1 id="legal-h">Impressum &amp; Datenschutz</h1>
 <h2>Impressum</h2>
-<p>Angaben gemäß § 18 Abs. 1 Medienstaatsvertrag (MStV):</p>${adr}
-<p>Verantwortlich für den Inhalt: ${esc(o.name)}, Anschrift wie oben.</p>
+<p>Kontakt:</p>${adr}
+<p>Verantwortlich für den Inhalt: ${esc(o.name)}, Kontakt wie oben.</p>
 <p>Runs for Purpose ist ein privates, nicht-kommerzielles Projekt. Über diese Website erhalte ich kein Geld. Spenden erfolgen direkt auf der Spendenseite der Fundació Esclerosi Múltiple (FEM) und gehen vollständig an die Stiftung.</p>
 <h3>Haftung für Links</h3>
 <p>Diese Website verlinkt auf externe Seiten, zum Beispiel die Spendenseite und soziale Netzwerke. Auf deren Inhalte habe ich keinen Einfluss; verantwortlich ist der jeweilige Anbieter. Werden mir rechtswidrige Inhalte bekannt, entferne ich den Link.</p>
@@ -648,8 +649,8 @@ function legalHtml(){
 // ---------- ES ----------
 `<h1 id="legal-h">Aviso legal y privacidad</h1>
 <h2>Aviso legal</h2>
-<p>Información conforme al art. 18.1 del Tratado Interestatal de Medios alemán (MStV):</p>${adr}
-<p>Responsable del contenido: ${esc(o.name)}, dirección indicada arriba.</p>
+<p>Contacto:</p>${adr}
+<p>Responsable del contenido: ${esc(o.name)}, contacto indicado arriba.</p>
 <p>Runs for Purpose es un proyecto personal sin ánimo de lucro. No recibo dinero a través de esta web. Las donaciones se realizan directamente en la página de donaciones de la Fundació Esclerosi Múltiple (FEM) y van íntegramente a la fundación.</p>
 <h3>Responsabilidad por los enlaces</h3>
 <p>Esta web enlaza a sitios externos, por ejemplo la página de donaciones y redes sociales. No tengo influencia sobre su contenido; el responsable es cada proveedor. Si tengo conocimiento de contenidos ilícitos, eliminaré el enlace.</p>

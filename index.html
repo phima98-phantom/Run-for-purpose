@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Run for Purpose</title>
+<title>Runs for Purpose</title>
 <meta name="claude:search" content="A personal website and blog in English, German and Spanish for a charity marathon run for multiple sclerosis research, told as a story of human and AI collaboration. It has a landing page with a countdown and a race-bib donation tracker counted in kilometres, a blog, an explainer page about multiple sclerosis and the foundation it supports, a page showing how AI is used across training, research, building and communication and how it can be used for good, including a shared project cockpit, and an about page. Bright and sunny, in orange, Mediterranean blue and warm white, with an illustrated Barcelona beach at sunrise and a runner on the marathon route. Similar to a race diary, fundraising page or personal running blog.">
 <style>
 /* Self-hosted fonts (Big Shoulders Display, Manrope) */
@@ -66,12 +66,12 @@ nav .in{display:flex;align-items:center;gap:14px;padding:8px max(4vw,12px)}
 </style>
 <nav aria-label="Main">
  <div class="in">
-  <a class="logo" href="#home" aria-label="Run for Purpose">
+  <a class="logo" href="#home" aria-label="Runs for Purpose">
    <svg width="26" height="34" viewBox="0 0 26 34" aria-hidden="true"><path d="M5 31L16 12C19 7 16 3 13 3S7 7 10 12L21 31" fill="none" stroke="#ff6a13" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-   <span>Run for Purpose</span>
+   <span>Runs for Purpose</span>
   </a>
   <div class="links" id="links">
-   <a href="#home" data-v="home" data-t="n.home">Home</a><a href="#blog" data-v="blog" data-t="n.blog">Blog</a><a href="#ms" data-v="ms" data-t="n.ms">About MS</a><a href="#human-ai" data-v="human-ai" data-t="n.ai">Human × AI</a><a href="#about" data-v="about" data-t="n.about">Who am I</a><a class="don" href="#donate" data-t="n.don">Donate</a>
+   <a href="#home" data-v="home" data-t="n.home">Home</a><a href="#blog" data-v="blog" data-t="n.blog">Blog</a><a href="#ms" data-v="ms" data-t="n.ms">About MS</a><a href="#fem" data-v="fem" data-t="n.fem">Partner</a><a href="#human-ai" data-v="human-ai" data-t="n.ai">Human × AI</a><a href="#about" data-v="about" data-t="n.about">Who am I</a><a class="don" href="#donate" data-t="n.don">Donate</a>
   </div>
   <div class="lang" id="lang" role="group" aria-label="Language">
    <button type="button" data-l="en">EN</button><button type="button" data-l="de">DE</button><button type="button" data-l="es">ES</button>
@@ -110,8 +110,8 @@ nav .in{display:flex;align-items:center;gap:14px;padding:8px max(4vw,12px)}
 <header class="hero">
  <div class="wrap top">
   <div>
-   <h1>Run for Purpose</h1>
-   <p class="sub" data-t="h.sub">42.195 km through Barcelona for multiple sclerosis research. One runner, AI as a companion, and 15 weeks to tell the story.</p>
+   <h1>Runs for Purpose</h1>
+   <p class="sub" data-t="h.sub">I'm running the Barcelona Marathon on 14 March 2027, and I've decided to make those 42.195 km count: as a charity run for multiple sclerosis research. One runner, AI as a companion, and 15 weeks to tell the story.</p>
    <div class="ctas"><a class="btn or" href="#donate" data-t="h.c1">Support the run</a><a class="btn ghost" href="#blog" data-t="h.c2">Read the blog</a></div>
   </div>
   <div class="count">
@@ -200,6 +200,39 @@ nav .in{display:flex;align-items:center;gap:14px;padding:8px max(4vw,12px)}
 </header>
 
 <style>
+.camp .wrap{max-width:1240px}
+.camp h2{font-size:clamp(44px,6vw,72px)}
+.camp .eyebrow{font-weight:800;color:var(--ord);text-transform:uppercase;letter-spacing:.08em;font-size:13px;margin-bottom:10px}
+.camp .intro{font-size:clamp(18px,1.7vw,21px);font-weight:500;color:#3d2c26;max-width:62ch;margin-top:14px}
+.pcards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin:32px 0 28px}
+.pcard{background:#fff;border-radius:26px;overflow:hidden;display:flex;flex-direction:column;text-decoration:none;color:var(--ink);box-shadow:0 14px 34px -26px rgba(120,50,10,.5)}
+.pcard svg{display:block;width:100%;height:auto}
+.pcard .bd{padding:18px 22px 22px;display:flex;flex-direction:column;gap:8px;flex:1}
+.pcard .num{font:800 15px Manrope,sans-serif;color:var(--ord);letter-spacing:.06em}
+.pcard h3{font-size:30px}
+.pcard p{margin:0;color:var(--mute);font-size:15px;flex:1}
+.pcard .more{padding:6px 0 0}
+a.pcard:hover h3{color:var(--ord)}
+@media(max-width:1000px){.pcards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.pcards{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band camp" aria-labelledby="camp-h">
+ <div class="wrap">
+  <p class="eyebrow" data-t="cp.e">The campaign</p>
+  <h2 id="camp-h" data-t="cp.h">What Runs for Purpose is</h2>
+  <p class="intro" data-t="cp.p">Hi, nice to have you here! On 14 March 2027 I'm running the Zurich Marató Barcelona, and I'd love for those 42.195 km to do some good. Together with the Fundació Esclerosi Múltiple (FEM), I'm turning my marathon into a charity run for people living with MS. My personal reason is simple: MS has been part of my family's life for as long as I can remember, and I want to be strong for the people around me who live with it.</p>
+  <div class="pcards">
+   <a class="pcard" href="#race"><svg viewBox="0 0 400 150" aria-hidden="true"><rect width="400" height="150" fill="#ff6a13"/><circle cx="320" cy="56" r="30" fill="#ffc37a"/><path d="M-10 124C80 80 160 140 250 104S350 70 410 86" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-dasharray="1 15"/><path d="M332 70V112" stroke="#1d1515" stroke-width="5" stroke-linecap="round"/><path d="M334 72H362L354 82L362 92H334Z" fill="#fff"/><text x="34" y="70" fill="#fff" style="font:900 46px 'Big Shoulders Display',Impact,sans-serif">42,195</text></svg><div class="bd"><span class="num">01</span><h3 data-t="pc1.h">The run</h3><p data-t="pc1.p">42.195 km through Barcelona on 14 March 2027. A personal goal I set myself, and 15 weeks of training documented on the way.</p><span class="more" data-t="pc1.m">Race day →</span></div></a>
+   <a class="pcard" href="#about"><svg viewBox="0 0 400 150" aria-hidden="true"><rect width="400" height="150" fill="#fdeee0"/><circle cx="200" cy="170" r="104" fill="#ffc37a"/><path d="M168 132L208 60C218 42 206 26 196 26S174 42 184 60L224 132" fill="none" stroke="#ff6a13" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/><circle cx="96" cy="48" r="6" fill="#ff6a13"/><circle cx="312" cy="40" r="5" fill="#0b5cad"/><circle cx="328" cy="92" r="4" fill="#ff6a13"/></svg><div class="bd"><span class="num">02</span><h3 data-t="pc2.h">Why a charity run</h3><p data-t="pc2.p">The marathon was my goal, and I realised these kilometres could mean more. MS has been part of my family's story for as long as I can remember, and I want to help make a disease visible that too often stays invisible.</p><span class="more" data-t="pc2.m">Why I run →</span></div></a>
+   <a class="pcard" href="#fem"><svg viewBox="0 0 400 150" aria-hidden="true"><rect width="400" height="150" fill="#0b5cad"/><circle cx="168" cy="78" r="46" fill="none" stroke="#fff" stroke-width="10"/><circle cx="232" cy="78" r="46" fill="#ff6a13" fill-opacity=".25" stroke="#ff6a13" stroke-width="10"/><path d="M200 96C186 86 182 78 182 72C182 64 188 60 194 60C197 60 199 62 200 64C201 62 203 60 206 60C212 60 218 64 218 72C218 78 214 86 200 96Z" fill="#fff"/></svg><div class="bd"><span class="num">03</span><h3 data-t="pc3.h">The partner</h3><p data-t="pc3.p">I'm running together with the Fundació Esclerosi Múltiple (FEM) in Barcelona. Every donation goes directly to them, for research and for people living with MS.</p><span class="more" data-t="pc3.m">About the FEM →</span></div></a>
+   <a class="pcard" href="#donate"><svg viewBox="0 0 400 150" aria-hidden="true"><rect width="400" height="150" fill="#ffc37a"/><g><rect x="34" y="92" width="6" height="22" rx="2" fill="#1d1515" fill-opacity="1"/><rect x="42" y="92" width="6" height="22" rx="2" fill="#1d1515" fill-opacity="1"/><rect x="50" y="92" width="6" height="22" rx="2" fill="#1d1515" fill-opacity="1"/><rect x="58" y="92" width="6" height="22" rx="2" fill="#1d1515" fill-opacity="1"/><rect x="66" y="92" width="6" height="22" rx="2" fill="#1d1515" fill-opacity="1"/><rect x="74" y="92" width="6" height="22" rx="2" fill="#1d1515" fill-opacity="1"/><rect x="82" y="92" width="6" height="22" rx="2" fill="#1d1515" fill-opacity="1"/><rect x="90" y="92" width="6" height="22" rx="2" fill="#1d1515" fill-opacity="1"/><rect x="98" y="92" width="6" height="22" rx="2" fill="#1d1515" fill-opacity="1"/><rect x="106" y="92" width="6" height="22" rx="2" fill="#fff" fill-opacity="0.6"/><rect x="114" y="92" width="6" height="22" rx="2" fill="#fff" fill-opacity="0.6"/><rect x="122" y="92" width="6" height="22" rx="2" fill="#fff" fill-opacity="0.6"/><rect x="130" y="92" width="6" height="22" rx="2" fill="#fff" fill-opacity="0.6"/><rect x="138" y="92" width="6" height="22" rx="2" fill="#fff" fill-opacity="0.6"/><rect x="146" y="92" width="6" height="22" rx="2" fill="#fff" fill-opacity="0.6"/><rect x="154" y="92" width="6" height="22" rx="2" fill="#fff" fill-opacity="0.6"/><rect x="162" y="92" width="6" height="22" rx="2" fill="#fff" fill-opacity="0.6"/><rect x="170" y="92" width="6" height="22" rx="2" fill="#fff" fill-opacity="0.6"/><rect x="178" y="92" width="6" height="22" rx="2" fill="#fff" fill-opacity="0.6"/><rect x="186" y="92" width="6" height="22" rx="2" fill="#fff" fill-opacity="0.6"/><rect x="194" y="92" width="6" height="22" rx="2" fill="#fff" fill-opacity="0.6"/><rect x="202" y="92" width="6" height="22" rx="2" fill="#fff" fill-opacity="0.6"/><rect x="210" y="92" width="6" height="22" rx="2" fill="#fff" fill-opacity="0.6"/><rect x="218" y="92" width="6" height="22" rx="2" fill="#fff" fill-opacity="0.6"/><rect x="226" y="92" width="6" height="22" rx="2" fill="#fff" fill-opacity="0.6"/><rect x="234" y="92" width="6" height="22" rx="2" fill="#fff" fill-opacity="0.6"/><rect x="242" y="92" width="6" height="22" rx="2" fill="#fff" fill-opacity="0.6"/><rect x="250" y="92" width="6" height="22" rx="2" fill="#fff" fill-opacity="0.6"/><rect x="258" y="92" width="6" height="22" rx="2" fill="#fff" fill-opacity="0.6"/><rect x="266" y="92" width="6" height="22" rx="2" fill="#fff" fill-opacity="0.6"/><rect x="274" y="92" width="6" height="22" rx="2" fill="#fff" fill-opacity="0.6"/><rect x="282" y="92" width="6" height="22" rx="2" fill="#fff" fill-opacity="0.6"/><rect x="290" y="92" width="6" height="22" rx="2" fill="#fff" fill-opacity="0.6"/><rect x="298" y="92" width="6" height="22" rx="2" fill="#fff" fill-opacity="0.6"/><rect x="306" y="92" width="6" height="22" rx="2" fill="#fff" fill-opacity="0.6"/><rect x="314" y="92" width="6" height="22" rx="2" fill="#fff" fill-opacity="0.6"/><rect x="322" y="92" width="6" height="22" rx="2" fill="#fff" fill-opacity="0.6"/><rect x="330" y="92" width="6" height="22" rx="2" fill="#fff" fill-opacity="0.6"/><rect x="338" y="92" width="6" height="22" rx="2" fill="#fff" fill-opacity="0.6"/><rect x="346" y="92" width="6" height="22" rx="2" fill="#fff" fill-opacity="0.6"/><rect x="354" y="92" width="6" height="22" rx="2" fill="#fff" fill-opacity="0.6"/><rect x="362" y="92" width="6" height="22" rx="2" fill="#fff" fill-opacity="0.6"/></g><circle cx="300" cy="52" r="30" fill="#ff6a13"/><text x="300" y="64" text-anchor="middle" fill="#fff" style="font:900 34px 'Big Shoulders Display',Impact,sans-serif">€</text><text x="34" y="70" fill="#1d1515" style="font:800 22px 'Big Shoulders Display',Impact,sans-serif">50 € = 1 km</text></svg><div class="bd"><span class="num">04</span><h3 data-t="pc4.h">How you can help</h3><p data-t="pc4.p">Donate any amount, from €1. €50 covers one kilometre, and my goal is all 42: €2,110. Or simply share the page with someone who might want to join in.</p><span class="more" data-t="pc4.m">Donate →</span></div></a>
+  </div>
+  <div class="ctas"><a class="btn or donate-btn" href="#donate" aria-disabled="true"></a><a class="btn ghost" href="#blog" data-t="h.c2">Read the blog</a></div>
+ </div>
+</section>
+
+
+<style>
 .hi{background:var(--sand)}
 .hi .wrap{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
 .hi .lead{font-size:clamp(19px,1.8vw,22px);font-weight:600;line-height:1.5;color:var(--ink);margin-top:14px;max-width:62ch}
@@ -221,7 +254,7 @@ nav .in{display:flex;align-items:center;gap:14px;padding:8px max(4vw,12px)}
   <div class="avatar ph" aria-hidden="true">P</div>
   <div>
    <h2 id="hi-h" data-t="hi.h">Hi, I'm Philip</h2>
-   <p class="lead" data-t="hi.p">I run for a reason. MS has been part of my family's life for as long as I can remember, and somewhere on the long runs I realised that I want to be strong for the people around me who are struggling. That is my purpose. Everything else I bring is what makes this run possible.</p>
+   <p class="lead" data-t="hi.p">I'm the person behind Runs for Purpose: a consultant by profession, a runner out of passion, and at home in more than one country. I like goals that feel a little too big at first, and then I take them on step by step, kilometre by kilometre. A few things about me:</p>
    <div class="facets">
     <div><h3 data-t="hf1.h">At work</h3><p data-t="hf1.p">Strategy consultant for data and AI transformation. I help organisations put AI to work, and that is where the idea comes from to run this project AI-native.</p></div>
     <div><h3 data-t="hf2.h">On the road</h3><p data-t="hf2.p">For two years I have set myself races as personal strategic goals. Long runs taught me patience, and that growth starts outside the comfort zone.</p></div>
@@ -230,6 +263,117 @@ nav .in{display:flex;align-items:center;gap:14px;padding:8px max(4vw,12px)}
    <p class="lede k" data-t="hi.k">Run with me: donate, share, or simply follow along.</p>
    <a class="more" href="#about" data-t="hi.m">My story and why I run →</a>
   </div>
+ </div>
+</section>
+
+<style>
+.race .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:start}
+.race .eyebrow{font-weight:800;color:var(--ord);text-transform:uppercase;letter-spacing:.08em;font-size:13px;margin-bottom:10px}
+.race h2{font-size:clamp(44px,6vw,72px)}
+.rfacts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:22px}
+.rfacts div{background:var(--sand);border-radius:20px;padding:16px 18px}
+.rfacts strong{display:block;font:900 clamp(34px,4vw,46px)/1 "Big Shoulders Display",Impact,sans-serif;color:var(--ink)}
+.rfacts span{font-size:14px;color:var(--mute);font-weight:600}
+.rroad{background:linear-gradient(160deg,#fff4e8 0%,#ffd9b3 70%,#ffc08a 100%);color:var(--ink);border-radius:28px;padding:clamp(22px,3vw,34px);box-shadow:0 18px 40px -26px rgba(120,50,10,.45)}
+.rroad h3{font-size:clamp(30px,3.6vw,40px);margin-bottom:14px}
+.rroad .stops{position:relative;margin:0 0 10px}
+.rroad .stop:not(.goal)::after{content:"";position:absolute;left:11px;top:44px;bottom:-16px;border-left:5px dotted var(--or)}
+.rroad .stop{position:relative;display:grid;grid-template-columns:30px 84px minmax(0,1fr);gap:14px;padding:14px 0;align-items:start}
+.rroad .stop i{width:26px;height:26px;border-radius:50%;background:#fff;border:4px solid var(--ink);margin-top:2px;z-index:1}
+.rroad .stop.goal i{background:var(--or)}
+.rroad .stop b{font:900 30px/1 "Big Shoulders Display",Impact,sans-serif;color:var(--ink)}
+.rroad .stop b small{display:block;font:700 13px Manrope,sans-serif;color:var(--mute);margin-top:4px}
+.rroad .stop.goal b{color:var(--ord)}
+.rroad .stop h4{margin:0 0 4px;font-size:17px}
+.rroad .stop p{margin:0;color:#4d3d36;font-size:15px}
+.rroad .more{color:var(--ord)}
+@media(max-width:480px){.rroad .stop{grid-template-columns:30px minmax(0,1fr)}.rroad .stop b{grid-column:2}.rroad .stop>div{grid-column:2}}
+@media(max-width:860px){.race .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band race" id="race" aria-labelledby="race-h">
+ <div class="wrap">
+  <div>
+   <p class="eyebrow" data-t="rc.e">Race day</p>
+   <h2 id="race-h">Zurich Marató Barcelona</h2>
+   <p class="lede" data-t="rc.p">On 14 March 2027 I'll run the Barcelona Marathon: 42.195 km on a flat, fast course from the modernist avenues of the Eixample to the seafront. One of the biggest marathons in Europe, and the race I've chosen to make count for more.</p>
+   <div class="rfacts">
+    <div><strong data-t="rf1.n">14.03.2027</strong><span data-t="rf1.t">Sunday, 8:30 start on Passeig de Gràcia</span></div>
+    <div><strong data-t="rf2.n">42.195 km</strong><span data-t="rf2.t">through the heart of Barcelona</span></div>
+    <div><strong>Top 4</strong><span data-t="rf3.t">among Europe's marathons</span></div>
+    <div><strong data-t="rf4.n">32,000</strong><span data-t="rf4.t">runners at the 2026 record edition</span></div>
+   </div>
+   <a class="more" href="https://zurichmaratobarcelona.es/en" target="_blank" rel="noopener" data-t="rc.l">Official race website →</a>
+  </div>
+  <div class="rroad">
+   <h3 data-t="rr.h">Road to the start line</h3>
+   <div class="stops"><div class="stop"><i></i><b data-t="rr1.d">20.12.<small>2026</small></b><div><h4 data-t="rr1.h">10K at “Mou-te per l'esclerosi múltiple”</h4><p data-t="rr1.p">The FEM's charity run at the Circuit de Barcelona-Catalunya in Montmeló. The kick-off of my campaign.</p></div></div>
+   <div class="stop"><i></i><b data-t="rr2.d">15 <small>weeks</small></b><div><h4 data-t="rr2.h">Training block</h4><p data-t="rr2.p">Long runs, intervals and recovery, documented on the blog.</p></div></div>
+   <div class="stop goal"><i></i><b data-t="rr3.d">14.03.<small>2027</small></b><div><h4 data-t="rr3.h">Zurich Marató Barcelona</h4><p data-t="rr3.p">42.195 km for MS. Every kilometre counts.</p></div></div>
+   </div>
+   <a class="more" href="#fem" data-t="rr.l">Meet my partner, the FEM →</a>
+  </div>
+ </div>
+</section>
+
+
+<style>
+.ms .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.ms .btn{margin-top:8px}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 28px;margin:0 0 18px}
+.facts strong{display:block;font:900 clamp(48px,6vw,68px)/1 "Big Shoulders Display",Impact,sans-serif;color:var(--or)}
+.facts span{font-size:15px;color:var(--mute);font-weight:500}
+.src{font-size:13px;color:var(--mute)}
+.field{background:var(--ink);border-radius:28px;padding:clamp(18px,3vw,30px)}
+.dots{display:grid;grid-template-columns:repeat(40,minmax(0,1fr));gap:3px}
+.dots i{aspect-ratio:1;border-radius:50%;background:#4a3a36;transition:background .4s}
+.dots i.o{background:var(--or)}
+.sym{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.sym button{min-height:44px;padding:0 16px;border-radius:999px;border:2px solid #4a3a36;background:transparent;color:#fff;font:600 15px Manrope,sans-serif;cursor:pointer}
+.sym button[aria-pressed=true]{background:var(--or);border-color:var(--or);color:var(--ink)}
+.field p{color:#cdbfb8;font-size:14px;margin:14px 0 0}
+@media(max-width:860px){.ms .wrap{grid-template-columns:minmax(0,1fr)}.dots{gap:2px}}
+</style>
+<section class="band ms" aria-labelledby="ms-h">
+ <div class="wrap">
+  <div>
+   <h2 id="ms-h" data-t="ms.h">The disease with a thousand faces</h2>
+   <p class="lede" data-t="ms.p1">Multiple sclerosis is a chronic disease in which the immune system attacks the brain and spinal cord. It looks different in every person, and many of its symptoms are invisible. Its cause is still not fully understood, and its effects range from mild to life-changing. MS is part of my family's story, and it deserves far more attention than it gets.</p>
+   <a class="btn or" href="#ms" data-t="ms.more">Learn about MS and the FEM</a>
+  </div>
+  <div>
+   <div class="facts">
+    <div><strong data-t="f1.n">2.8 M</strong><span data-t="f1.t">people live with MS worldwide</span></div>
+    <div><strong>32</strong><span data-t="f2.t">average age at diagnosis</span></div>
+    <div><strong data-t="f3.n">2×</strong><span data-t="f3.t">as many women as men are affected</span></div>
+    <div><strong data-t="f4.n">55,000+</strong><span data-t="f4.t">people with MS in Spain</span></div>
+   </div>
+   <p class="src" data-t="ms.src">Sources: MS International Federation, Atlas of MS, 3rd edition (2020); Sociedad Española de Neurología; Esclerosis Múltiple España.</p>
+  </div>
+ </div>
+</section>
+
+<style>
+.femt{background:var(--sand)}
+.femt .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.femt h2{font-size:clamp(40px,5.5vw,64px)}
+.femt ul{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.femt li{background:#fff;border-radius:20px;padding:16px 20px}
+.femt li b{display:block;font:800 24px/1.1 "Big Shoulders Display",Impact,sans-serif;color:var(--ord);margin-bottom:4px}
+.femt li span{color:#4d3d36;font-size:15px}
+@media(max-width:860px){.femt .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band femt" aria-labelledby="femt-h">
+ <div class="wrap">
+  <div>
+   <h2 id="femt-h" data-t="ft.h">Together with the FEM</h2>
+   <p class="lede" data-t="ft.p">The Fundació Esclerosi Múltiple has worked with MS in Barcelona since 1989. It funds research, runs neurorehabilitation centres across Catalonia and backs people who turn their own sporting challenge into support, just like this marathon.</p>
+   <a class="btn" href="#fem" data-t="ft.b" style="margin-top:8px">Meet my partner</a>
+  </div>
+  <ul>
+   <li><b data-t="fl1.h">Research</b><span data-t="fl1.p">Co-founder of the Cemcat, the MS Centre of Catalonia at Vall d'Hebron.</span></li>
+   <li><b data-t="fl2.h">Treatment and care</b><span data-t="fl2.p">Neurorehabilitation, psychological and social support for people with MS and their families.</span></li>
+   <li><b data-t="fl3.h">Awareness</b><span data-t="fl3.p">Webinars, campaigns and charity events that make MS visible.</span></li>
+  </ul>
  </div>
 </section>
 
@@ -259,7 +403,7 @@ nav .in{display:flex;align-items:center;gap:14px;padding:8px max(4vw,12px)}
  <div class="wrap">
   <div class="bib" aria-hidden="true">
    <i style="top:58px;left:10px"></i><i style="top:58px;right:10px"></i><i style="bottom:10px;left:10px"></i><i style="bottom:10px;right:10px"></i>
-   <div class="t"><span>Run for Purpose</span><span>BCN 2027</span></div>
+   <div class="t"><span>Runs for Purpose</span><span>BCN 2027</span></div>
    <div class="n">42<small> km</small></div>
    <div class="c" data-t="bib.c">€50 each · €2,110 for MS research</div>
   </div>
@@ -333,41 +477,7 @@ a.post:hover h3{color:var(--ord)}
  </div>
 </section>
 
-<style>
-.ms .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
-.ms .btn{margin-top:8px}
-.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 28px;margin:0 0 18px}
-.facts strong{display:block;font:900 clamp(48px,6vw,68px)/1 "Big Shoulders Display",Impact,sans-serif;color:var(--or)}
-.facts span{font-size:15px;color:var(--mute);font-weight:500}
-.src{font-size:13px;color:var(--mute)}
-.field{background:var(--ink);border-radius:28px;padding:clamp(18px,3vw,30px)}
-.dots{display:grid;grid-template-columns:repeat(40,minmax(0,1fr));gap:3px}
-.dots i{aspect-ratio:1;border-radius:50%;background:#4a3a36;transition:background .4s}
-.dots i.o{background:var(--or)}
-.sym{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
-.sym button{min-height:44px;padding:0 16px;border-radius:999px;border:2px solid #4a3a36;background:transparent;color:#fff;font:600 15px Manrope,sans-serif;cursor:pointer}
-.sym button[aria-pressed=true]{background:var(--or);border-color:var(--or);color:var(--ink)}
-.field p{color:#cdbfb8;font-size:14px;margin:14px 0 0}
-@media(max-width:860px){.ms .wrap{grid-template-columns:minmax(0,1fr)}.dots{gap:2px}}
-</style>
-<section class="band ms" aria-labelledby="ms-h">
- <div class="wrap">
-  <div>
-   <h2 id="ms-h" data-t="ms.h">The disease with a thousand faces</h2>
-   <p class="lede" data-t="ms.p1">Multiple sclerosis is a chronic disease in which the immune system attacks the brain and spinal cord. It looks different in every person, and many of its symptoms are invisible. Its cause is still not fully understood, and its effects range from mild to life-changing. MS is part of my family's story, and it deserves far more attention than it gets.</p>
-   <a class="btn or" href="#ms" data-t="ms.more">Learn about MS and the FEM</a>
-  </div>
-  <div>
-   <div class="facts">
-    <div><strong data-t="f1.n">2.8 M</strong><span data-t="f1.t">people live with MS worldwide</span></div>
-    <div><strong>32</strong><span data-t="f2.t">average age at diagnosis</span></div>
-    <div><strong data-t="f3.n">2×</strong><span data-t="f3.t">as many women as men are affected</span></div>
-    <div><strong data-t="f4.n">55,000+</strong><span data-t="f4.t">people with MS in Spain</span></div>
-   </div>
-   <p class="src" data-t="ms.src">Sources: MS International Federation, Atlas of MS, 3rd edition (2020); Sociedad Española de Neurología; Esclerosis Múltiple España.</p>
-  </div>
- </div>
-</section>
+
 
 <style>
 .cta{background:var(--sea);color:#fff}
@@ -553,9 +663,9 @@ a.post:hover h3{color:var(--ord)}
   </div>
   <div class="mine">
    <h3 data-t="mi.h">My run, their work</h3>
-   <p data-t="mi.p">Together with the FEM I'm setting up a personal fundraising page. My goal is €2,110, €50 for every kilometre of the marathon, and I've asked for the money to go to MS research. Every donation goes directly to the FEM; I never touch the money.</p>
+   <p data-t="mi.p">The FEM and I are doing this campaign together. My goal is €2,110, €50 for every kilometre of the marathon, for MS research. Every donation goes directly to the FEM; I never touch the money.</p>
    <div class="ctas"><a class="btn" href="#donate" data-t="h.c1">Support the run</a></div>
-   <a class="more" href="#post-why-i-run" data-t="mi.b">Why I'm doing this: read the first post →</a>
+   <a class="more" href="#fem" data-t="mi.f">More about my partnership with the FEM →</a><br><a class="more" href="#post-why-i-run" data-t="mi.b">Why I'm doing this: read the first post →</a>
   </div>
  </div>
  <div class="wrap">
@@ -635,6 +745,48 @@ a.post:hover h3{color:var(--ord)}
    <text x="110" y="30" text-anchor="middle" fill="#fff" style="font:800 28px 'Big Shoulders Display',Impact,sans-serif" data-t="r.h">Human</text>
    <text x="300" y="30" text-anchor="middle" fill="#ffc37a" style="font:800 28px 'Big Shoulders Display',Impact,sans-serif" data-t="r.a">AI</text>
   </svg>
+ </div>
+</section>
+
+<style>
+.good{background:var(--or)}
+.good .top2{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:start}
+.good .lede{color:#2a1a12;font-size:18px;font-weight:500}
+.good .lede.k{color:var(--ink);font-weight:800}
+.good h2{font-size:clamp(44px,6.5vw,76px);font-weight:900}
+.rules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.rules div{background:#fff;border-radius:20px;padding:18px 20px}
+.rules h3{font-size:26px;margin-bottom:4px}
+.rules p{margin:0;color:var(--mute);font-size:15px}
+.start{margin-top:clamp(32px,5vw,56px);background:var(--ink);color:#fff;border-radius:28px;padding:clamp(22px,3vw,36px)}
+.start h3{font-size:clamp(32px,4vw,44px);margin-bottom:18px}
+.stp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.stp div{border-top:3px solid var(--or);padding-top:12px}
+.stp b{display:block;font:800 22px/1.15 "Big Shoulders Display",Impact,sans-serif;color:var(--sun);margin-bottom:6px}
+.stp p{margin:0;color:#d9cfc8;font-size:15px}
+.start .more{color:var(--sun);margin-top:14px}
+@media(max-width:900px){.good .top2{grid-template-columns:minmax(0,1fr)}.stp{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.rules,.stp{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band good" aria-labelledby="good-h">
+ <div class="wrap">
+  <div class="top2">
+   <div>
+    <h2 id="good-h" data-t="gd.h">AI for good, starting with one runner</h2>
+    <p class="lede" data-t="gd.p1">This project is also a test: can one person, with AI as a companion, run a charity campaign that would normally take a small team? So far the answer is yes. Research, a partnership pitch in Spanish, a website in three languages, a race shirt design and a training app, all alongside work and training.</p>
+    <p class="lede" data-t="gd.p2">I believe that human and AI working together can do real good for society: for charities, for research and for social projects, as long as it is used with care. That is what I want to show here.</p>
+    <p class="lede k" data-t="gd.k">And I hope it inspires you to start something of your own.</p>
+   </div>
+   <div>
+    <h3 style="font-size:30px;margin-bottom:14px" data-t="gd.rh">How I use it responsibly</h3>
+    <div class="rules">
+     <div><h3 data-t="gr1.h">I decide</h3><p data-t="gr1.p">AI proposes, I choose. Nothing goes out without my review.</p></div>
+     <div><h3 data-t="gr2.h">Facts with sources</h3><p data-t="gr2.p">Every number about MS is checked against a named source.</p></div>
+     <div><h3 data-t="gr3.h">Open about AI</h3><p data-t="gr3.p">I say openly where AI helped, like on this page.</p></div>
+     <div><h3 data-t="gr4.h">Personal stays personal</h3><p data-t="gr4.p">My family's story is told my way, with only what I want to share.</p></div>
+    </div>
+   </div>
+  </div>
  </div>
 </section>
 
@@ -728,57 +880,7 @@ a.post:hover h3{color:var(--ord)}
  </div>
 </section>
 
-<style>
-.good{background:var(--or)}
-.good .top2{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:start}
-.good .lede{color:#2a1a12;font-size:18px;font-weight:500}
-.good .lede.k{color:var(--ink);font-weight:800}
-.good h2{font-size:clamp(44px,6.5vw,76px);font-weight:900}
-.rules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.rules div{background:#fff;border-radius:20px;padding:18px 20px}
-.rules h3{font-size:26px;margin-bottom:4px}
-.rules p{margin:0;color:var(--mute);font-size:15px}
-.start{margin-top:clamp(32px,5vw,56px);background:var(--ink);color:#fff;border-radius:28px;padding:clamp(22px,3vw,36px)}
-.start h3{font-size:clamp(32px,4vw,44px);margin-bottom:18px}
-.stp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
-.stp div{border-top:3px solid var(--or);padding-top:12px}
-.stp b{display:block;font:800 22px/1.15 "Big Shoulders Display",Impact,sans-serif;color:var(--sun);margin-bottom:6px}
-.stp p{margin:0;color:#d9cfc8;font-size:15px}
-.start .more{color:var(--sun);margin-top:14px}
-@media(max-width:900px){.good .top2{grid-template-columns:minmax(0,1fr)}.stp{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:560px){.rules,.stp{grid-template-columns:minmax(0,1fr)}}
-</style>
-<section class="band good" aria-labelledby="good-h">
- <div class="wrap">
-  <div class="top2">
-   <div>
-    <h2 id="good-h" data-t="gd.h">AI for good, starting with one runner</h2>
-    <p class="lede" data-t="gd.p1">This project is also a test: can one person, with AI as a companion, run a charity campaign that would normally take a small team? So far the answer is yes. Research, a partnership pitch in Spanish, a website in three languages, a race shirt design and a training app, all alongside work and training.</p>
-    <p class="lede" data-t="gd.p2">I believe that human and AI working together can do real good for society: for charities, for research and for social projects, as long as it is used with care. That is what I want to show here.</p>
-    <p class="lede k" data-t="gd.k">And I hope it inspires you to start something of your own.</p>
-   </div>
-   <div>
-    <h3 style="font-size:30px;margin-bottom:14px" data-t="gd.rh">How I use it responsibly</h3>
-    <div class="rules">
-     <div><h3 data-t="gr1.h">I decide</h3><p data-t="gr1.p">AI proposes, I choose. Nothing goes out without my review.</p></div>
-     <div><h3 data-t="gr2.h">Facts with sources</h3><p data-t="gr2.p">Every number about MS is checked against a named source.</p></div>
-     <div><h3 data-t="gr3.h">Open about AI</h3><p data-t="gr3.p">I say openly where AI helped, like on this page.</p></div>
-     <div><h3 data-t="gr4.h">Personal stays personal</h3><p data-t="gr4.p">My family's story is told my way, with only what I want to share.</p></div>
-    </div>
-   </div>
-  </div>
-  <div class="start">
-   <h3 data-t="gs.h">Planning something similar? Here's how I'd start</h3>
-   <div class="stp">
-    <div><b data-t="gs1.h">Pick a cause close to you</b><p data-t="gs1.p">The why carries you through the hard weeks.</p></div>
-    <div><b data-t="gs2.h">Write the context down once</b><p data-t="gs2.p">Your goal, your red lines, your tone. Every later step builds on it.</p></div>
-    <div><b data-t="gs3.h">Let AI research and draft, then decide</b><p data-t="gs3.p">Use it to go wider and faster, not to think less.</p></div>
-    <div><b data-t="gs4.h">Share what you learn</b><p data-t="gs4.p">The next project gets easier for everyone.</p></div>
-   </div>
-   <a class="more" href="#blog" data-t="gs.m">Follow the whole journey on the blog →</a>
-  </div>
- </div>
-</section>
+
 
 <style>
 .road{background:var(--sand)}
@@ -805,8 +907,23 @@ a.post:hover h3{color:var(--ord)}
   <div class="miles">
    <div class="mile"><strong data-t="m1.d">20 Dec</strong><h3 data-t="m1.h">Kick-off 10K</h3><p data-t="m1.p">“Mou-te per l'esclerosi múltiple”, the FEM's own run at Circuit de Barcelona-Catalunya.</p></div>
    <div class="mile"><strong data-t="m2.d">January</strong><h3 data-t="m2.h">Donation page live</h3><p data-t="m2.p">Personal page with the FEM, link and QR code here and on my shirt.</p></div>
-   <div class="mile"><strong data-t="m3.d">February</strong><h3 data-t="m3.h">The shirt arrives</h3><p data-t="m3.p">“Run for Purpose” race shirt, tested on long runs.</p></div>
+   <div class="mile"><strong data-t="m3.d">February</strong><h3 data-t="m3.h">The shirt arrives</h3><p data-t="m3.p">“Runs for Purpose” race shirt, tested on long runs.</p></div>
    <div class="mile"><strong data-t="m4.d">14 March</strong><h3 data-t="m4.h">Race day</h3><p data-t="m4.p">8:30 start on Passeig de Gràcia. 42.195 km, and hopefully 42 km funded.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band good" aria-label="Start your own">
+ <div class="wrap">
+  <div class="start" style="margin-top:0">
+   <h3 data-t="gs.h">Planning something similar? Here's how I'd start</h3>
+   <div class="stp">
+    <div><b data-t="gs1.h">Pick a cause close to you</b><p data-t="gs1.p">The why carries you through the hard weeks.</p></div>
+    <div><b data-t="gs2.h">Write the context down once</b><p data-t="gs2.p">Your goal, your red lines, your tone. Every later step builds on it.</p></div>
+    <div><b data-t="gs3.h">Let AI research and draft, then decide</b><p data-t="gs3.p">Use it to go wider and faster, not to think less.</p></div>
+    <div><b data-t="gs4.h">Share what you learn</b><p data-t="gs4.p">The next project gets easier for everyone.</p></div>
+   </div>
+   <a class="more" href="#blog" data-t="gs.m">Follow the whole journey on the blog →</a>
   </div>
  </div>
 </section>
@@ -929,6 +1046,64 @@ footer{padding:28px max(5vw,16px);font-size:14px;color:var(--mute);display:flex;
 #reader .body h3{font-size:32px;margin:34px 0 10px}
 #reader .art{width:100%;height:auto;border-radius:24px;margin-bottom:28px;display:block}
 </style>
+<!-- ================= FEM ================= -->
+<main id="v-fem" data-view="fem" hidden>
+<style>
+.femhero{background:linear-gradient(#fff4e8,#ffd9b3)}
+.femhero h1{font-size:clamp(56px,9vw,112px);font-weight:900;line-height:.92}
+.femhero .lede{font-size:18px;max-width:60ch;color:#3d2c26}
+.femhero .eyebrow{font-weight:800;color:var(--ord);text-transform:uppercase;letter-spacing:.08em;font-size:13px;margin-bottom:12px}
+.pillars{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:26px}
+.pillars div{background:var(--sand);border-radius:24px;padding:22px 24px}
+.pillars h3{font-size:32px;color:var(--ord);margin-bottom:8px}
+.pillars p{margin:0;color:#4d3d36}
+.why ol{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:14px;counter-reset:w}
+.why li{counter-increment:w;display:grid;grid-template-columns:56px minmax(0,1fr);gap:14px;align-items:start;background:#fff;border-radius:20px;padding:16px 18px}
+.why li::before{content:counter(w);font:900 40px/1 "Big Shoulders Display",Impact,sans-serif;color:var(--or)}
+.why li h3{font-size:24px;margin-bottom:4px}
+.why li p{margin:0;color:var(--mute)}
+@media(max-width:760px){.pillars{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band femhero" aria-labelledby="femp-h">
+ <div class="wrap">
+  <p class="eyebrow" data-t="fp.e">My partner</p>
+  <h1 id="femp-h">Fundació Esclerosi Múltiple</h1>
+  <p class="lede" data-t="fp.p">I'm not running alone. The Fundació Esclerosi Múltiple (FEM) in Barcelona and I are doing this campaign together: they bring more than 35 years of experience with MS, I bring 42.195 km and a story worth sharing.</p>
+ </div>
+</section>
+<section class="band" aria-labelledby="fw-h">
+ <div class="wrap">
+  <h2 id="fw-h" data-t="fw.h">Who the FEM is</h2>
+  <p class="lede" data-t="fw.p">The FEM was founded in Barcelona in 1989 as a non-profit. Its mission is to stop the impact of MS on people's lives and to improve the physical, psychological and social wellbeing of everyone living with the disease and their families. Around 12,000 people live with MS in Catalonia.</p>
+  <div class="pillars">
+   <div><h3 data-t="pl1.h">Research</h3><p data-t="pl1.p">Together with the Catalan health service, the FEM created the Cemcat, the MS Centre of Catalonia at Vall d'Hebron. Today it is an international reference centre that brings diagnosis, treatment and research under one roof.</p></div>
+   <div><h3 data-t="pl2.h">Treatment and care</h3><p data-t="pl2.p">A network of neurorehabilitation centres across Catalonia, with physiotherapy, psychological and social support, care at home and help finding work.</p></div>
+   <div><h3 data-t="pl3.h">Awareness</h3><p data-t="pl3.p">The FEM built the first Spanish-language online community for MS, with courses, webinars and workshops for people with MS, their families and anyone who wants to understand the disease.</p></div>
+   <div><h3 data-t="pl4.h">Sport and solidarity</h3><p data-t="pl4.p">From the “Mou-te” run at the Circuit de Barcelona-Catalunya to “Mulla't”, when more than 100,000 people swim for MS in pools all over Catalonia: the FEM turns sport into support.</p></div>
+  </div>
+ </div>
+</section>
+<section class="band why" style="background:var(--sand)" aria-labelledby="wy-h">
+ <div class="wrap two">
+  <div>
+   <h2 id="wy-h" data-t="wy.h">Why I'm doing this with the FEM</h2>
+   <ol>
+    <li><div><h3 data-t="wy1.h">They back sporting challenges</h3><p data-t="wy1.p">With “La meva iniciativa” the FEM supports people who turn their own challenge into a fundraiser, like a marathon.</p></div></li>
+    <li><div><h3 data-t="wy2.h">Research and treatment</h3><p data-t="wy2.p">The money helps on both fronts: finding answers in the lab and improving everyday life for people with MS today.</p></div></li>
+    <li><div><h3 data-t="wy3.h">Awareness</h3><p data-t="wy3.p">Webinars, campaigns and events make MS visible, and that is exactly what this project wants too.</p></div></li>
+    <li><div><h3 data-t="wy4.h">Professional and transparent</h3><p data-t="wy4.p">The FEM is accredited by Fundación Lealtad for transparency and good practice. I know where every euro goes.</p></div></li>
+   </ol>
+  </div>
+  <div class="mine">
+   <h3 data-t="mt.h">First stop: Mou-te</h3>
+   <p data-t="mt.p">On Sunday 20 December I'm running the 10K at “Mou-te per l'esclerosi múltiple”, the FEM's charity day at the Circuit de Barcelona-Catalunya in Montmeló. The proceeds go to neurorehabilitation and research. It's the official start of my campaign, 12 weeks before the marathon.</p>
+   <div class="ctas"><a class="btn" href="#donate" data-t="h.c1">Support the run</a></div>
+   <a class="more" href="https://www.fem.es" target="_blank" rel="noopener" style="color:var(--ink)" data-t="mt.l">Visit fem.es →</a>
+  </div>
+ </div>
+</section>
+</main>
+
 <!-- ================= LEGAL ================= -->
 <main id="v-legal" data-view="legal" hidden>
 <style>
@@ -945,10 +1120,10 @@ footer a{color:var(--mute)}
 <section class="band legal" aria-labelledby="legal-h"><div class="wrap" id="legal-body"></div></section>
 </main>
 
-<footer><span data-t="ft.1">Run for Purpose · a private, non-commercial project</span><span data-t="ft.2">Donations go directly to the Fundació Esclerosi Múltiple</span><a href="#legal" data-t="ft.3">Legal notice &amp; privacy</a></footer>
+<footer><span data-t="ft.1">Runs for Purpose · a private, non-commercial project</span><span data-t="ft.2">Donations go directly to the Fundació Esclerosi Múltiple</span><a href="#legal" data-t="ft.3">Legal notice &amp; privacy</a></footer>
 
 <div id="reader" role="dialog" aria-modal="true" aria-labelledby="r-title">
- <div class="bar"><span class="logo" style="font-size:22px">Run for Purpose</span><button class="btn ghost" id="r-close" style="min-height:44px" data-t="r.back">Back to the blog</button></div>
+ <div class="bar"><span class="logo" style="font-size:22px">Runs for Purpose</span><button class="btn ghost" id="r-close" style="min-height:44px" data-t="r.back">Back to the blog</button></div>
  <article><div id="r-art"></div><div class="meta" id="r-meta"></div><h1 id="r-title"></h1><div class="body" id="r-body"></div></article>
 </div>
 
@@ -972,13 +1147,13 @@ const LANGS = ['en', 'de', 'es'];
 // ---- Static text: German and Spanish (English lives in the HTML) ----
 const D = {
  "n.home":["Start","Inicio"],"n.blog":["Blog","Blog"],"n.ai":["Mensch × KI","Humano × IA"],"n.about":["Wer bin ich","Quién soy"],"n.don":["Spenden","Donar"],
- "h.sub":["42,195 km durch Barcelona für die Multiple-Sklerose-Forschung. Ein Läufer, KI als Begleiter und 15 Wochen, um die Geschichte zu erzählen.","42,195 km por Barcelona para la investigación de la esclerosis múltiple. Un corredor, la IA como compañera y 15 semanas para contar la historia."],
+ "h.sub":["Am 14. März 2027 laufe ich den Barcelona-Marathon, und ich habe beschlossen, aus diesen 42,195 km mehr zu machen: einen Spendenlauf für die Multiple-Sklerose-Forschung. Ein Läufer, KI als Begleiter und 15 Wochen, um die Geschichte zu erzählen.", "El 14 de marzo de 2027 corro la Maratón de Barcelona, y he decidido que esos 42,195 km sumen algo más: una carrera solidaria por la investigación de la esclerosis múltiple. Un corredor, la IA como compañera y 15 semanas para contar la historia."],
  "h.c1":["Lauf unterstützen","Apoya la carrera"],"h.c2":["Zum Blog","Leer el blog"],
  "cd.d":["Tage","días"],"cd.h":["Stunden","horas"],"cd.m":["Minuten","minutos"],"cd.tr":["Trainingsweg","Camino de entreno"],"cd.fu":["Finanziert für die MS-Forschung","Financiado para investigar la EM"],
  "cd.r":["Zurich Marató Barcelona · Sonntag, 14. März 2027 · Start 8:30 Uhr","Zurich Marató Barcelona · domingo, 14 de marzo de 2027 · salida a las 8:30"],
  "hi.h":["Hi, ich bin Philip","Hola, soy Philip"],
  "n.ms":["Über MS","Sobre la EM"],
- "hi.p":["Ich laufe aus einem Grund. MS gehört zum Leben meiner Familie, seit ich denken kann, und irgendwo auf den langen Läufen ist mir klar geworden: Ich will stark sein für die Menschen um mich herum, die zu kämpfen haben. Das ist mein Purpose. Alles andere, was ich mitbringe, macht diesen Lauf erst möglich.","Corro por una razón. La EM forma parte de la vida de mi familia desde que tengo memoria y, en algún momento de las tiradas largas, entendí que quiero ser fuerte por las personas de mi entorno que lo están pasando mal. Ese es mi propósito. Todo lo demás que aporto es lo que hace posible esta carrera."],
+ "hi.p":["Ich bin der Mensch hinter Runs for Purpose: Berater von Beruf, Läufer aus Leidenschaft und in mehr als einem Land zu Hause. Ich mag Ziele, die sich anfangs ein bisschen zu groß anfühlen, und gehe sie dann Schritt für Schritt an, Kilometer für Kilometer. Ein paar Dinge über mich:", "Soy la persona detrás de Runs for Purpose: consultor de profesión, corredor por pasión y en casa en más de un país. Me gustan las metas que al principio parecen un poco demasiado grandes, y luego las afronto paso a paso, kilómetro a kilómetro. Algunas cosas sobre mí:"],
  "hf1.h":["Bei der Arbeit","En el trabajo"],"hf1.p":["Strategieberater für Data- und KI-Transformation. Ich helfe Organisationen, KI wirklich einzusetzen, und daher kommt die Idee, dieses Projekt KI-nativ aufzuziehen.","Consultor de estrategia en transformación de datos e IA. Ayudo a organizaciones a poner la IA a trabajar, y de ahí nace la idea de montar este proyecto de forma AI-native."],
  "hf2.h":["Auf der Strecke","En la carretera"],"hf2.p":["Seit zwei Jahren setze ich mir Läufe als persönliche strategische Ziele. Lange Läufe haben mich Geduld gelehrt, und dass Wachstum außerhalb der Komfortzone beginnt.","Desde hace dos años me pongo carreras como metas estratégicas personales. Las tiradas largas me han enseñado paciencia, y que el crecimiento empieza fuera de la zona de confort."],
  "hf3.h":["Im Leben","En la vida"],"hf3.p":["Zwischen Deutschland, Spanien und Portugal: der Master in Lissabon, mein Berufsleben in Deutschland, meine Freundin und Familie in Spanien. In Barcelona kommt alles zusammen.","Entre Alemania, España y Portugal: el máster en Lisboa, mi vida laboral en Alemania, y mi novia y mi familia en España. En Barcelona todo se junta."],
@@ -1013,7 +1188,7 @@ const D = {
  "fg3.h":["Vertrauen","Confianza"],"fg3.p":["Von der Fundación Lealtad für Transparenz und gute Praxis akkreditiert.","Acreditada por la Fundación Lealtad por cumplir sus principios de transparencia y buenas prácticas."],
  "fg4.h":["Gemeinschaft","Comunidad"],"fg4.p":["Jedes Jahr organisiert sie „Mou-te per l'esclerosi múltiple“, den Lauf, mit dem meine Kampagne am 20. Dezember startet.","Cada año organiza el «Mou-te per l'esclerosi múltiple», la carrera con la que empieza mi campaña el 20 de diciembre."],
  "mi.h":["Mein Lauf, ihre Arbeit","Mi carrera, su trabajo"],
- "mi.p":["Gemeinsam mit der FEM richte ich eine eigene Spendenseite ein. Mein Ziel sind 2.110 €, 50 € für jeden Kilometer des Marathons, und ich habe darum gebeten, dass das Geld in die MS-Forschung fließt. Jede Spende geht direkt an die FEM, ich selbst komme mit dem Geld nie in Berührung.","Junto con la FEM estoy creando una página de donaciones propia. Mi objetivo son 2.110 €, 50 € por cada kilómetro de la maratón, y he pedido que el dinero se destine a la investigación de la EM. Cada donación va directamente a la FEM; yo nunca toco el dinero."],
+ "mi.p":["Die FEM und ich machen diese Kampagne gemeinsam. Mein Ziel sind 2.110 €, 50 € für jeden Kilometer des Marathons, für die MS-Forschung. Jede Spende geht direkt an die FEM, ich selbst komme mit dem Geld nie in Berührung.","La FEM y yo hacemos esta campaña juntos. Mi objetivo son 2.110 €, 50 € por cada kilómetro de la maratón, para la investigación de la EM. Cada donación va directamente a la FEM; yo nunca toco el dinero."],
  "mi.b":["Warum ich das mache: zum ersten Beitrag →","Por qué lo hago: lee la primera entrada →"],
  "mp.src":["Quellen: Atlas of MS, 3. Ausgabe (MSIF, 2020); Sociedad Española de Neurología; Esclerosis Múltiple España; MS Society UK; Bjornevik et al., Science (2022); Fundació Esclerosi Múltiple; Fundación Lealtad. Diese Seite dient der Aufklärung und ersetzt keinen ärztlichen Rat.","Fuentes: Atlas of MS, 3.ª edición (MSIF, 2020); Sociedad Española de Neurología; Esclerosis Múltiple España; MS Society UK; Bjornevik et al., Science (2022); Fundació Esclerosi Múltiple; Fundación Lealtad. Esta página sirve para informar y no sustituye el consejo médico."],
  "hi.k":["Lauf mit: Spende, teile oder begleite mich einfach auf dem Weg.","Corre conmigo: dona, compártelo o simplemente acompáñame en el camino."],
@@ -1100,7 +1275,7 @@ const D = {
  "rd.n":["Balkenhöhen und Phasen sind ein grober Umriss; echte Zahlen folgen in den Trainingsbeiträgen.","Las alturas y fases son orientativas; los datos reales llegarán en las entradas de entrenamiento."],
  "m1.d":["20. Dez.","20 dic."],"m1.h":["Auftakt-10K","10K de arranque"],"m1.p":["„Mou-te per l'esclerosi múltiple“, der Lauf der FEM auf dem Circuit de Barcelona-Catalunya.","«Mou-te per l'esclerosi múltiple», la carrera de la FEM en el Circuit de Barcelona-Catalunya."],
  "m2.d":["Januar","Enero"],"m2.h":["Spendenseite live","Página de donaciones"],"m2.p":["Eigene Seite bei der FEM, Link und QR-Code hier und auf meinem Trikot.","Página propia con la FEM, enlace y código QR aquí y en mi camiseta."],
- "m3.d":["Februar","Febrero"],"m3.h":["Das Trikot kommt","Llega la camiseta"],"m3.p":["Das „Run for Purpose“-Trikot, getestet auf langen Läufen.","La camiseta «Run for Purpose», probada en tiradas largas."],
+ "m3.d":["Februar","Febrero"],"m3.h":["Das Trikot kommt","Llega la camiseta"],"m3.p":["Das „Runs for Purpose“-Trikot, getestet auf langen Läufen.","La camiseta «Runs for Purpose», probada en tiradas largas."],
  "m4.d":["14. März","14 de marzo"],"m4.h":["Renntag","Día de carrera"],"m4.p":["Start um 8:30 Uhr am Passeig de Gràcia. 42,195 km und hoffentlich 42 finanzierte Kilometer.","Salida a las 8:30 en el Passeig de Gràcia. 42,195 km y, ojalá, 42 km financiados."],
   "me.b":["Ich bin Philip, Senior Strategy Consultant mit Fokus auf Data- und KI-Transformation. Ich lebe zwischen Deutschland, Spanien und Portugal.","Soy Philip, Senior Strategy Consultant especializado en transformación de datos e IA. Vivo entre Alemania, España y Portugal."],
  "me.p1":["Den Großteil meiner Arbeit habe ich Kunden in Delivery-Projekten mit starkem Data- und KI-Bezug beraten: Dinge in der Praxis zum Laufen bringen, nicht nur auf Folien. Zuletzt habe ich mit den Führungskräften einer IT-Organisation zu Agentic AI, KI-Use-Cases, ihrer Operationalisierung und der Rolle von AI Leadership gearbeitet.","La mayor parte de mi trabajo ha sido asesorar a clientes en proyectos de delivery con un fuerte componente de datos e IA: hacer que las cosas funcionen en la práctica, no solo en diapositivas. Hace poco trabajé con el equipo directivo de una organización de TI sobre IA agéntica, casos de uso de IA, cómo operacionalizarlos y qué significa de verdad liderar con IA."],
@@ -1126,7 +1301,78 @@ const D = {
  "g2.n":["KI","IA"],"g2.h":["Durch Machen lernen","Aprender haciendo"],"g2.p":["Echte Dinge mit KI bauen, von der Trainings-App bis zu dieser Seite, und meine eigenen KI-Fähigkeiten weiter ausbauen.","Construir cosas reales con IA, de una app de entrenamiento a esta web, y seguir mejorando mis habilidades en IA."],
  "g3.h":["Weitergeben","Compartirlo"],"g3.p":["Teilen, was funktioniert und was nicht, damit andere ihre eigenen Ziele neu angehen können.","Contar lo que funciona y lo que no, para que otros afronten sus propias metas de otra manera."],
  "ar.l":["Artikel auf LinkedIn","Artículos en LinkedIn"],
- "ft.1":["Run for Purpose · ein privates, nicht-kommerzielles Projekt","Run for Purpose · un proyecto personal sin ánimo de lucro"],"ft.2":["Spenden gehen direkt an die Fundació Esclerosi Múltiple","Las donaciones van directamente a la Fundació Esclerosi Múltiple"],"ft.3":["Impressum &amp; Datenschutz","Aviso legal y privacidad"],
+ "ft.1":["Runs for Purpose · ein privates, nicht-kommerzielles Projekt","Runs for Purpose · un proyecto personal sin ánimo de lucro"],"ft.2":["Spenden gehen direkt an die Fundació Esclerosi Múltiple","Las donaciones van directamente a la Fundació Esclerosi Múltiple"],"ft.3":["Impressum &amp; Datenschutz","Aviso legal y privacidad"],
+ "cp.e":["Die Kampagne", "La campaña"],
+ "cp.h":["Was Runs for Purpose ist", "Qué es Runs for Purpose"],
+ "cp.p":["Schön, dass du hier bist! Am 14. März 2027 laufe ich den Zurich Marató Barcelona, und ich möchte, dass diese 42,195 km etwas Gutes bewirken. Gemeinsam mit der Fundació Esclerosi Múltiple (FEM) mache ich aus meinem Marathon einen Spendenlauf für Menschen, die mit MS leben. Mein persönlicher Grund ist einfach: MS begleitet meine Familie, seit ich denken kann, und ich will stark sein für die Menschen um mich herum, die damit leben.", "¡Qué bien que estés aquí! El 14 de marzo de 2027 correré la Zurich Marató Barcelona, y me encantaría que esos 42,195 km hicieran algo bueno. Junto con la Fundació Esclerosi Múltiple (FEM), convierto mi maratón en una carrera solidaria por las personas que viven con EM. Mi motivo personal es sencillo: la EM forma parte de la vida de mi familia desde que tengo memoria, y quiero ser fuerte por las personas de mi entorno que conviven con ella."],
+ "pc1.h":["Der Lauf", "La carrera"],
+ "pc1.p":["42,195 km durch Barcelona am 14. März 2027. Ein persönliches Ziel, das ich mir gesetzt habe, dazu 15 Wochen Training, die ich unterwegs dokumentiere.", "42,195 km por Barcelona el 14 de marzo de 2027. Una meta personal que me he propuesto, y 15 semanas de entrenamiento que voy documentando."],
+ "pc1.m":["Zum Renntag →", "Día de carrera →"],
+ "pc2.h":["Warum ein Spendenlauf", "Por qué una carrera solidaria"],
+ "pc2.p":["Der Marathon war mein Ziel, und mir wurde klar: Diese Kilometer können mehr bedeuten. MS begleitet meine Familie, solange ich denken kann, und ich will helfen, eine Krankheit sichtbar zu machen, die viel zu oft unsichtbar bleibt.", "La maratón era mi meta, y me di cuenta de que estos kilómetros podían significar algo más. La EM forma parte de la historia de mi familia desde que tengo memoria, y quiero ayudar a hacer visible una enfermedad que demasiadas veces queda oculta."],
+ "pc2.m":["Warum ich laufe →", "Por qué corro →"],
+ "pc3.h":["Der Partner", "El socio"],
+ "pc3.p":["Ich laufe gemeinsam mit der Fundació Esclerosi Múltiple (FEM) in Barcelona. Jede Spende geht direkt an sie, für die Forschung und für Menschen, die mit MS leben.", "Corro junto con la Fundació Esclerosi Múltiple (FEM) de Barcelona. Cada donación va directamente a ella, para la investigación y para las personas que viven con EM."],
+ "pc3.m":["Über die FEM →", "Sobre la FEM →"],
+ "pc4.h":["So kannst du helfen", "Cómo puedes ayudar"],
+ "pc4.p":["Spende einen beliebigen Betrag, schon ab 1 €. 50 € finanzieren einen Kilometer, mein Ziel sind alle 42: 2.110 €. Oder teile die Seite einfach mit jemandem, der mitmachen möchte.", "Dona la cantidad que quieras, desde 1 €. 50 € cubren un kilómetro y mi objetivo son los 42: 2.110 €. O simplemente comparte la página con alguien que quiera sumarse."],
+ "pc4.m":["Zur Spende →", "Donar →"],
+ "ft.h":["Gemeinsam mit der FEM", "Junto con la FEM"],
+ "ft.p":["Die Fundació Esclerosi Múltiple arbeitet seit 1989 in Barcelona mit MS. Sie fördert Forschung, betreibt Neuroreha-Zentren in ganz Katalonien und unterstützt Menschen, die aus ihrer eigenen sportlichen Challenge Hilfe machen, so wie diesen Marathon.", "La Fundació Esclerosi Múltiple trabaja con la EM en Barcelona desde 1989. Impulsa la investigación, gestiona centros de neurorrehabilitación en toda Cataluña y apoya a quienes convierten su propio reto deportivo en ayuda, como esta maratón."],
+ "ft.b":["Meinen Partner kennenlernen", "Conoce a mi socio"],
+ "fl1.h":["Forschung", "Investigación"],
+ "fl1.p":["Mitgründerin des Cemcat, des MS-Zentrums Kataloniens am Vall d'Hebron.", "Cofundadora del Cemcat, el Centro de Esclerosis Múltiple de Cataluña en el Vall d'Hebron."],
+ "fl2.h":["Behandlung und Betreuung", "Tratamiento y atención"],
+ "fl2.p":["Neurorehabilitation sowie psychologische und soziale Unterstützung für Betroffene und ihre Familien.", "Neurorrehabilitación y apoyo psicológico y social para las personas con EM y sus familias."],
+ "fl3.h":["Aufklärung", "Sensibilización"],
+ "fl3.p":["Webinare, Kampagnen und Benefiz-Events, die MS sichtbar machen.", "Webinars, campañas y eventos solidarios que hacen visible la EM."],
+ "n.fem":["Partner", "Socio"],
+ "mi.f":["Mehr über meine Partnerschaft mit der FEM →", "Más sobre mi alianza con la FEM →"],
+ "rc.e":["Renntag", "Día de carrera"],
+ "rc.p":["Am 14. März 2027 laufe ich den Barcelona-Marathon: 42,195 km auf einer flachen, schnellen Strecke von den modernistischen Boulevards des Eixample bis ans Meer. Einer der größten Marathons Europas und der Lauf, aus dem ich mehr machen will.", "El 14 de marzo de 2027 correré la Maratón de Barcelona: 42,195 km por un recorrido llano y rápido, desde las avenidas modernistas del Eixample hasta el frente marítimo. Una de las maratones más grandes de Europa, y la carrera a la que quiero darle un sentido más."],
+ "rf1.n":["14.03.2027", "14.03.2027"],
+ "rf1.t":["Sonntag, Start 8:30 Uhr am Passeig de Gràcia", "Domingo, salida a las 8:30 en el Passeig de Gràcia"],
+ "rf2.n":["42,195 km", "42,195 km"],
+ "rf2.t":["mitten durch Barcelona", "por el corazón de Barcelona"],
+ "rf3.t":["unter den Marathons Europas", "entre las maratones de Europa"],
+ "rf4.n":["32.000", "32.000"],
+ "rf4.t":["Läufer:innen bei der Rekordausgabe 2026", "corredores en la edición récord de 2026"],
+ "rc.l":["Offizielle Website des Rennens →", "Web oficial de la carrera →"],
+ "rr.h":["Der Weg zur Startlinie", "El camino a la línea de salida"],
+ "rr1.d":["20.12.<small>2026</small>", "20.12.<small>2026</small>"],
+ "rr1.h":["10 km beim „Mou-te per l'esclerosi múltiple“", "10 km en el «Mou-te per l'esclerosi múltiple»"],
+ "rr1.p":["Der Benefizlauf der FEM auf dem Circuit de Barcelona-Catalunya in Montmeló. Der Auftakt meiner Kampagne.", "La carrera solidaria de la FEM en el Circuit de Barcelona-Catalunya, en Montmeló. El arranque de mi campaña."],
+ "rr2.d":["15 <small>Wochen</small>", "15 <small>semanas</small>"],
+ "rr2.h":["Trainingsblock", "Bloque de entrenamiento"],
+ "rr2.p":["Lange Läufe, Intervalle und Erholung, dokumentiert im Blog.", "Tiradas largas, series y recuperación, todo documentado en el blog."],
+ "rr3.d":["14.03.<small>2027</small>", "14.03.<small>2027</small>"],
+ "rr3.h":["Zurich Marató Barcelona", "Zurich Marató Barcelona"],
+ "rr3.p":["42,195 km für MS. Jeder Kilometer zählt.", "42,195 km por la EM. Cada kilómetro cuenta."],
+ "rr.l":["Lerne meinen Partner kennen, die FEM →", "Conoce a mi socio, la FEM →"],
+ "fp.e":["Mein Partner", "Mi socio"],
+ "fp.p":["Ich laufe nicht allein. Die Fundació Esclerosi Múltiple (FEM) in Barcelona und ich machen diese Kampagne gemeinsam: Sie bringt über 35 Jahre Erfahrung mit MS mit, ich 42,195 km und eine Geschichte, die es wert ist, erzählt zu werden.", "No corro solo. La Fundació Esclerosi Múltiple (FEM) de Barcelona y yo hacemos esta campaña juntos: ella aporta más de 35 años de experiencia con la EM, y yo 42,195 km y una historia que merece la pena contar."],
+ "fw.h":["Wer die FEM ist", "Quién es la FEM"],
+ "fw.p":["Die FEM wurde 1989 in Barcelona als gemeinnützige Stiftung gegründet. Ihr Ziel: die Auswirkungen von MS auf das Leben der Betroffenen zu stoppen und das körperliche, seelische und soziale Wohlbefinden aller zu verbessern, die mit der Krankheit leben, und ihrer Familien. In Katalonien leben rund 12.000 Menschen mit MS.", "La FEM nació en Barcelona en 1989 como entidad sin ánimo de lucro. Su misión es detener el impacto de la EM en la vida de las personas y mejorar el bienestar físico, psicológico y social de quienes conviven con la enfermedad y de sus familias. En Cataluña viven unas 12.000 personas con EM."],
+ "pl1.h":["Forschung", "Investigación"],
+ "pl1.p":["Gemeinsam mit dem katalanischen Gesundheitsdienst hat die FEM das Cemcat gegründet, das MS-Zentrum Kataloniens am Vall d'Hebron. Heute ist es ein international anerkanntes Referenzzentrum, das Diagnose, Behandlung und Forschung unter einem Dach vereint.", "Junto con el servicio catalán de salud, la FEM creó el Cemcat, el Centro de Esclerosis Múltiple de Cataluña en el Vall d'Hebron. Hoy es un centro de referencia internacional que reúne diagnóstico, tratamiento e investigación bajo un mismo techo."],
+ "pl2.h":["Behandlung und Betreuung", "Tratamiento y atención"],
+ "pl2.p":["Ein Netz von Neuroreha-Zentren in ganz Katalonien, mit Physiotherapie, psychologischer und sozialer Unterstützung, Betreuung zu Hause und Hilfe bei der Jobsuche.", "Una red de centros de neurorrehabilitación en toda Cataluña, con fisioterapia, apoyo psicológico y social, atención a domicilio y ayuda para encontrar trabajo."],
+ "pl3.h":["Aufklärung", "Sensibilización"],
+ "pl3.p":["Die FEM hat die erste spanischsprachige Online-Community zu MS aufgebaut, mit Kursen, Webinaren und Workshops für Betroffene, Angehörige und alle, die die Krankheit verstehen wollen.", "La FEM creó la primera comunidad online sobre EM en español, con cursos, webinars y talleres para personas con EM, sus familias y cualquiera que quiera entender la enfermedad."],
+ "pl4.h":["Sport und Solidarität", "Deporte y solidaridad"],
+ "pl4.p":["Vom „Mou-te“-Lauf auf dem Circuit de Barcelona-Catalunya bis zu „Mulla't“, wenn über 100.000 Menschen in Schwimmbädern in ganz Katalonien für MS schwimmen: Die FEM macht aus Sport Unterstützung.", "Desde la carrera «Mou-te» en el Circuit de Barcelona-Catalunya hasta el «Mulla't», cuando más de 100.000 personas nadan por la EM en piscinas de toda Cataluña: la FEM convierte el deporte en apoyo."],
+ "wy.h":["Warum ich das mit der FEM mache", "Por qué lo hago con la FEM"],
+ "wy1.h":["Sie unterstützt sportliche Challenges", "Apoya los retos deportivos"],
+ "wy1.p":["Mit „La meva iniciativa“ begleitet die FEM Menschen, die aus ihrer eigenen Challenge eine Spendenaktion machen, zum Beispiel aus einem Marathon.", "Con «La meva iniciativa», la FEM acompaña a quienes convierten su propio reto en una campaña solidaria, como una maratón."],
+ "wy2.h":["Forschung und Behandlung", "Investigación y tratamiento"],
+ "wy2.p":["Das Geld hilft an beiden Fronten: Antworten im Labor finden und den Alltag von Menschen mit MS schon heute verbessern.", "El dinero ayuda en los dos frentes: encontrar respuestas en el laboratorio y mejorar ya hoy el día a día de las personas con EM."],
+ "wy3.h":["Aufklärung", "Sensibilización"],
+ "wy3.p":["Webinare, Kampagnen und Events machen MS sichtbar, und genau das will auch dieses Projekt.", "Webinars, campañas y eventos hacen visible la EM, y eso es justo lo que quiere también este proyecto."],
+ "wy4.h":["Professionell und transparent", "Profesional y transparente"],
+ "wy4.p":["Die FEM ist von der Fundación Lealtad für Transparenz und gute Praxis akkreditiert. Ich weiß, wohin jeder Euro geht.", "La FEM está acreditada por la Fundación Lealtad por su transparencia y buenas prácticas. Sé adónde va cada euro."],
+ "mt.h":["Erster Halt: Mou-te", "Primera parada: Mou-te"],
+ "mt.p":["Am Sonntag, 20. Dezember, laufe ich die 10 km beim „Mou-te per l'esclerosi múltiple“, dem Benefiztag der FEM auf dem Circuit de Barcelona-Catalunya in Montmeló. Der Erlös geht an Neurorehabilitation und Forschung. Das ist der offizielle Start meiner Kampagne, 12 Wochen vor dem Marathon.", "El domingo 20 de diciembre correré los 10 km del «Mou-te per l'esclerosi múltiple», la jornada solidaria de la FEM en el Circuit de Barcelona-Catalunya, en Montmeló. Lo recaudado va a neurorrehabilitación e investigación. Es el inicio oficial de mi campaña, 12 semanas antes de la maratón."],
+ "mt.l":["Zu fem.es →", "Visita fem.es →"],
  "r.back":["Zurück zum Blog","Volver al blog"]
 };
 
@@ -1313,7 +1559,7 @@ function legalHtml(){
 <h2>Legal notice</h2>
 <p>Information pursuant to § 18 (1) of the German Interstate Media Treaty (MStV):</p>${adr}
 <p>Responsible for the content: ${esc(o.name)}, address as above.</p>
-<p>Run for Purpose is a private, non-commercial project. I do not receive any money through this website. Donations are made directly on the donation page of the Fundació Esclerosi Múltiple (FEM) and go entirely to the foundation.</p>
+<p>Runs for Purpose is a private, non-commercial project. I do not receive any money through this website. Donations are made directly on the donation page of the Fundació Esclerosi Múltiple (FEM) and go entirely to the foundation.</p>
 <h3>Liability for links</h3>
 <p>This website links to external websites, for example the donation page and social networks. I have no influence on their content; the respective provider is responsible for it. If I become aware of unlawful content, I will remove the link.</p>
 <h2>Privacy policy</h2>
@@ -1333,7 +1579,7 @@ function legalHtml(){
 <h2>Impressum</h2>
 <p>Angaben gemäß § 18 Abs. 1 Medienstaatsvertrag (MStV):</p>${adr}
 <p>Verantwortlich für den Inhalt: ${esc(o.name)}, Anschrift wie oben.</p>
-<p>Run for Purpose ist ein privates, nicht-kommerzielles Projekt. Über diese Website erhalte ich kein Geld. Spenden erfolgen direkt auf der Spendenseite der Fundació Esclerosi Múltiple (FEM) und gehen vollständig an die Stiftung.</p>
+<p>Runs for Purpose ist ein privates, nicht-kommerzielles Projekt. Über diese Website erhalte ich kein Geld. Spenden erfolgen direkt auf der Spendenseite der Fundació Esclerosi Múltiple (FEM) und gehen vollständig an die Stiftung.</p>
 <h3>Haftung für Links</h3>
 <p>Diese Website verlinkt auf externe Seiten, zum Beispiel die Spendenseite und soziale Netzwerke. Auf deren Inhalte habe ich keinen Einfluss; verantwortlich ist der jeweilige Anbieter. Werden mir rechtswidrige Inhalte bekannt, entferne ich den Link.</p>
 <h2>Datenschutzerklärung</h2>
@@ -1353,7 +1599,7 @@ function legalHtml(){
 <h2>Aviso legal</h2>
 <p>Información conforme al art. 18.1 del Tratado Interestatal de Medios alemán (MStV):</p>${adr}
 <p>Responsable del contenido: ${esc(o.name)}, dirección indicada arriba.</p>
-<p>Run for Purpose es un proyecto personal sin ánimo de lucro. No recibo dinero a través de esta web. Las donaciones se realizan directamente en la página de donaciones de la Fundació Esclerosi Múltiple (FEM) y van íntegramente a la fundación.</p>
+<p>Runs for Purpose es un proyecto personal sin ánimo de lucro. No recibo dinero a través de esta web. Las donaciones se realizan directamente en la página de donaciones de la Fundació Esclerosi Múltiple (FEM) y van íntegramente a la fundación.</p>
 <h3>Responsabilidad por los enlaces</h3>
 <p>Esta web enlaza a sitios externos, por ejemplo la página de donaciones y redes sociales. No tengo influencia sobre su contenido; el responsable es cada proveedor. Si tengo conocimiento de contenidos ilícitos, eliminaré el enlace.</p>
 <h2>Política de privacidad</h2>
@@ -1412,7 +1658,7 @@ function setLang(l){
 $('#lang').addEventListener('click', e => { const b = e.target.closest('button'); if (b) setLang(b.dataset.l); });
 
 // routing
-const VIEWS = ['home', 'blog', 'ms', 'human-ai', 'about', 'legal'];
+const VIEWS = ['home', 'blog', 'ms', 'fem', 'human-ai', 'about', 'legal'];
 let last = null;
 function show(v){
   $$('main').forEach(m => m.hidden = m.dataset.view !== v);
@@ -1433,7 +1679,7 @@ function go(){
     last = 'post'; return;
   }
   r.classList.remove('open'); document.body.style.overflow = '';
-  if (h === 'donate') { show('home'); $('#fund').scrollIntoView({block:'start'}); last = 'home'; return; }
+  if (h === 'donate' || h === 'race') { show('home'); $(h === 'race' ? '#race' : '#fund').scrollIntoView({block:'start'}); last = 'home'; return; }
   const v = VIEWS.includes(h) ? h : 'home';
   const wasPost = last === 'post';
   show(v);

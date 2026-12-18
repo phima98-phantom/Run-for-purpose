@@ -1,6 +1,6 @@
 # Arbeitsregeln für Claude in diesem Repository
 
-Dieses Repository ist die Website „Run for Purpose“ (Cloudflare Workers mit Static Assets).
+Dieses Repository ist die Website „Runs for Purpose“ (Cloudflare Workers mit Static Assets).
 
 - `main` = LIVE-Umgebung. **Nie direkt auf `main` pushen.**
 - Alle Änderungen gehen auf den Branch `staging`. Cloudflare baut daraus automatisch eine Vorschau (Preview-URL des Workers `run-for-purpose`).

@@ -1,4 +1,4 @@
-# Run for Purpose
+# Runs for Purpose
 
 Statische Website zu Philips Spendenlauf für die MS-Forschung beim Zurich Marató Barcelona 2027 (EN/DE/ES).
 

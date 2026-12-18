@@ -175,25 +175,6 @@ const D = {
  "fe5.p":["Der ganze Plan in der App, von den Grundlagen bis zum Tapering.","Todo el plan en la app, desde la base hasta la puesta a punto."],
  "fe6.h":["Gebaut, nicht gekauft","Construida, no comprada"],
  "fe6.p":["Gemeinsam mit KI entworfen und programmiert. Die ganze Geschichte kommt als Blogbeitrag.","Diseñada y programada junto con la IA. La historia completa llegará en el blog."],
- "rd.h":["Der Weg zum 14. März","Camino al 14 de marzo"],
- "rd.p":["Fünfzehn Wochen Training bis zum Renntag. Der orange Balken zeigt, wo ich gerade stehe.","Quince semanas de entrenamiento hasta el día de la carrera. La barra naranja marca dónde estoy ahora."],
- "ph1":["Grundlage","Base"],
- "ph2":["Aufbau","Construcción"],
- "ph3":["Spitze","Pico"],
- "ph4":["Tapering","Puesta a punto"],
- "rd.n":["Balkenhöhen und Phasen sind ein grober Umriss; echte Zahlen folgen in den Trainingsbeiträgen.","Las alturas y fases son orientativas; los datos reales llegarán en las entradas de entrenamiento."],
- "m1.d":["20. Dez.","20 dic."],
- "m1.h":["Auftakt-10K","10K de arranque"],
- "m1.p":["„Mou-te per l'esclerosi múltiple“, der Lauf der FEM auf dem Circuit de Barcelona-Catalunya.","«Mou-te per l'esclerosi múltiple», la carrera de la FEM en el Circuit de Barcelona-Catalunya."],
- "m2.d":["Januar","Enero"],
- "m2.h":["Spendenseite live","Página de donaciones"],
- "m2.p":["Eigene Seite bei der FEM, Link und QR-Code hier und auf meinem Trikot.","Página propia con la FEM, enlace y código QR aquí y en mi camiseta."],
- "m3.d":["Februar","Febrero"],
- "m3.h":["Das Trikot kommt","Llega la camiseta"],
- "m3.p":["Das „Runs for Purpose“-Trikot, getestet auf langen Läufen.","La camiseta «Runs for Purpose», probada en tiradas largas."],
- "m4.d":["14. März","14 de marzo"],
- "m4.h":["Renntag","Día de carrera"],
- "m4.p":["Start um 8:30 Uhr am Passeig de Gràcia. 42,195 km und hoffentlich 42 finanzierte Kilometer.","Salida a las 8:30 en el Passeig de Gràcia. 42,195 km y, ojalá, 42 km financiados."],
  "me.b":["Ich bin Philip, Senior Strategy Consultant mit Fokus auf Data- und KI-Transformation. Ich lebe zwischen Deutschland, Spanien und Portugal.","Soy Philip, Senior Strategy Consultant especializado en transformación de datos e IA. Vivo entre Alemania, España y Portugal."],
  "me.p1":["Den Großteil meiner Arbeit habe ich Kunden in Delivery-Projekten mit starkem Data- und KI-Bezug beraten: Dinge in der Praxis zum Laufen bringen, nicht nur auf Folien. Zuletzt habe ich mit den Führungskräften einer IT-Organisation zu Agentic AI, KI-Use-Cases, ihrer Operationalisierung und der Rolle von AI Leadership gearbeitet.","La mayor parte de mi trabajo ha sido asesorar a clientes en proyectos de delivery con un fuerte componente de datos e IA: hacer que las cosas funcionen en la práctica, no solo en diapositivas. Hace poco trabajé con el equipo directivo de una organización de TI sobre IA agéntica, casos de uso de IA, cómo operacionalizarlos y qué significa de verdad liderar con IA."],
  "me.p2":["Ich sehe KI als Begleiter auf dem Weg zu meinen Zielen. Mit diesem Projekt will ich das System hinter einem persönlichen Ziel KI-nativ aufbauen, dabei lernen und weitergeben, was ich lerne.","Veo la IA como una compañera para alcanzar mis metas. Con este proyecto quiero construir de forma AI-native el sistema detrás de una meta personal, aprender por el camino y compartir lo que aprendo."],
@@ -355,8 +336,7 @@ const D = {
  "gd.c":["Damit die Menschen ihre Energie in das stecken können, was nur sie können.","Para que las personas puedan dedicar su energía a lo que solo ellas pueden hacer."],
  "gd.dh":["KI-first vom ersten Tag an","Con IA desde el primer día"],
  "mk5.l":["So habe ich sie gebaut →","Así la construí →"],
- "lab.e":["Mein Training","Mi entrenamiento"],
- "rd.e":["Trainingsplan","Plan de entrenamiento"]
+ "lab.e":["Mein Training","Mi entrenamiento"]
 };
 
 // ---- Text built by the script: [en, de, es] ----
@@ -576,9 +556,6 @@ function fitTag(){
 window.addEventListener('resize', fitTag);
 if (document.fonts) document.fonts.ready.then(fitTag);
 
-// weeks (rough build-up profile)
-const H = [40,46,52,56,50,60,66,72,64,78,84,92,80,60,44];
-$('#weeks').innerHTML = H.map((h, i) => `<div class="wk ${i + 1 < week ? 'done' : i + 1 === week ? 'now' : ''}" style="height:${h * 1.4}px">${i + 1}</div>`).join('');
 
 // 1000 faces
 $('#dots').innerHTML = '<i></i>'.repeat(1000);

@@ -735,8 +735,8 @@ a.post:hover h3{color:var(--ord)}
 @media(max-width:820px){.ahero .wrap{grid-template-columns:minmax(0,1fr)}.ahero svg{max-width:420px}}
 .made{background:var(--sand)}
 .lab{background:var(--paper)}
-.made h2,.lab h2,.road h2,.g2 h2{font-size:clamp(44px,6vw,72px);font-weight:800}
-.ahero .eyebrow,.made .eyebrow,.lab .eyebrow,.road .eyebrow{font-weight:800;color:var(--ord);text-transform:uppercase;letter-spacing:.08em;font-size:13px;margin-bottom:10px}
+.made h2,.lab h2,.g2 h2{font-size:clamp(44px,6vw,72px);font-weight:800}
+.ahero .eyebrow,.made .eyebrow,.lab .eyebrow{font-weight:800;color:var(--ord);text-transform:uppercase;letter-spacing:.08em;font-size:13px;margin-bottom:10px}
 .mks{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px;margin-top:32px}
 .mk{grid-column:span 2;background:#fff;border-radius:24px;padding:22px;display:flex;flex-direction:column;gap:12px;box-shadow:0 14px 30px -26px rgba(120,50,10,.6)}
 .mk:nth-child(4),.mk:nth-child(5){grid-column:span 3}
@@ -923,38 +923,6 @@ a.post:hover h3{color:var(--ord)}
 </section>
 
 
-
-<style>
-.road{background:var(--sand)}
-.weeks{display:grid;grid-template-columns:repeat(15,minmax(0,1fr));gap:5px;margin-top:28px;align-items:end}
-.wk{border-radius:8px 8px 4px 4px;background:#f1d3b8;display:flex;align-items:end;justify-content:center;padding-bottom:6px;font:800 16px "Big Shoulders Display",Impact,sans-serif;color:var(--mute)}
-.wk.done{background:#ffb27a;color:var(--ink)}
-.wk.now{background:var(--or);color:var(--ink)}
-.phases{display:grid;grid-template-columns:5fr 5fr 3fr 2fr;gap:5px;margin-top:8px;font-size:13px;font-weight:700;color:var(--mute)}
-.phases span{border-top:3px solid #e2bfa2;padding-top:6px}
-.miles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:44px}
-.mile strong{display:block;font:900 40px/1 "Big Shoulders Display",Impact,sans-serif;color:var(--ord)}
-.mile h3{font:700 17px Manrope,sans-serif;margin:10px 0 4px}
-.mile p{margin:0;color:var(--mute);font-size:15px}
-.note{font-size:13px;color:var(--mute);margin-top:14px}
-@media(max-width:700px){.weeks{gap:2px}.wk{font-size:0}.wk.now{font-size:14px}.miles{grid-template-columns:repeat(2,minmax(0,1fr))}.phases{font-size:12px}}
-</style>
-<section class="band road" aria-labelledby="road-h">
- <div class="wrap">
-  <p class="eyebrow" data-t="rd.e">Training plan</p>
-  <h2 id="road-h" data-t="rd.h">Road to 14 March</h2>
-  <p class="lede" data-t="rd.p">Fifteen weeks of training, building up to race day. The orange bar is where I am right now.</p>
-  <div class="weeks" id="weeks"></div>
-  <div class="phases"><span data-t="ph1">Base</span><span data-t="ph2">Build</span><span data-t="ph3">Peak</span><span data-t="ph4">Taper</span></div>
-  <p class="note" data-t="rd.n">Bar heights and phases are a rough outline; real numbers follow in the training posts.</p>
-  <div class="miles">
-   <div class="mile"><strong data-t="m1.d">20 Dec</strong><h3 data-t="m1.h">Kick-off 10K</h3><p data-t="m1.p">“Mou-te per l'esclerosi múltiple”, the FEM's own run at Circuit de Barcelona-Catalunya.</p></div>
-   <div class="mile"><strong data-t="m2.d">January</strong><h3 data-t="m2.h">Donation page live</h3><p data-t="m2.p">Personal page with the FEM, link and QR code here and on my shirt.</p></div>
-   <div class="mile"><strong data-t="m3.d">February</strong><h3 data-t="m3.h">The shirt arrives</h3><p data-t="m3.p">“Runs for Purpose” race shirt, tested on long runs.</p></div>
-   <div class="mile"><strong data-t="m4.d">14 March</strong><h3 data-t="m4.h">Race day</h3><p data-t="m4.p">8:30 start on Passeig de Gràcia. 42.195 km, and hopefully 42 km funded.</p></div>
-  </div>
- </div>
-</section>
 
 <section class="band good" aria-labelledby="gs-h">
  <div class="wrap">

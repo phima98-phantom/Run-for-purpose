@@ -1,0 +1,12 @@
+{
+  // Statische Website "Run for Purpose" als Cloudflare Worker mit Static Assets
+  "name": "run-for-purpose",
+  "compatibility_date": "2026-12-17",
+  "assets": {
+    "directory": "./",
+    "not_found_handling": "404-page"
+  },
+  // Vorschau-Adressen für Branches wie "staging"
+  "preview_urls": true,
+  "previews": {}
+}

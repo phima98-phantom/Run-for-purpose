@@ -1,0 +1,8 @@
+# Dateien, die nicht öffentlich ausgeliefert werden
+.git
+.assetsignore
+CLAUDE.md
+README.md
+wrangler.jsonc
+**/.DS_Store
+.wrangler

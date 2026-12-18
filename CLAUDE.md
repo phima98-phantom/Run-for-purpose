@@ -1,9 +1,9 @@
 # Arbeitsregeln für Claude in diesem Repository
 
-Dieses Repository ist die Website „Run for Purpose“ (Cloudflare Pages).
+Dieses Repository ist die Website „Run for Purpose“ (Cloudflare Workers mit Static Assets).
 
 - `main` = LIVE-Umgebung. **Nie direkt auf `main` pushen.**
-- Alle Änderungen gehen auf den Branch `staging`. Cloudflare baut daraus automatisch eine Vorschau unter `staging.<projekt>.pages.dev`.
+- Alle Änderungen gehen auf den Branch `staging`. Cloudflare baut daraus automatisch eine Vorschau (Preview-URL des Workers `run-for-purpose`).
 - Nach dem Push auf `staging`: Pull Request `staging → main` öffnen (oder bestehenden aktualisieren) und Philip den Vorschau-Link schicken.
 - Live geht eine Änderung nur, wenn Philip den Pull Request auf GitHub selbst mergt.
 - Jeder neue Blogbeitrag braucht Text auf EN, DE und ES.

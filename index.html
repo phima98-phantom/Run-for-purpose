@@ -204,11 +204,13 @@ nav .in{display:flex;align-items:center;gap:14px;padding:8px max(4vw,12px)}
 .camp h2{font-size:clamp(44px,6vw,72px)}
 .camp .eyebrow{font-weight:800;color:var(--ord);text-transform:uppercase;letter-spacing:.08em;font-size:13px;margin-bottom:10px}
 .camp .intro{font-size:clamp(18px,1.7vw,21px);font-weight:500;color:#3d2c26;max-width:62ch;margin-top:14px}
-.pcards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:30px 0 26px}
-.pcard{background:var(--sand);border-radius:24px;padding:22px 22px 18px;display:flex;flex-direction:column;gap:8px;text-decoration:none;color:var(--ink)}
-.pcard .num{font:900 44px/1 "Big Shoulders Display",Impact,sans-serif;color:var(--or)}
-.pcard h3{font-size:28px}
-.pcard p{margin:0;color:#4d3d36;font-size:15px;flex:1}
+.pcards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin:32px 0 28px}
+.pcard{background:#fff;border-radius:26px;overflow:hidden;display:flex;flex-direction:column;text-decoration:none;color:var(--ink);box-shadow:0 14px 34px -26px rgba(120,50,10,.5)}
+.pcard svg{display:block;width:100%;height:auto}
+.pcard .bd{padding:18px 22px 22px;display:flex;flex-direction:column;gap:8px;flex:1}
+.pcard .num{font:800 15px Manrope,sans-serif;color:var(--ord);letter-spacing:.06em}
+.pcard h3{font-size:30px}
+.pcard p{margin:0;color:var(--mute);font-size:15px;flex:1}
 .pcard .more{padding:6px 0 0}
 a.pcard:hover h3{color:var(--ord)}
 @media(max-width:1000px){.pcards{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -220,10 +222,10 @@ a.pcard:hover h3{color:var(--ord)}
   <h2 id="camp-h" data-t="cp.h">What Runs for Purpose is</h2>
   <p class="intro" data-t="cp.p">Hi, nice to have you here! On 14 March 2027 I'm running the Zurich Marató Barcelona, and I'd love for those 42.195 km to do some good. Together with the Fundació Esclerosi Múltiple (FEM), I'm turning my marathon into a charity run for people living with MS. My personal reason is simple: MS has been part of my family's life for as long as I can remember, and I want to be strong for the people around me who live with it.</p>
   <div class="pcards">
-   <a class="pcard" href="#race"><span class="num">01</span><h3 data-t="pc1.h">The run</h3><p data-t="pc1.p">42.195 km through Barcelona on 14 March 2027. A personal goal I set myself, and 15 weeks of training documented on the way.</p><span class="more" data-t="pc1.m">Race day →</span></a>
-   <a class="pcard" href="#about"><span class="num">02</span><h3 data-t="pc2.h">Why a charity run</h3><p data-t="pc2.p">The marathon was my goal, and I realised these kilometres could mean more. MS has been part of my family's story for as long as I can remember, and I want to help make a disease visible that too often stays invisible.</p><span class="more" data-t="pc2.m">Why I run →</span></a>
-   <a class="pcard" href="#fem"><span class="num">03</span><h3 data-t="pc3.h">The partner</h3><p data-t="pc3.p">I'm running together with the Fundació Esclerosi Múltiple (FEM) in Barcelona. Every donation goes directly to them, for research and for people living with MS.</p><span class="more" data-t="pc3.m">About the FEM →</span></a>
-   <a class="pcard" href="#donate"><span class="num">04</span><h3 data-t="pc4.h">How you can help</h3><p data-t="pc4.p">Donate any amount, from €1. €50 covers one kilometre, and my goal is all 42: €2,110. Or simply share the page with someone who might want to join in.</p><span class="more" data-t="pc4.m">Donate →</span></a>
+   <a class="pcard" href="#race"><svg viewBox="0 0 400 150" aria-hidden="true"><rect width="400" height="150" fill="#ff6a13"/><circle cx="320" cy="56" r="30" fill="#ffc37a"/><path d="M-10 124C80 80 160 140 250 104S350 70 410 86" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-dasharray="1 15"/><path d="M332 70V112" stroke="#1d1515" stroke-width="5" stroke-linecap="round"/><path d="M334 72H362L354 82L362 92H334Z" fill="#fff"/><text x="34" y="70" fill="#fff" style="font:900 46px 'Big Shoulders Display',Impact,sans-serif">42,195</text></svg><div class="bd"><span class="num">01</span><h3 data-t="pc1.h">The run</h3><p data-t="pc1.p">42.195 km through Barcelona on 14 March 2027. A personal goal I set myself, and 15 weeks of training documented on the way.</p><span class="more" data-t="pc1.m">Race day →</span></div></a>
+   <a class="pcard" href="#about"><svg viewBox="0 0 400 150" aria-hidden="true"><rect width="400" height="150" fill="#fdeee0"/><circle cx="200" cy="170" r="104" fill="#ffc37a"/><path d="M168 132L208 60C218 42 206 26 196 26S174 42 184 60L224 132" fill="none" stroke="#ff6a13" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/><circle cx="96" cy="48" r="6" fill="#ff6a13"/><circle cx="312" cy="40" r="5" fill="#0b5cad"/><circle cx="328" cy="92" r="4" fill="#ff6a13"/></svg><div class="bd"><span class="num">02</span><h3 data-t="pc2.h">Why a charity run</h3><p data-t="pc2.p">The marathon was my goal, and I realised these kilometres could mean more. MS has been part of my family's story for as long as I can remember, and I want to help make a disease visible that too often stays invisible.</p><span class="more" data-t="pc2.m">Why I run →</span></div></a>
+   <a class="pcard" href="#fem"><svg viewBox="0 0 400 150" aria-hidden="true"><rect width="400" height="150" fill="#0b5cad"/><circle cx="168" cy="78" r="46" fill="none" stroke="#fff" stroke-width="10"/><circle cx="232" cy="78" r="46" fill="#ff6a13" fill-opacity=".25" stroke="#ff6a13" stroke-width="10"/><path d="M200 96C186 86 182 78 182 72C182 64 188 60 194 60C197 60 199 62 200 64C201 62 203 60 206 60C212 60 218 64 218 72C218 78 214 86 200 96Z" fill="#fff"/></svg><div class="bd"><span class="num">03</span><h3 data-t="pc3.h">The partner</h3><p data-t="pc3.p">I'm running together with the Fundació Esclerosi Múltiple (FEM) in Barcelona. Every donation goes directly to them, for research and for people living with MS.</p><span class="more" data-t="pc3.m">About the FEM →</span></div></a>
+   <a class="pcard" href="#donate"><svg viewBox="0 0 400 150" aria-hidden="true"><rect width="400" height="150" fill="#ffc37a"/><g><rect x="34" y="92" width="6" height="22" rx="2" fill="#1d1515" fill-opacity="1"/><rect x="42" y="92" width="6" height="22" rx="2" fill="#1d1515" fill-opacity="1"/><rect x="50" y="92" width="6" height="22" rx="2" fill="#1d1515" fill-opacity="1"/><rect x="58" y="92" width="6" height="22" rx="2" fill="#1d1515" fill-opacity="1"/><rect x="66" y="92" width="6" height="22" rx="2" fill="#1d1515" fill-opacity="1"/><rect x="74" y="92" width="6" height="22" rx="2" fill="#1d1515" fill-opacity="1"/><rect x="82" y="92" width="6" height="22" rx="2" fill="#1d1515" fill-opacity="1"/><rect x="90" y="92" width="6" height="22" rx="2" fill="#1d1515" fill-opacity="1"/><rect x="98" y="92" width="6" height="22" rx="2" fill="#1d1515" fill-opacity="1"/><rect x="106" y="92" width="6" height="22" rx="2" fill="#fff" fill-opacity="0.6"/><rect x="114" y="92" width="6" height="22" rx="2" fill="#fff" fill-opacity="0.6"/><rect x="122" y="92" width="6" height="22" rx="2" fill="#fff" fill-opacity="0.6"/><rect x="130" y="92" width="6" height="22" rx="2" fill="#fff" fill-opacity="0.6"/><rect x="138" y="92" width="6" height="22" rx="2" fill="#fff" fill-opacity="0.6"/><rect x="146" y="92" width="6" height="22" rx="2" fill="#fff" fill-opacity="0.6"/><rect x="154" y="92" width="6" height="22" rx="2" fill="#fff" fill-opacity="0.6"/><rect x="162" y="92" width="6" height="22" rx="2" fill="#fff" fill-opacity="0.6"/><rect x="170" y="92" width="6" height="22" rx="2" fill="#fff" fill-opacity="0.6"/><rect x="178" y="92" width="6" height="22" rx="2" fill="#fff" fill-opacity="0.6"/><rect x="186" y="92" width="6" height="22" rx="2" fill="#fff" fill-opacity="0.6"/><rect x="194" y="92" width="6" height="22" rx="2" fill="#fff" fill-opacity="0.6"/><rect x="202" y="92" width="6" height="22" rx="2" fill="#fff" fill-opacity="0.6"/><rect x="210" y="92" width="6" height="22" rx="2" fill="#fff" fill-opacity="0.6"/><rect x="218" y="92" width="6" height="22" rx="2" fill="#fff" fill-opacity="0.6"/><rect x="226" y="92" width="6" height="22" rx="2" fill="#fff" fill-opacity="0.6"/><rect x="234" y="92" width="6" height="22" rx="2" fill="#fff" fill-opacity="0.6"/><rect x="242" y="92" width="6" height="22" rx="2" fill="#fff" fill-opacity="0.6"/><rect x="250" y="92" width="6" height="22" rx="2" fill="#fff" fill-opacity="0.6"/><rect x="258" y="92" width="6" height="22" rx="2" fill="#fff" fill-opacity="0.6"/><rect x="266" y="92" width="6" height="22" rx="2" fill="#fff" fill-opacity="0.6"/><rect x="274" y="92" width="6" height="22" rx="2" fill="#fff" fill-opacity="0.6"/><rect x="282" y="92" width="6" height="22" rx="2" fill="#fff" fill-opacity="0.6"/><rect x="290" y="92" width="6" height="22" rx="2" fill="#fff" fill-opacity="0.6"/><rect x="298" y="92" width="6" height="22" rx="2" fill="#fff" fill-opacity="0.6"/><rect x="306" y="92" width="6" height="22" rx="2" fill="#fff" fill-opacity="0.6"/><rect x="314" y="92" width="6" height="22" rx="2" fill="#fff" fill-opacity="0.6"/><rect x="322" y="92" width="6" height="22" rx="2" fill="#fff" fill-opacity="0.6"/><rect x="330" y="92" width="6" height="22" rx="2" fill="#fff" fill-opacity="0.6"/><rect x="338" y="92" width="6" height="22" rx="2" fill="#fff" fill-opacity="0.6"/><rect x="346" y="92" width="6" height="22" rx="2" fill="#fff" fill-opacity="0.6"/><rect x="354" y="92" width="6" height="22" rx="2" fill="#fff" fill-opacity="0.6"/><rect x="362" y="92" width="6" height="22" rx="2" fill="#fff" fill-opacity="0.6"/></g><circle cx="300" cy="52" r="30" fill="#ff6a13"/><text x="300" y="64" text-anchor="middle" fill="#fff" style="font:900 34px 'Big Shoulders Display',Impact,sans-serif">€</text><text x="34" y="70" fill="#1d1515" style="font:800 22px 'Big Shoulders Display',Impact,sans-serif">50 € = 1 km</text></svg><div class="bd"><span class="num">04</span><h3 data-t="pc4.h">How you can help</h3><p data-t="pc4.p">Donate any amount, from €1. €50 covers one kilometre, and my goal is all 42: €2,110. Or simply share the page with someone who might want to join in.</p><span class="more" data-t="pc4.m">Donate →</span></div></a>
   </div>
   <div class="ctas"><a class="btn or donate-btn" href="#donate" aria-disabled="true"></a><a class="btn ghost" href="#blog" data-t="h.c2">Read the blog</a></div>
  </div>
@@ -272,14 +274,20 @@ a.pcard:hover h3{color:var(--ord)}
 .rfacts div{background:var(--sand);border-radius:20px;padding:16px 18px}
 .rfacts strong{display:block;font:900 clamp(34px,4vw,46px)/1 "Big Shoulders Display",Impact,sans-serif;color:var(--ink)}
 .rfacts span{font-size:14px;color:var(--mute);font-weight:600}
-.rroad{background:var(--ink);color:#fff;border-radius:28px;padding:clamp(22px,3vw,34px)}
-.rroad h3{font-size:clamp(30px,3.6vw,40px);margin-bottom:18px}
-.rroad .stop{display:grid;grid-template-columns:88px minmax(0,1fr);gap:16px;padding:16px 0;border-top:1px solid #3a2c28}
-.rroad .stop b{font:900 30px/1 "Big Shoulders Display",Impact,sans-serif;color:var(--or)}
-.rroad .stop b small{display:block;font:700 13px Manrope,sans-serif;color:#cdbfb8;margin-top:4px}
+.rroad{background:linear-gradient(160deg,#fff4e8 0%,#ffd9b3 70%,#ffc08a 100%);color:var(--ink);border-radius:28px;padding:clamp(22px,3vw,34px);box-shadow:0 18px 40px -26px rgba(120,50,10,.45)}
+.rroad h3{font-size:clamp(30px,3.6vw,40px);margin-bottom:14px}
+.rroad .stops{position:relative;margin:0 0 10px}
+.rroad .stops::before{content:"";position:absolute;left:12px;top:22px;bottom:30px;border-left:5px dotted var(--or)}
+.rroad .stop{position:relative;display:grid;grid-template-columns:30px 84px minmax(0,1fr);gap:14px;padding:14px 0;align-items:start}
+.rroad .stop i{width:26px;height:26px;border-radius:50%;background:#fff;border:4px solid var(--ink);margin-top:2px;z-index:1}
+.rroad .stop.goal i{background:var(--or)}
+.rroad .stop b{font:900 30px/1 "Big Shoulders Display",Impact,sans-serif;color:var(--ink)}
+.rroad .stop b small{display:block;font:700 13px Manrope,sans-serif;color:var(--mute);margin-top:4px}
+.rroad .stop.goal b{color:var(--ord)}
 .rroad .stop h4{margin:0 0 4px;font-size:17px}
-.rroad .stop p{margin:0;color:#cdbfb8;font-size:15px}
-.rroad .more{color:var(--sun)}
+.rroad .stop p{margin:0;color:#4d3d36;font-size:15px}
+.rroad .more{color:var(--ord)}
+@media(max-width:480px){.rroad .stop{grid-template-columns:30px minmax(0,1fr)}.rroad .stop b{grid-column:2}.rroad .stop>div{grid-column:2}}
 @media(max-width:860px){.race .wrap{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="band race" id="race" aria-labelledby="race-h">
@@ -298,9 +306,10 @@ a.pcard:hover h3{color:var(--ord)}
   </div>
   <div class="rroad">
    <h3 data-t="rr.h">Road to the start line</h3>
-   <div class="stop"><b data-t="rr1.d">20.12.<small>2026</small></b><div><h4 data-t="rr1.h">10K at “Mou-te per l'esclerosi múltiple”</h4><p data-t="rr1.p">The FEM's charity run at the Circuit de Barcelona-Catalunya in Montmeló. The kick-off of my campaign.</p></div></div>
-   <div class="stop"><b data-t="rr2.d">15 <small>weeks</small></b><div><h4 data-t="rr2.h">Training block</h4><p data-t="rr2.p">Long runs, intervals and recovery, documented on the blog.</p></div></div>
-   <div class="stop"><b data-t="rr3.d">14.03.<small>2027</small></b><div><h4 data-t="rr3.h">Zurich Marató Barcelona</h4><p data-t="rr3.p">42.195 km for MS. Every kilometre counts.</p></div></div>
+   <div class="stops"><div class="stop"><i></i><b data-t="rr1.d">20.12.<small>2026</small></b><div><h4 data-t="rr1.h">10K at “Mou-te per l'esclerosi múltiple”</h4><p data-t="rr1.p">The FEM's charity run at the Circuit de Barcelona-Catalunya in Montmeló. The kick-off of my campaign.</p></div></div>
+   <div class="stop"><i></i><b data-t="rr2.d">15 <small>weeks</small></b><div><h4 data-t="rr2.h">Training block</h4><p data-t="rr2.p">Long runs, intervals and recovery, documented on the blog.</p></div></div>
+   <div class="stop goal"><i></i><b data-t="rr3.d">14.03.<small>2027</small></b><div><h4 data-t="rr3.h">Zurich Marató Barcelona</h4><p data-t="rr3.p">42.195 km for MS. Every kilometre counts.</p></div></div>
+   </div>
    <a class="more" href="#fem" data-t="rr.l">Meet my partner, the FEM →</a>
   </div>
  </div>

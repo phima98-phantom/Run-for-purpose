@@ -727,26 +727,16 @@ a.post:hover h3{color:var(--ord)}
 <main id="v-ai" data-view="ai" hidden>
 <style>
 .ahero{background:linear-gradient(#fff4e8 0%,#ffd9b3 100%)}
-.ahero .eyebrow,.made .eyebrow{font-weight:800;color:var(--ord);text-transform:uppercase;letter-spacing:.08em;font-size:13px;margin-bottom:10px}
 .ahero .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center}
 .ahero h1{font-size:clamp(56px,8.5vw,112px);font-weight:900;line-height:.9}
 .ahero .lede{color:#3d2c26;font-size:18px}
 .ahero .lede.k{color:var(--ink);font-weight:800}
 .ahero svg{width:100%;height:auto}
 @media(max-width:820px){.ahero .wrap{grid-template-columns:minmax(0,1fr)}.ahero svg{max-width:420px}}
-.loop .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center}
-.loop svg{width:100%;max-width:480px;height:auto;justify-self:center}
-.steps{display:grid;gap:18px;margin-top:26px}
-.step{display:grid;grid-template-columns:72px minmax(0,1fr);gap:14px;align-items:start}
-.step i{height:32px;border-radius:999px;display:grid;place-items:center;font:800 13px Manrope,sans-serif;font-style:normal;margin-top:2px}
-.step i.m{background:#fff;border:2px solid var(--ink)}
-.step i.c{background:var(--or)}
-.step h3{font-size:28px}
-.step p{margin:2px 0 0;color:var(--mute);font-size:15px}
-@media(max-width:860px){.loop .wrap{grid-template-columns:minmax(0,1fr)}}
-.made{background:var(--paper)}
-.loop,.lab{background:var(--sand)}
-.made h2{font-size:clamp(44px,6vw,72px)}
+.made{background:var(--sand)}
+.lab{background:var(--paper)}
+.made h2,.lab h2,.road h2,.g2 h2{font-size:clamp(44px,6vw,72px);font-weight:800}
+.ahero .eyebrow,.made .eyebrow,.lab .eyebrow,.road .eyebrow{font-weight:800;color:var(--ord);text-transform:uppercase;letter-spacing:.08em;font-size:13px;margin-bottom:10px}
 .mks{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px;margin-top:32px}
 .mk{grid-column:span 2;background:#fff;border-radius:24px;padding:22px;display:flex;flex-direction:column;gap:12px;box-shadow:0 14px 30px -26px rgba(120,50,10,.6)}
 .mk:nth-child(4),.mk:nth-child(5){grid-column:span 3}
@@ -801,7 +791,6 @@ a.post:hover h3{color:var(--ord)}
 .good{background:var(--or)}
 .g2 .eyebrow{font-weight:800;color:var(--ord);text-transform:uppercase;letter-spacing:.08em;font-size:13px;margin-bottom:10px}
 .g2top{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center}
-.g2 h2{font-size:clamp(44px,6.5vw,76px);font-weight:900}
 .g2 .lede{font-size:clamp(18px,1.7vw,21px);color:#3d2c26;font-weight:500;max-width:46ch}
 .gq{margin:0;background:var(--or);border-radius:28px;padding:clamp(24px,3.5vw,40px);position:relative;transform:rotate(1.5deg);box-shadow:0 24px 40px -26px rgba(120,50,10,.6)}
 .gq::before{content:"“";position:absolute;top:8px;left:22px;font:900 120px/1 "Big Shoulders Display",Impact,sans-serif;color:#fff;opacity:.9}
@@ -874,36 +863,6 @@ a.post:hover h3{color:var(--ord)}
  </div>
 </section>
 
-<section class="band loop" aria-labelledby="loop-h">
- <div class="wrap">
-  <svg viewBox="0 0 400 400" role="img" aria-label="A loop of four steps around a shared context, alternating between me and Claude">
-   <circle cx="200" cy="200" r="140" fill="none" stroke="#ff6a13" stroke-width="6" stroke-dasharray="2 12" stroke-linecap="round"/>
-   <g fill="none" stroke="#ff6a13" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M-8-9L4 0L-8 9" transform="translate(299 101) rotate(45)"/><path d="M-8-9L4 0L-8 9" transform="translate(299 299) rotate(135)"/><path d="M-8-9L4 0L-8 9" transform="translate(101 299) rotate(225)"/><path d="M-8-9L4 0L-8 9" transform="translate(101 101) rotate(315)"/>
-   </g>
-   <circle cx="200" cy="200" r="84" fill="#0b5cad"/>
-   <text x="200" y="196" text-anchor="middle" fill="#fff" style="font:800 22px 'Big Shoulders Display',Impact,sans-serif" data-t="ctx.l1">Shared</text>
-   <text x="200" y="222" text-anchor="middle" fill="#fff" style="font:800 22px 'Big Shoulders Display',Impact,sans-serif" data-t="ctx.l2">context</text>
-   <g style="font:800 24px 'Big Shoulders Display',Impact,sans-serif" text-anchor="middle">
-    <circle cx="200" cy="60" r="46" fill="#fff" stroke="#1d1515" stroke-width="4"/><text x="200" y="68" fill="#1d1515" data-t="who.me">Me</text>
-    <circle cx="340" cy="200" r="46" fill="#ff6a13"/><text x="340" y="208" fill="#1d1515">Claude</text>
-    <circle cx="200" cy="340" r="46" fill="#fff" stroke="#1d1515" stroke-width="4"/><text x="200" y="348" fill="#1d1515" data-t="who.me">Me</text>
-    <circle cx="60" cy="200" r="46" fill="#ff6a13"/><text x="60" y="208" fill="#1d1515">Claude</text>
-   </g>
-  </svg>
-  <div>
-   <h2 id="loop-h" data-t="lo.h">How we work together</h2>
-   <p class="lede" data-t="lo.p">Every piece of this project follows the same simple loop. I always have the first and the last word, and nothing starts from zero, because the context is written down once and stays there.</p>
-   <div class="steps">
-    <div class="step"><i class="m" data-t="who.me">Me</i><div><h3 data-t="st1.h">Set the goal</h3><p data-t="st1.p">What I want, why, and where the red lines are.</p></div></div>
-    <div class="step"><i class="c">Claude</i><div><h3 data-t="st2.h">Research and draft</h3><p data-t="st2.p">Looks things up, proposes options, writes the first version.</p></div></div>
-    <div class="step"><i class="m" data-t="who.me">Me</i><div><h3 data-t="st3.h">Challenge and decide</h3><p data-t="st3.p">I push back, pick, and add what only I know.</p></div></div>
-    <div class="step"><i class="c">Claude</i><div><h3 data-t="st4.h">Build and remember</h3><p data-t="st4.p">Turns the decision into the real thing and keeps it in the project context.</p></div></div>
-   </div>
-  </div>
- </div>
-</section>
-
 <section class="band made" aria-labelledby="mk-h">
  <div class="wrap">
   <p class="eyebrow" data-t="mk.e">AI first, human always</p>
@@ -942,6 +901,7 @@ a.post:hover h3{color:var(--ord)}
 
 <section class="band lab" aria-labelledby="lab-h">
  <div class="wrap">
+  <p class="eyebrow" data-t="lab.e">My training</p>
   <h2 id="lab-h" data-t="lab.h">Marathon Lab: my own training app</h2>
   <p class="lede" data-t="lab.p">I started with a 15-week marathon plan from running coach <a href="https://benparkes.com" target="_blank" rel="noopener">Ben Parkes</a>. Then I built my own app around it, connected to my Garmin through athletedata and the Claude connector (MCP). Plan, live data and coaching in one place.</p>
   <div class="flow">
@@ -965,7 +925,7 @@ a.post:hover h3{color:var(--ord)}
 
 
 <style>
-.road{background:var(--paper)}
+.road{background:var(--sand)}
 .weeks{display:grid;grid-template-columns:repeat(15,minmax(0,1fr));gap:5px;margin-top:28px;align-items:end}
 .wk{border-radius:8px 8px 4px 4px;background:#f1d3b8;display:flex;align-items:end;justify-content:center;padding-bottom:6px;font:800 16px "Big Shoulders Display",Impact,sans-serif;color:var(--mute)}
 .wk.done{background:#ffb27a;color:var(--ink)}
@@ -981,6 +941,7 @@ a.post:hover h3{color:var(--ord)}
 </style>
 <section class="band road" aria-labelledby="road-h">
  <div class="wrap">
+  <p class="eyebrow" data-t="rd.e">Training plan</p>
   <h2 id="road-h" data-t="rd.h">Road to 14 March</h2>
   <p class="lede" data-t="rd.p">Fifteen weeks of training, building up to race day. The orange bar is where I am right now.</p>
   <div class="weeks" id="weeks"></div>

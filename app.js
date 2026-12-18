@@ -126,19 +126,7 @@ const D = {
  "a.p1":["Bei Runs for Purpose geht es um die MS-Forschung und um die Menschen, die mit MS leben. KI ist nicht die Geschichte. Sie ist die Hilfe im Hintergrund, die es möglich macht, dass eine Person neben Vollzeitjob und fünfzehn Wochen Training eine ganze Spendenkampagne stemmt.","Runs for Purpose trata de la investigación de la EM y de las personas que viven con ella. La IA no es la historia. Es la ayuda en segundo plano que hace posible que una sola persona saque adelante toda una campaña solidaria junto a un trabajo a tiempo completo y quince semanas de entrenamiento."],
  "a.p2":["Ich bringe das Warum, die Menschen und die Kilometer. KI nimmt die Reibung aus allem drumherum.","Yo pongo el porqué, las personas y los kilómetros. La IA quita fricción a todo lo demás."],
  "r.a":["KI","IA"],
- "ctx.l1":["Gemeinsamer","Contexto"],
- "ctx.l2":["Kontext","compartido"],
  "who.me":["Ich","Yo"],
- "lo.h":["So arbeiten wir zusammen","Así trabajamos juntos"],
- "lo.p":["Jeder Teil dieses Projekts folgt derselben einfachen Schleife. Das erste und das letzte Wort habe immer ich, und nichts fängt bei null an, weil der Kontext einmal aufgeschrieben ist und bleibt.","Cada parte de este proyecto sigue el mismo ciclo sencillo. La primera y la última palabra siempre son mías, y nada empieza de cero, porque el contexto se escribe una vez y se queda."],
- "st1.h":["Ziel setzen","Fijar la meta"],
- "st1.p":["Was ich will, warum, und wo die roten Linien sind.","Qué quiero, por qué y dónde están los límites."],
- "st2.h":["Recherchieren und entwerfen","Investigar y proponer"],
- "st2.p":["Recherchiert, schlägt Optionen vor und schreibt die erste Version.","Busca información, plantea opciones y escribe la primera versión."],
- "st3.h":["Hinterfragen und entscheiden","Cuestionar y decidir"],
- "st3.p":["Ich hake nach, wähle aus und ergänze, was nur ich weiß.","Rebato, elijo y añado lo que solo yo sé."],
- "st4.h":["Umsetzen und merken","Construir y recordar"],
- "st4.p":["Macht aus der Entscheidung das fertige Ergebnis und hält es im Projektkontext fest.","Convierte la decisión en el resultado final y lo guarda en el contexto del proyecto."],
  "gd.h":["KI als Enabler für das Gute","La IA como impulso para hacer el bien"],
  "gd.p1":["Wohltätigen und sozialen Projekten fehlt selten das Herz. Es fehlen Zeit, Hände und Budget. Genau da kann KI helfen.","A los proyectos solidarios y sociales rara vez les falta corazón. Les faltan tiempo, manos y presupuesto. Ahí es donde la IA puede ayudar."],
  "gd.p2":["Vor der ersten E-Mail habe ich mein Warum, meine Ziele und meine roten Linien aufgeschrieben. Alles andere ist darauf aufgebaut, mit KI an meiner Seite:","Antes del primer correo, escribí mi porqué, mis objetivos y mis líneas rojas. Todo lo demás se construyó sobre esa base, con la IA a mi lado:"],
@@ -366,7 +354,9 @@ const D = {
  "gg3.p":["KI baut die Tools, für die ein kleines Projekt nie eine Agentur bezahlen könnte.","La IA construye las herramientas que un proyecto pequeño nunca podría pagarle a una agencia."],
  "gd.c":["Damit die Menschen ihre Energie in das stecken können, was nur sie können.","Para que las personas puedan dedicar su energía a lo que solo ellas pueden hacer."],
  "gd.dh":["KI-first vom ersten Tag an","Con IA desde el primer día"],
- "mk5.l":["So habe ich sie gebaut →","Así la construí →"]
+ "mk5.l":["So habe ich sie gebaut →","Así la construí →"],
+ "lab.e":["Mein Training","Mi entrenamiento"],
+ "rd.e":["Trainingsplan","Plan de entrenamiento"]
 };
 
 // ---- Text built by the script: [en, de, es] ----

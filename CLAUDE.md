@@ -1,0 +1,10 @@
+# Arbeitsregeln für Claude in diesem Repository
+
+Dieses Repository ist die Website „Run for Purpose“ (Cloudflare Pages).
+
+- `main` = LIVE-Umgebung. **Nie direkt auf `main` pushen.**
+- Alle Änderungen gehen auf den Branch `staging`. Cloudflare baut daraus automatisch eine Vorschau unter `staging.<projekt>.pages.dev`.
+- Nach dem Push auf `staging`: Pull Request `staging → main` öffnen (oder bestehenden aktualisieren) und Philip den Vorschau-Link schicken.
+- Live geht eine Änderung nur, wenn Philip den Pull Request auf GitHub selbst mergt.
+- Jeder neue Blogbeitrag braucht Text auf EN, DE und ES.
+- Schriften liegen in `fonts/`; keine externen Google-Fonts-Links einbauen.

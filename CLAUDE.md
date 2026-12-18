@@ -8,3 +8,4 @@ Dieses Repository ist die Website „Runs for Purpose“ (Cloudflare Workers mit
 - Live geht eine Änderung nur, wenn Philip den Pull Request auf GitHub selbst mergt.
 - Jeder neue Blogbeitrag braucht Text auf EN, DE und ES.
 - Schriften liegen in `fonts/`; keine externen Google-Fonts-Links einbauen.
+- JavaScript gehört in `app.js`, nie inline in `index.html` (die Content-Security-Policy in `_headers` blockiert Inline-Skripte). Externe Ressourcen nur nach Anpassung der CSP.

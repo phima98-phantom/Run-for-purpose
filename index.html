@@ -4,7 +4,24 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Runs for Purpose</title>
-<meta name="claude:search" content="A personal website and blog in English, German and Spanish for a charity marathon run for multiple sclerosis research, told as a story of human and AI collaboration. It has a landing page with a countdown and a race-bib donation tracker counted in kilometres, a blog, an explainer page about multiple sclerosis and the foundation it supports, a page showing how AI is used across training, research, building and communication and how it can be used for good, including a shared project cockpit, and an about page. Bright and sunny, in orange, Mediterranean blue and warm white, with an illustrated Barcelona beach at sunrise and a runner on the marathon route. Similar to a race diary, fundraising page or personal running blog.">
+<meta name="description" content="I'm running the Barcelona Marathon on 14 March 2027 as a charity run for multiple sclerosis research, together with the Fundació Esclerosi Múltiple (FEM). €50 funds one kilometre.">
+<meta name="theme-color" content="#ff6a13">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="canonical" href="https://runsforpurpose.org/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Runs for Purpose">
+<meta property="og:url" content="https://runsforpurpose.org/">
+<meta property="og:title" content="Runs for Purpose · 42.195 km for MS research">
+<meta property="og:description" content="Barcelona Marathon, 14 March 2027: a charity run for multiple sclerosis research with the FEM. €50 funds one kilometre. Corro por la investigación de la esclerosis múltiple.">
+<meta property="og:image" content="https://runsforpurpose.org/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Runs for Purpose: an illustrated Barcelona skyline at sunrise with runners on the beach and a race bib reading 42 km">
+<meta property="og:locale" content="en_GB">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:locale:alternate" content="es_ES">
+<meta name="twitter:card" content="summary_large_image">
 <style>
 /* Self-hosted fonts (Big Shoulders Display, Manrope) */
 @font-face{font-family:'Big Shoulders Display';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/big-shoulders-display-latin-ext-700-normal.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;}
@@ -53,7 +70,8 @@ main[hidden]{display:none}
 nav{position:sticky;top:0;z-index:20;background:rgba(255,250,245,.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 nav .in{display:flex;align-items:center;gap:14px;padding:8px max(4vw,12px)}
 .logo{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font:800 26px/1 "Big Shoulders Display",Impact,sans-serif;white-space:nowrap;flex:none}
-.links{display:flex;gap:2px;overflow-x:auto;margin-left:auto;scrollbar-width:none}
+.menu{display:flex;align-items:center;gap:14px;margin-left:auto}
+.links{display:flex;gap:2px}
 .links a{flex:none;color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;padding:11px 12px;border-radius:999px}
 .links a:hover{background:var(--sand)}
 .links a[aria-current=page]{background:var(--sand);color:var(--ord)}
@@ -61,8 +79,25 @@ nav .in{display:flex;align-items:center;gap:14px;padding:8px max(4vw,12px)}
 .lang{display:flex;gap:2px;background:var(--sand);border-radius:999px;padding:3px;flex:none}
 .lang button{min-height:38px;min-width:38px;border:0;border-radius:999px;background:transparent;font:800 13px Manrope,sans-serif;color:var(--mute);cursor:pointer}
 .lang button[aria-pressed=true]{background:#fff;color:var(--ink)}
-@media(max-width:860px){.logo span{display:none}}
-@media(max-width:560px){.links a[data-v=home]{display:none}.links a{padding:11px 9px;font-size:14px}}
+.don-m,.burger{display:none}
+.don-m{min-height:42px;padding:0 18px;font-size:15px;margin-left:auto}
+.burger{width:46px;height:46px;border:2px solid var(--ink);border-radius:999px;background:#fff;cursor:pointer;place-items:center;flex:none;padding:0}
+.burger span,.burger span::before,.burger span::after{display:block;width:18px;height:2.5px;background:var(--ink);border-radius:2px;position:relative;transition:transform .2s,background .2s}
+.burger span::before,.burger span::after{content:"";position:absolute;left:0}
+.burger span::before{top:-6px}.burger span::after{top:6px}
+nav.open .burger span{background:transparent}
+nav.open .burger span::before{transform:translateY(6px) rotate(45deg)}
+nav.open .burger span::after{transform:translateY(-6px) rotate(-45deg)}
+@media(max-width:1140px){
+ .don-m{display:inline-flex}.burger{display:grid}
+ .menu{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;gap:14px;padding:10px max(4vw,12px) 20px;background:var(--paper);border-bottom:1px solid var(--line);box-shadow:0 24px 30px -24px rgba(80,30,10,.35);max-height:calc(100vh - 70px);overflow-y:auto}
+ nav.open .menu{display:flex}
+ .links{flex-direction:column;gap:2px}
+ .links a{font-size:18px;padding:13px 14px}
+ .links a.don{display:none}
+ .lang{align-self:flex-start}
+}
+@media(max-width:359px){.logo span{display:none}}
 </style>
 <nav aria-label="Main">
  <div class="in">
@@ -70,12 +105,16 @@ nav .in{display:flex;align-items:center;gap:14px;padding:8px max(4vw,12px)}
    <svg width="26" height="34" viewBox="0 0 26 34" aria-hidden="true"><path d="M5 31L16 12C19 7 16 3 13 3S7 7 10 12L21 31" fill="none" stroke="#ff6a13" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
    <span>Runs for Purpose</span>
   </a>
-  <div class="links" id="links">
-   <a href="#home" data-v="home" data-t="n.home">Home</a><a href="#blog" data-v="blog" data-t="n.blog">Blog</a><a href="#ms" data-v="ms" data-t="n.ms">About MS</a><a href="#fem" data-v="fem" data-t="n.fem">Partner</a><a href="#human-ai" data-v="human-ai" data-t="n.ai">Human × AI</a><a href="#about" data-v="about" data-t="n.about">Who am I</a><a class="don" href="#donate" data-t="n.don">Donate</a>
+  <div class="menu" id="menu">
+   <div class="links" id="links">
+    <a href="#home" data-v="home" data-t="n.home">Home</a><a href="#blog" data-v="blog" data-t="n.blog">Blog</a><a href="#ms" data-v="ms" data-t="n.ms">About MS</a><a href="#fem" data-v="fem" data-t="n.fem">Partner</a><a href="#ai" data-v="ai" data-t="n.ai">How AI helps me</a><a href="#about" data-v="about" data-t="n.about">Who am I</a><a class="don" href="#donate" data-t="n.don">Donate</a>
+   </div>
+   <div class="lang" id="lang" role="group" aria-label="Language">
+    <button type="button" data-l="en">EN</button><button type="button" data-l="de">DE</button><button type="button" data-l="es">ES</button>
+   </div>
   </div>
-  <div class="lang" id="lang" role="group" aria-label="Language">
-   <button type="button" data-l="en">EN</button><button type="button" data-l="de">DE</button><button type="button" data-l="es">ES</button>
-  </div>
+  <a class="btn or don-m" href="#donate" data-t="n.don">Donate</a>
+  <button type="button" class="burger" id="burger" aria-expanded="false" aria-controls="menu" aria-label="Menu"><span></span></button>
  </div>
 </nav>
 
@@ -89,9 +128,11 @@ nav .in{display:flex;align-items:center;gap:14px;padding:8px max(4vw,12px)}
 .hero .sub{font-size:clamp(17px,1.7vw,21px);color:#3d2c26;margin:18px 0 24px;max-width:44ch;font-weight:500}
 .ctas{display:flex;flex-wrap:wrap;gap:12px}
 .count{background:#fff;border-radius:24px;padding:20px 22px;box-shadow:0 18px 40px -24px rgba(120,50,10,.45)}
-.cdrow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;text-align:center;padding-bottom:14px;border-bottom:1px solid var(--line)}
-.cdrow strong{display:block;font:900 clamp(40px,5vw,60px)/1 "Big Shoulders Display",Impact,sans-serif}
-.cdrow span{font-size:13px;color:var(--mute);font-weight:600}
+.cdrow{display:flex;justify-content:center;align-items:flex-end;gap:clamp(14px,2.4vw,26px);text-align:center;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.cdrow strong{display:block;font:900 clamp(28px,3vw,34px)/1 "Big Shoulders Display",Impact,sans-serif;color:#4d3d36}
+.cdrow>div:first-child strong{font-size:clamp(72px,8vw,96px);color:var(--ink)}
+.cdrow>div:first-child span{font-size:15px;color:var(--ink)}
+.cdrow span{font-size:12px;color:var(--mute);font-weight:600}
 .prog{margin-top:14px;text-decoration:none;color:inherit;display:block}
 .pl{display:flex;justify-content:space-between;gap:10px;font-size:13px;font-weight:700;color:var(--mute)}
 .pl b{color:var(--ink)}
@@ -111,7 +152,7 @@ nav .in{display:flex;align-items:center;gap:14px;padding:8px max(4vw,12px)}
  <div class="wrap top">
   <div>
    <h1>Runs for Purpose</h1>
-   <p class="sub" data-t="h.sub">I'm running the Barcelona Marathon on 14 March 2027, and I've decided to make those 42.195 km count: as a charity run for multiple sclerosis research. One runner, AI as a companion, and 15 weeks to tell the story.</p>
+   <p class="sub" data-t="h.sub">I'm running the Barcelona Marathon on 14 March 2027, and I've decided to make those 42.195 km count: as a charity run for multiple sclerosis research. One runner, 15 weeks of training and a little help from AI along the way.</p>
    <div class="ctas"><a class="btn or" href="#donate" data-t="h.c1">Support the run</a><a class="btn ghost" href="#blog" data-t="h.c2">Read the blog</a></div>
   </div>
   <div class="count">
@@ -120,7 +161,7 @@ nav .in{display:flex;align-items:center;gap:14px;padding:8px max(4vw,12px)}
     <div><strong id="cd-h">–</strong><span data-t="cd.h">hours</span></div>
     <div><strong id="cd-m">–</strong><span data-t="cd.m">minutes</span></div>
    </div>
-   <a class="prog" href="#human-ai"><div class="pl"><span data-t="cd.tr">Training journey</span><b id="pr-t"></b></div><div class="segs" id="sg-t" aria-hidden="true"></div></a>
+   <a class="prog" href="#ai"><div class="pl"><span data-t="cd.tr">Training journey</span><b id="pr-t"></b></div><div class="segs" id="sg-t" aria-hidden="true"></div></a>
    <a class="prog" href="#donate"><div class="pl"><span data-t="cd.fu">Funded for MS research</span><b id="pr-f"></b></div><div class="segs f" id="sg-f" aria-hidden="true"></div></a>
    <p data-t="cd.r">Zurich Marató Barcelona · Sunday 14 March 2027 · 8:30 start</p>
   </div>
@@ -178,7 +219,7 @@ nav .in{display:flex;align-items:center;gap:14px;padding:8px max(4vw,12px)}
   <g fill="#ffd3a8"><rect x="790" y="374" width="140" height="4" rx="2"/><rect x="810" y="390" width="100" height="4" rx="2" opacity=".8"/><rect x="828" y="406" width="64" height="4" rx="2" opacity=".6"/><rect x="842" y="422" width="36" height="4" rx="2" opacity=".4"/></g>
   <g fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="3" stroke-linecap="round"><path d="M80 400q20-8 40 0M300 424q20-8 40 0M520 396q20-8 40 0M1060 410q20-8 40 0M680 432q20-8 40 0"/></g>
   <g transform="translate(600 392)"><path d="M-2 20H48L40 29H6Z" fill="#fff"/><path d="M24 18V-26L44 16Z" fill="#fff"/><path d="M21 18V-16L4 16Z" fill="#ffd3a8"/></g>
-  <g transform="translate(250 410) scale(.6)"><path d="M-2 20H48L40 29H6Z" fill="#fff" opacity=".85"/><path d="M24 18V-26L44 16Z" fill="#fff" opacity=".85"/></g>
+  <g transform="translate(330 380) scale(.6)"><path d="M-2 20H48L40 29H6Z" fill="#fff" opacity=".85"/><path d="M24 18V-26L44 16Z" fill="#fff" opacity=".85"/></g>
   <path d="M0 470C300 450 720 482 1200 456V560H0Z" fill="url(#sand)"/>
   <g stroke="#3a1d28" stroke-linecap="round" fill="none">
    <g transform="translate(-58 0)"><path d="M96 520C92 480 100 450 118 424" stroke-width="9"/>
@@ -195,10 +236,10 @@ nav .in{display:flex;align-items:center;gap:14px;padding:8px max(4vw,12px)}
   <g id="marks"></g>
   <g id="others"></g>
   <g id="me"><ellipse cx="0" cy="2" rx="22" ry="4" fill="#3a1d28" opacity=".2"/><use href="#rn" style="color:#ff6a13"/></g>
+  <rect id="me-bg" rx="14" fill="#1d1515" fill-opacity=".72"/>
   <text id="me-tag" class="lbl me-tag" text-anchor="middle" style="fill:#fff"></text>
  </svg>
 </header>
-
 <style>
 .camp .wrap{max-width:1240px}
 .camp h2{font-size:clamp(44px,6vw,72px)}
@@ -227,94 +268,51 @@ a.pcard:hover h3{color:var(--ord)}
    <a class="pcard" href="#fem"><svg viewBox="0 0 400 150" aria-hidden="true"><rect width="400" height="150" fill="#0b5cad"/><circle cx="168" cy="78" r="46" fill="none" stroke="#fff" stroke-width="10"/><circle cx="232" cy="78" r="46" fill="#ff6a13" fill-opacity=".25" stroke="#ff6a13" stroke-width="10"/><path d="M200 96C186 86 182 78 182 72C182 64 188 60 194 60C197 60 199 62 200 64C201 62 203 60 206 60C212 60 218 64 218 72C218 78 214 86 200 96Z" fill="#fff"/></svg><div class="bd"><span class="num">03</span><h3 data-t="pc3.h">The partner</h3><p data-t="pc3.p">I'm running together with the Fundació Esclerosi Múltiple (FEM) in Barcelona. Every donation goes directly to them, for research and for people living with MS.</p><span class="more" data-t="pc3.m">About the FEM →</span></div></a>
    <a class="pcard" href="#donate"><svg viewBox="0 0 400 150" aria-hidden="true"><rect width="400" height="150" fill="#ffc37a"/><g><rect x="34" y="92" width="6" height="22" rx="2" fill="#1d1515" fill-opacity="1"/><rect x="42" y="92" width="6" height="22" rx="2" fill="#1d1515" fill-opacity="1"/><rect x="50" y="92" width="6" height="22" rx="2" fill="#1d1515" fill-opacity="1"/><rect x="58" y="92" width="6" height="22" rx="2" fill="#1d1515" fill-opacity="1"/><rect x="66" y="92" width="6" height="22" rx="2" fill="#1d1515" fill-opacity="1"/><rect x="74" y="92" width="6" height="22" rx="2" fill="#1d1515" fill-opacity="1"/><rect x="82" y="92" width="6" height="22" rx="2" fill="#1d1515" fill-opacity="1"/><rect x="90" y="92" width="6" height="22" rx="2" fill="#1d1515" fill-opacity="1"/><rect x="98" y="92" width="6" height="22" rx="2" fill="#1d1515" fill-opacity="1"/><rect x="106" y="92" width="6" height="22" rx="2" fill="#fff" fill-opacity="0.6"/><rect x="114" y="92" width="6" height="22" rx="2" fill="#fff" fill-opacity="0.6"/><rect x="122" y="92" width="6" height="22" rx="2" fill="#fff" fill-opacity="0.6"/><rect x="130" y="92" width="6" height="22" rx="2" fill="#fff" fill-opacity="0.6"/><rect x="138" y="92" width="6" height="22" rx="2" fill="#fff" fill-opacity="0.6"/><rect x="146" y="92" width="6" height="22" rx="2" fill="#fff" fill-opacity="0.6"/><rect x="154" y="92" width="6" height="22" rx="2" fill="#fff" fill-opacity="0.6"/><rect x="162" y="92" width="6" height="22" rx="2" fill="#fff" fill-opacity="0.6"/><rect x="170" y="92" width="6" height="22" rx="2" fill="#fff" fill-opacity="0.6"/><rect x="178" y="92" width="6" height="22" rx="2" fill="#fff" fill-opacity="0.6"/><rect x="186" y="92" width="6" height="22" rx="2" fill="#fff" fill-opacity="0.6"/><rect x="194" y="92" width="6" height="22" rx="2" fill="#fff" fill-opacity="0.6"/><rect x="202" y="92" width="6" height="22" rx="2" fill="#fff" fill-opacity="0.6"/><rect x="210" y="92" width="6" height="22" rx="2" fill="#fff" fill-opacity="0.6"/><rect x="218" y="92" width="6" height="22" rx="2" fill="#fff" fill-opacity="0.6"/><rect x="226" y="92" width="6" height="22" rx="2" fill="#fff" fill-opacity="0.6"/><rect x="234" y="92" width="6" height="22" rx="2" fill="#fff" fill-opacity="0.6"/><rect x="242" y="92" width="6" height="22" rx="2" fill="#fff" fill-opacity="0.6"/><rect x="250" y="92" width="6" height="22" rx="2" fill="#fff" fill-opacity="0.6"/><rect x="258" y="92" width="6" height="22" rx="2" fill="#fff" fill-opacity="0.6"/><rect x="266" y="92" width="6" height="22" rx="2" fill="#fff" fill-opacity="0.6"/><rect x="274" y="92" width="6" height="22" rx="2" fill="#fff" fill-opacity="0.6"/><rect x="282" y="92" width="6" height="22" rx="2" fill="#fff" fill-opacity="0.6"/><rect x="290" y="92" width="6" height="22" rx="2" fill="#fff" fill-opacity="0.6"/><rect x="298" y="92" width="6" height="22" rx="2" fill="#fff" fill-opacity="0.6"/><rect x="306" y="92" width="6" height="22" rx="2" fill="#fff" fill-opacity="0.6"/><rect x="314" y="92" width="6" height="22" rx="2" fill="#fff" fill-opacity="0.6"/><rect x="322" y="92" width="6" height="22" rx="2" fill="#fff" fill-opacity="0.6"/><rect x="330" y="92" width="6" height="22" rx="2" fill="#fff" fill-opacity="0.6"/><rect x="338" y="92" width="6" height="22" rx="2" fill="#fff" fill-opacity="0.6"/><rect x="346" y="92" width="6" height="22" rx="2" fill="#fff" fill-opacity="0.6"/><rect x="354" y="92" width="6" height="22" rx="2" fill="#fff" fill-opacity="0.6"/><rect x="362" y="92" width="6" height="22" rx="2" fill="#fff" fill-opacity="0.6"/></g><circle cx="300" cy="52" r="30" fill="#ff6a13"/><text x="300" y="64" text-anchor="middle" fill="#fff" style="font:900 34px 'Big Shoulders Display',Impact,sans-serif">€</text><text x="34" y="70" fill="#1d1515" style="font:800 22px 'Big Shoulders Display',Impact,sans-serif">50 € = 1 km</text></svg><div class="bd"><span class="num">04</span><h3 data-t="pc4.h">How you can help</h3><p data-t="pc4.p">Donate any amount, from €1. €50 covers one kilometre, and my goal is all 42: €2,110. Or simply share the page with someone who might want to join in.</p><span class="more" data-t="pc4.m">Donate →</span></div></a>
   </div>
-  <div class="ctas"><a class="btn or donate-btn" href="#donate" aria-disabled="true"></a><a class="btn ghost" href="#blog" data-t="h.c2">Read the blog</a></div>
- </div>
-</section>
-
-
-<style>
-.hi{background:var(--sand)}
-.hi .wrap{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
-.hi .lead{font-size:clamp(19px,1.8vw,22px);font-weight:600;line-height:1.5;color:var(--ink);margin-top:14px;max-width:62ch}
-.facets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:22px 0 18px}
-.facets div{background:#fff;border-radius:18px;padding:16px 18px}
-.facets h3{font-size:26px;color:var(--ord);margin-bottom:6px}
-.facets p{margin:0;font-size:15px;color:#4d3d36}
-@media(max-width:960px){.facets{grid-template-columns:minmax(0,1fr)}}
-.avatar{aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffc37a,#ff6a13 60%,#c94a08);display:grid;place-items:center;font:900 96px "Big Shoulders Display",Impact,sans-serif;color:#fff;overflow:hidden;border:6px solid #fff}
-.avatar img,.photo img{width:100%;height:100%;object-fit:cover;display:block}
-.avatar img{object-position:50% 30%}
-.hi h2{font-size:clamp(40px,5vw,56px)}
-.hi .lede{color:#4d3d36;font-size:18px}
-.hi .lede.k{color:var(--ink);font-weight:800}
-@media(max-width:640px){.hi .wrap{grid-template-columns:minmax(0,1fr)}.avatar{width:140px;font-size:72px}}
-</style>
-<section class="band hi" aria-labelledby="hi-h">
- <div class="wrap">
-  <div class="avatar ph" aria-hidden="true">P</div>
-  <div>
-   <h2 id="hi-h" data-t="hi.h">Hi, I'm Philip</h2>
-   <p class="lead" data-t="hi.p">I'm the person behind Runs for Purpose: a consultant by profession, a runner out of passion, and at home in more than one country. I like goals that feel a little too big at first, and then I take them on step by step, kilometre by kilometre. A few things about me:</p>
-   <div class="facets">
-    <div><h3 data-t="hf1.h">At work</h3><p data-t="hf1.p">Strategy consultant for data and AI transformation. I help organisations put AI to work, and that is where the idea comes from to run this project AI-native.</p></div>
-    <div><h3 data-t="hf2.h">On the road</h3><p data-t="hf2.p">For two years I have set myself races as personal strategic goals. Long runs taught me patience, and that growth starts outside the comfort zone.</p></div>
-    <div><h3 data-t="hf3.h">In life</h3><p data-t="hf3.p">Between Germany, Spain and Portugal: a Master's in Lisbon, my family and my working life in Germany, my partner and her family in Spain. Barcelona is where it all comes together.</p></div>
-   </div>
-   <p class="lede k" data-t="hi.k">Run with me: donate, share, or simply follow along.</p>
-   <a class="more" href="#about" data-t="hi.m">My story and why I run →</a>
-  </div>
  </div>
 </section>
 
 <style>
-.race .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:start}
-.race .eyebrow{font-weight:800;color:var(--ord);text-transform:uppercase;letter-spacing:.08em;font-size:13px;margin-bottom:10px}
-.race h2{font-size:clamp(44px,6vw,72px)}
-.rfacts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:22px}
-.rfacts div{background:var(--sand);border-radius:20px;padding:16px 18px}
-.rfacts strong{display:block;font:900 clamp(34px,4vw,46px)/1 "Big Shoulders Display",Impact,sans-serif;color:var(--ink)}
-.rfacts span{font-size:14px;color:var(--mute);font-weight:600}
-.rroad{background:linear-gradient(160deg,#fff4e8 0%,#ffd9b3 70%,#ffc08a 100%);color:var(--ink);border-radius:28px;padding:clamp(22px,3vw,34px);box-shadow:0 18px 40px -26px rgba(120,50,10,.45)}
-.rroad h3{font-size:clamp(30px,3.6vw,40px);margin-bottom:14px}
-.rroad .stops{position:relative;margin:0 0 10px}
-.rroad .stop:not(.goal)::after{content:"";position:absolute;left:11px;top:44px;bottom:-16px;border-left:5px dotted var(--or)}
-.rroad .stop{position:relative;display:grid;grid-template-columns:30px 84px minmax(0,1fr);gap:14px;padding:14px 0;align-items:start}
-.rroad .stop i{width:26px;height:26px;border-radius:50%;background:#fff;border:4px solid var(--ink);margin-top:2px;z-index:1}
-.rroad .stop.goal i{background:var(--or)}
-.rroad .stop b{font:900 30px/1 "Big Shoulders Display",Impact,sans-serif;color:var(--ink)}
-.rroad .stop b small{display:block;font:700 13px Manrope,sans-serif;color:var(--mute);margin-top:4px}
-.rroad .stop.goal b{color:var(--ord)}
-.rroad .stop h4{margin:0 0 4px;font-size:17px}
-.rroad .stop p{margin:0;color:#4d3d36;font-size:15px}
-.rroad .more{color:var(--ord)}
-@media(max-width:480px){.rroad .stop{grid-template-columns:30px minmax(0,1fr)}.rroad .stop b{grid-column:2}.rroad .stop>div{grid-column:2}}
-@media(max-width:860px){.race .wrap{grid-template-columns:minmax(0,1fr)}}
+.fund{background:var(--or)}
+.fund .wrap{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.bib{background:#fff;border-radius:18px;position:relative;transform:rotate(-2.5deg);box-shadow:0 24px 40px -22px rgba(80,20,0,.55);overflow:hidden}
+.bib .t{background:var(--sea);color:#fff;padding:12px 22px;font:800 22px "Big Shoulders Display",Impact,sans-serif;display:flex;justify-content:space-between}
+.bib .n{padding:14px 22px 6px;font:900 clamp(96px,15vw,150px)/.9 "Big Shoulders Display",Impact,sans-serif;text-align:center}
+.bib .n small{font-size:.38em;font-weight:800}
+.bib .c{padding:0 22px 22px;text-align:center;font-weight:700;color:var(--mute)}
+.bib i{position:absolute;width:14px;height:14px;border-radius:50%;background:#d9cfc8;border:3px solid #a99a90}
+.fund h2{font-size:clamp(38px,5vw,60px)}
+.fund p{font-weight:600;color:#2a1a12;margin-top:12px}
+.kms{display:grid;grid-template-columns:repeat(42,minmax(0,1fr));gap:3px;margin-top:24px}
+.kms i{height:34px;border-radius:4px;background:rgba(29,21,21,.16)}
+.kms i.on{background:var(--ink)}
+.kms i:nth-child(10n){box-shadow:inset 0 -7px 0 rgba(255,255,255,.4)}
+.scale{display:flex;justify-content:space-between;font-size:13px;font-weight:700;margin:6px 0 24px}
+.give{display:flex;flex-wrap:wrap;gap:16px 24px;align-items:center}
+.qrm{display:flex;gap:14px;align-items:center;background:#fff;border-radius:18px;padding:12px 16px 12px 12px;max-width:340px}
+.qrm div{width:84px;height:84px;flex:none;border:3px dashed var(--ink);border-radius:10px;display:grid;place-items:center;font:900 22px "Big Shoulders Display",Impact,sans-serif}
+.qrm p{margin:0;font-size:14px;font-weight:600;color:var(--ink)}
+@media(max-width:820px){.fund .wrap{grid-template-columns:minmax(0,1fr)}.bib{max-width:380px}.kms{gap:2px}.kms i{height:24px}}
 </style>
-<section class="band race" id="race" aria-labelledby="race-h">
+<section class="band fund" id="fund" aria-labelledby="fund-h">
  <div class="wrap">
-  <div>
-   <p class="eyebrow" data-t="rc.e">Race day</p>
-   <h2 id="race-h">Zurich Marató Barcelona</h2>
-   <p class="lede" data-t="rc.p">On 14 March 2027 I'll run the Barcelona Marathon: 42.195 km on a flat, fast course from the modernist avenues of the Eixample to the seafront. One of the biggest marathons in Europe, and the race I've chosen to make count for more.</p>
-   <div class="rfacts">
-    <div><strong data-t="rf1.n">14.03.2027</strong><span data-t="rf1.t">Sunday, 8:30 start on Passeig de Gràcia</span></div>
-    <div><strong data-t="rf2.n">42.195 km</strong><span data-t="rf2.t">through the heart of Barcelona</span></div>
-    <div><strong>Top 4</strong><span data-t="rf3.t">among Europe's marathons</span></div>
-    <div><strong data-t="rf4.n">32,000</strong><span data-t="rf4.t">runners at the 2026 record edition</span></div>
-   </div>
-   <a class="more" href="https://zurichmaratobarcelona.es/en" target="_blank" rel="noopener" data-t="rc.l">Official race website →</a>
+  <div class="bib" aria-hidden="true">
+   <i style="top:58px;left:10px"></i><i style="top:58px;right:10px"></i><i style="bottom:10px;left:10px"></i><i style="bottom:10px;right:10px"></i>
+   <div class="t"><span>Runs for Purpose</span><span>BCN 2027</span></div>
+   <div class="n">42<small> km</small></div>
+   <div class="c" data-t="bib.c">€50 each · €2,110 for MS research</div>
   </div>
-  <div class="rroad">
-   <h3 data-t="rr.h">Road to the start line</h3>
-   <div class="stops"><div class="stop"><i></i><b data-t="rr1.d">20.12.<small>2026</small></b><div><h4 data-t="rr1.h">10K at “Mou-te per l'esclerosi múltiple”</h4><p data-t="rr1.p">The FEM's charity run at the Circuit de Barcelona-Catalunya in Montmeló. The kick-off of my campaign.</p></div></div>
-   <div class="stop"><i></i><b data-t="rr2.d">15 <small>weeks</small></b><div><h4 data-t="rr2.h">Training block</h4><p data-t="rr2.p">Long runs, intervals and recovery, documented on the blog.</p></div></div>
-   <div class="stop goal"><i></i><b data-t="rr3.d">14.03.<small>2027</small></b><div><h4 data-t="rr3.h">Zurich Marató Barcelona</h4><p data-t="rr3.p">42.195 km for MS. Every kilometre counts.</p></div></div>
+  <div>
+   <h2 id="fund-h"></h2>
+   <p data-t="f.p">Every kilometre is worth €50, and any amount counts, from €1. All donations go straight to the Fundació Esclerosi Múltiple (FEM) in Barcelona.</p>
+   <div class="kms" id="kms" aria-hidden="true"></div>
+   <div class="scale"><span data-t="s.0">Start</span><span>10</span><span data-t="s.h">Half</span><span>30</span><span data-t="s.f">Finish</span></div>
+   <div class="give">
+    <a class="btn donate-btn" href="#donate" aria-disabled="true"></a>
+    <div class="qrm"><div aria-hidden="true">QR</div><p data-t="qr.m">The QR code to scan and donate appears here, together with the donation page. Same code as on my race shirt.</p></div>
    </div>
-   <a class="more" href="#fem" data-t="rr.l">Meet my partner, the FEM →</a>
   </div>
  </div>
 </section>
-
 
 <style>
 .ms .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
@@ -378,44 +376,85 @@ a.pcard:hover h3{color:var(--ord)}
 </section>
 
 <style>
-.fund{background:var(--or)}
-.fund .wrap{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
-.bib{background:#fff;border-radius:18px;position:relative;transform:rotate(-2.5deg);box-shadow:0 24px 40px -22px rgba(80,20,0,.55);overflow:hidden}
-.bib .t{background:var(--sea);color:#fff;padding:12px 22px;font:800 22px "Big Shoulders Display",Impact,sans-serif;display:flex;justify-content:space-between}
-.bib .n{padding:14px 22px 6px;font:900 clamp(96px,15vw,150px)/.9 "Big Shoulders Display",Impact,sans-serif;text-align:center}
-.bib .n small{font-size:.38em;font-weight:800}
-.bib .c{padding:0 22px 22px;text-align:center;font-weight:700;color:var(--mute)}
-.bib i{position:absolute;width:14px;height:14px;border-radius:50%;background:#d9cfc8;border:3px solid #a99a90}
-.fund h2{font-size:clamp(38px,5vw,60px)}
-.fund p{font-weight:600;color:#2a1a12;margin-top:12px}
-.kms{display:grid;grid-template-columns:repeat(42,minmax(0,1fr));gap:3px;margin-top:24px}
-.kms i{height:34px;border-radius:4px;background:rgba(29,21,21,.16)}
-.kms i.on{background:var(--ink)}
-.kms i:nth-child(10n){box-shadow:inset 0 -7px 0 rgba(255,255,255,.4)}
-.scale{display:flex;justify-content:space-between;font-size:13px;font-weight:700;margin:6px 0 24px}
-.give{display:flex;flex-wrap:wrap;gap:16px 24px;align-items:center}
-.qrm{display:flex;gap:14px;align-items:center;background:#fff;border-radius:18px;padding:12px 16px 12px 12px;max-width:340px}
-.qrm div{width:84px;height:84px;flex:none;border:3px dashed var(--ink);border-radius:10px;display:grid;place-items:center;font:900 22px "Big Shoulders Display",Impact,sans-serif}
-.qrm p{margin:0;font-size:14px;font-weight:600;color:var(--ink)}
-@media(max-width:820px){.fund .wrap{grid-template-columns:minmax(0,1fr)}.bib{max-width:380px}.kms{gap:2px}.kms i{height:24px}}
+.race .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:start}
+.race .eyebrow{font-weight:800;color:var(--ord);text-transform:uppercase;letter-spacing:.08em;font-size:13px;margin-bottom:10px}
+.race h2{font-size:clamp(44px,6vw,72px)}
+.rfacts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:22px}
+.rfacts div{background:var(--sand);border-radius:20px;padding:16px 18px}
+.rfacts strong{display:block;font:900 clamp(34px,4vw,46px)/1 "Big Shoulders Display",Impact,sans-serif;color:var(--ink)}
+.rfacts span{font-size:14px;color:var(--mute);font-weight:600}
+.rroad{background:linear-gradient(160deg,#fff4e8 0%,#ffd9b3 70%,#ffc08a 100%);color:var(--ink);border-radius:28px;padding:clamp(22px,3vw,34px);box-shadow:0 18px 40px -26px rgba(120,50,10,.45)}
+.rroad h3{font-size:clamp(30px,3.6vw,40px);margin-bottom:14px}
+.rroad .stops{position:relative;margin:0 0 10px}
+.rroad .stop:not(.goal)::after{content:"";position:absolute;left:11px;top:44px;bottom:-16px;border-left:5px dotted var(--or)}
+.rroad .stop{position:relative;display:grid;grid-template-columns:30px 84px minmax(0,1fr);gap:14px;padding:14px 0;align-items:start}
+.rroad .stop i{width:26px;height:26px;border-radius:50%;background:#fff;border:4px solid var(--ink);margin-top:2px;z-index:1}
+.rroad .stop.goal i{background:var(--or)}
+.rroad .stop b{font:900 30px/1 "Big Shoulders Display",Impact,sans-serif;color:var(--ink)}
+.rroad .stop b small{display:block;font:700 13px Manrope,sans-serif;color:var(--mute);margin-top:4px}
+.rroad .stop.goal b{color:var(--ord)}
+.rroad .stop h4{margin:0 0 4px;font-size:17px}
+.rroad .stop p{margin:0;color:#4d3d36;font-size:15px}
+.rroad .more{color:var(--ord)}
+@media(max-width:480px){.rroad .stop{grid-template-columns:30px minmax(0,1fr)}.rroad .stop b{grid-column:2}.rroad .stop>div{grid-column:2}}
+@media(max-width:860px){.race .wrap{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section class="band fund" id="fund" aria-labelledby="fund-h">
+<section class="band race" id="race" aria-labelledby="race-h">
  <div class="wrap">
-  <div class="bib" aria-hidden="true">
-   <i style="top:58px;left:10px"></i><i style="top:58px;right:10px"></i><i style="bottom:10px;left:10px"></i><i style="bottom:10px;right:10px"></i>
-   <div class="t"><span>Runs for Purpose</span><span>BCN 2027</span></div>
-   <div class="n">42<small> km</small></div>
-   <div class="c" data-t="bib.c">€50 each · €2,110 for MS research</div>
-  </div>
   <div>
-   <h2 id="fund-h"></h2>
-   <p data-t="f.p">Every kilometre is worth €50, and any amount counts, from €1. All donations go straight to the Fundació Esclerosi Múltiple (FEM) in Barcelona.</p>
-   <div class="kms" id="kms" aria-hidden="true"></div>
-   <div class="scale"><span data-t="s.0">Start</span><span>10</span><span data-t="s.h">Half</span><span>30</span><span data-t="s.f">Finish</span></div>
-   <div class="give">
-    <a class="btn donate-btn" href="#donate" aria-disabled="true"></a>
-    <div class="qrm"><div aria-hidden="true">QR</div><p data-t="qr.m">The QR code to scan and donate appears here, together with the donation page. Same code as on my race shirt.</p></div>
+   <p class="eyebrow" data-t="rc.e">Race day</p>
+   <h2 id="race-h">Zurich Marató Barcelona</h2>
+   <p class="lede" data-t="rc.p">On 14 March 2027 I'll run the Barcelona Marathon: 42.195 km on a flat, fast course from the modernist avenues of the Eixample to the seafront. One of the biggest marathons in Europe, and the race I've chosen to make count for more.</p>
+   <div class="rfacts">
+    <div><strong data-t="rf1.n">14.03.2027</strong><span data-t="rf1.t">Sunday, 8:30 start on Passeig de Gràcia</span></div>
+    <div><strong data-t="rf2.n">42.195 km</strong><span data-t="rf2.t">through the heart of Barcelona</span></div>
+    <div><strong>Top 4</strong><span data-t="rf3.t">among Europe's marathons</span></div>
+    <div><strong data-t="rf4.n">32,000</strong><span data-t="rf4.t">runners at the 2026 record edition</span></div>
    </div>
+   <p class="src" style="margin-top:12px" data-t="rc.src">Sources: <a href="https://zurichmaratobarcelona.es/en" target="_blank" rel="noopener">Zurich Marató Barcelona</a> (top 4 in Europe, 2027 registration) · <a href="https://www.barcelona.cat/infobarcelona/en/all-bibs-for-the-zurich-marato-barcelona-have-now-sold-out-with-32000-registered-participants-for-the-2026-edition_1588947.html" target="_blank" rel="noopener">City of Barcelona</a> (32,000 runners, 2026).</p>
+   <a class="more" href="https://zurichmaratobarcelona.es/en" target="_blank" rel="noopener" data-t="rc.l">Official race website →</a>
+  </div>
+  <div class="rroad">
+   <h3 data-t="rr.h">Road to the start line</h3>
+   <div class="stops"><div class="stop"><i></i><b data-t="rr1.d">20.12.<small>2026</small></b><div><h4 data-t="rr1.h">10K at “Mou-te per l'esclerosi múltiple”</h4><p data-t="rr1.p">The FEM's charity run at the Circuit de Barcelona-Catalunya in Montmeló. The kick-off of my campaign.</p></div></div>
+   <div class="stop"><i></i><b data-t="rr2.d">15 <small>weeks</small></b><div><h4 data-t="rr2.h">Training block</h4><p data-t="rr2.p">Long runs, intervals and recovery, documented on the blog.</p></div></div>
+   <div class="stop goal"><i></i><b data-t="rr3.d">14.03.<small>2027</small></b><div><h4 data-t="rr3.h">Zurich Marató Barcelona</h4><p data-t="rr3.p">42.195 km for MS. Every kilometre counts.</p></div></div>
+   </div>
+   <a class="more" href="#fem" data-t="rr.l">Meet my partner, the FEM →</a>
+  </div>
+ </div>
+</section>
+
+<style>
+.hi{background:var(--sand)}
+.hi .wrap{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
+.hi .lead{font-size:clamp(19px,1.8vw,22px);font-weight:600;line-height:1.5;color:var(--ink);margin-top:14px;max-width:62ch}
+.facets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:22px 0 18px}
+.facets div{background:#fff;border-radius:18px;padding:16px 18px}
+.facets h3{font-size:26px;color:var(--ord);margin-bottom:6px}
+.facets p{margin:0;font-size:15px;color:#4d3d36}
+@media(max-width:960px){.facets{grid-template-columns:minmax(0,1fr)}}
+.avatar{aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffc37a,#ff6a13 60%,#c94a08);display:grid;place-items:center;font:900 96px "Big Shoulders Display",Impact,sans-serif;color:#fff;overflow:hidden;border:6px solid #fff}
+.avatar img,.photo img{width:100%;height:100%;object-fit:cover;display:block}
+.avatar img{object-position:50% 30%}
+.hi h2{font-size:clamp(40px,5vw,56px)}
+.hi .lede{color:#4d3d36;font-size:18px}
+.hi .lede.k{color:var(--ink);font-weight:800}
+@media(max-width:640px){.hi .wrap{grid-template-columns:minmax(0,1fr)}.avatar{width:140px;font-size:72px}}
+</style>
+<section class="band hi" aria-labelledby="hi-h">
+ <div class="wrap">
+  <div class="avatar ph" aria-hidden="true">P</div>
+  <div>
+   <h2 id="hi-h" data-t="hi.h">Hi, I'm Philip</h2>
+   <p class="lead" data-t="hi.p">I'm the person behind Runs for Purpose: a consultant by profession, a runner out of passion, and at home in more than one country. I like goals that feel a little too big at first, and then I take them on step by step, kilometre by kilometre. A few things about me:</p>
+   <div class="facets">
+    <div><h3 data-t="hf1.h">At work</h3><p data-t="hf1.p">Strategy consultant for data and AI transformation. I help organisations put AI to work, and that is where the idea comes from to run this project AI-native.</p></div>
+    <div><h3 data-t="hf2.h">On the road</h3><p data-t="hf2.p">For two years I have set myself races as personal strategic goals. Long runs taught me patience, and that growth starts outside the comfort zone.</p></div>
+    <div><h3 data-t="hf3.h">In life</h3><p data-t="hf3.p">Between Germany, Spain and Portugal: a Master's in Lisbon, my family and my working life in Germany, my partner and her family in Spain. Barcelona is where it all comes together.</p></div>
+   </div>
+   <p class="lede k" data-t="hi.k">Run with me: donate, share, or simply follow along.</p>
+   <a class="more" href="#about" data-t="hi.m">My story and why I run →</a>
   </div>
  </div>
 </section>
@@ -433,15 +472,15 @@ a.pcard:hover h3{color:var(--ord)}
 <section class="band ways" aria-labelledby="ways-h">
  <div class="wrap">
   <h2 id="ways-h" data-t="w.h">One goal, three ways in</h2>
-  <p class="lede" data-t="w.p">The marathon is the finish line. The story is how you get there: with a purpose, with a plan, and with AI at my side.</p>
+  <p class="lede" data-t="w.p">The marathon is the finish line. The story is how you get there: with a purpose, with a plan, and with a little help from AI.</p>
   <div class="grid">
    <a class="way" href="#blog">
     <svg viewBox="0 0 400 200" aria-hidden="true"><rect width="400" height="200" fill="#ff6a13"/><circle cx="300" cy="70" r="44" fill="#ffc37a"/><path d="M-10 160C90 110 170 190 260 140S360 100 410 120" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-dasharray="1 16"/><rect x="60" y="40" width="120" height="96" rx="10" fill="#fff"/><path d="M80 66H160M80 86H160M80 106H138" stroke="#1d1515" stroke-width="7" stroke-linecap="round"/></svg>
     <div><h3 data-t="w1.h">The blog</h3><p data-t="w1.p">Stories from the road to Barcelona: training, purpose, MS and what I learn along the way.</p><span class="more" data-t="w1.m">Read the blog →</span></div>
    </a>
-   <a class="way" href="#human-ai">
+   <a class="way" href="#ai">
     <svg viewBox="0 0 400 200" aria-hidden="true"><rect width="400" height="200" fill="#0b5cad"/><circle cx="165" cy="100" r="62" fill="none" stroke="#fff" stroke-width="10"/><circle cx="235" cy="100" r="62" fill="#ff6a13" fill-opacity=".25" stroke="#ff6a13" stroke-width="10"/><circle cx="200" cy="100" r="9" fill="#fff"/></svg>
-    <div><h3 data-t="n.ai">Human × AI</h3><p data-t="w2.p">The system behind it: how AI runs through every part of the project, and why I believe it can do real good.</p><span class="more" data-t="w2.m">See how it works →</span></div>
+    <div><h3 data-t="n.ai">Human × AI</h3><p data-t="w2.p">The helper in the background: how AI made it possible to run this campaign next to work and training.</p><span class="more" data-t="w2.m">See how it helps →</span></div>
    </a>
    <a class="way" href="#about">
     <svg viewBox="0 0 400 200" aria-hidden="true"><rect width="400" height="200" fill="#fdeee0"/><circle cx="200" cy="230" r="120" fill="#ffc37a"/><circle cx="200" cy="82" r="38" fill="#1d1515"/><path d="M128 200C134 148 164 128 200 128S266 148 272 200Z" fill="#ff6a13"/></svg>
@@ -454,7 +493,7 @@ a.pcard:hover h3{color:var(--ord)}
 <style>
 .latest{background:var(--sand)}
 .lhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px;margin-bottom:26px}
-.posts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.posts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:start}
 .post{background:#fff;border-radius:24px;overflow:hidden;display:flex;flex-direction:column;text-decoration:none;color:var(--ink);box-shadow:0 14px 34px -28px rgba(120,50,10,.55)}
 .post .art{height:160px;width:100%;display:block}
 .post div{padding:18px 22px 24px;display:flex;flex-direction:column;gap:8px;flex:1}
@@ -462,6 +501,14 @@ a.pcard:hover h3{color:var(--ord)}
 .post p{margin:0;color:var(--mute);font-size:15px}
 .meta{font-size:13px;color:var(--ord);font-weight:700}
 .post.soon .art{filter:saturate(.55)}
+.upnext{background:#fff;border-radius:24px;padding:22px 24px;box-shadow:0 14px 34px -28px rgba(120,50,10,.55)}
+.upnext h3{font-size:30px;margin-bottom:6px}
+.upnext ul{list-style:none;margin:0;padding:0}
+.upnext li{padding:12px 0;border-top:1px solid var(--line);display:grid;gap:2px}
+.upnext li:first-child{border-top:0}
+.upnext .meta{color:var(--mute)}
+.upnext b{font-size:16px;line-height:1.35}
+.chips[hidden]{display:none}
 .post.soon .meta{color:var(--mute)}
 .post.feat{grid-column:span 2}
 .post.feat .art{height:240px}
@@ -476,8 +523,6 @@ a.post:hover h3{color:var(--ord)}
   <div class="posts" id="latest"></div>
  </div>
 </section>
-
-
 
 <style>
 .cta{background:var(--sea);color:#fff}
@@ -500,6 +545,7 @@ a.post:hover h3{color:var(--ord)}
   </div>
  </div>
 </section>
+
 </main>
 
 <!-- ================= BLOG ================= -->
@@ -675,13 +721,14 @@ a.post:hover h3{color:var(--ord)}
 </main>
 
 <!-- ================= HUMAN × AI ================= -->
-<main id="v-human-ai" data-view="human-ai" hidden>
+<main id="v-ai" data-view="ai" hidden>
 <style>
-.ahero{background:var(--sea);color:#fff}
+.ahero{background:linear-gradient(#fff4e8 0%,#ffd9b3 100%)}
+.ahero .eyebrow,.made .eyebrow{font-weight:800;color:var(--ord);text-transform:uppercase;letter-spacing:.08em;font-size:13px;margin-bottom:10px}
 .ahero .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center}
-.ahero h1{font-size:clamp(64px,10vw,128px);font-weight:900;line-height:.9}
-.ahero .lede{color:#dbe8f7;font-size:18px}
-.ahero .lede.k{color:#fff;font-weight:700}
+.ahero h1{font-size:clamp(56px,8.5vw,112px);font-weight:900;line-height:.9}
+.ahero .lede{color:#3d2c26;font-size:18px}
+.ahero .lede.k{color:var(--ink);font-weight:800}
 .ahero svg{width:100%;height:auto}
 @media(max-width:820px){.ahero .wrap{grid-template-columns:minmax(0,1fr)}.ahero svg{max-width:420px}}
 .loop .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center}
@@ -694,26 +741,23 @@ a.post:hover h3{color:var(--ord)}
 .step h3{font-size:28px}
 .step p{margin:2px 0 0;color:var(--mute);font-size:15px}
 @media(max-width:860px){.loop .wrap{grid-template-columns:minmax(0,1fr)}}
-.arenas{background:var(--sand)}
-.hub{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.82fr) minmax(0,1fr);grid-template-areas:"a1 ctx a2" "a3 ctx a4";gap:18px;margin-top:32px}
-.ctx{grid-area:ctx;background:var(--or);border-radius:28px;padding:28px 24px;display:flex;flex-direction:column;justify-content:center;gap:14px}
-.ctx h3{font-size:44px}
-.ctx p{margin:0;color:#2a1a12;font-weight:500}
-.tagz{display:flex;flex-wrap:wrap;gap:6px}
-.tagz span{background:rgba(255,255,255,.88);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:700}
-.arena{background:#fff;border-radius:24px;padding:22px;display:flex;flex-direction:column;gap:12px;box-shadow:0 14px 30px -26px rgba(120,50,10,.6)}
-.arena header{display:flex;gap:12px;align-items:center}
-.arena header svg{width:48px;height:48px;flex:none}
-.arena h3{font-size:32px}
-.arena header small{display:block;font-size:13px;color:var(--mute);font-weight:700}
-.bub{max-width:92%;padding:11px 14px;border-radius:18px;font-size:15px;line-height:1.45}
-.bub b{display:block;font-size:12px;font-weight:800;margin-bottom:2px;opacity:.75}
-.bub.me{align-self:flex-end;background:var(--or);color:var(--ink);border-bottom-right-radius:4px}
-.bub.cl{align-self:flex-start;background:var(--sea);color:#fff;border-bottom-left-radius:4px}
-.outs{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:8px;border-top:1px solid var(--line)}
-.outs span{background:var(--sand);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:700}
-@media(max-width:960px){.hub{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"ctx ctx" "a1 a2" "a3 a4"}}
-@media(max-width:640px){.hub{grid-template-columns:minmax(0,1fr);grid-template-areas:"ctx" "a1" "a2" "a3" "a4"}}
+.made{background:var(--sand)}
+.made h2{font-size:clamp(44px,6vw,72px)}
+.mks{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px;margin-top:32px}
+.mk{grid-column:span 2;background:#fff;border-radius:24px;padding:22px;display:flex;flex-direction:column;gap:12px;box-shadow:0 14px 30px -26px rgba(120,50,10,.6)}
+.mk:nth-child(4),.mk:nth-child(5){grid-column:span 3}
+.mk header{display:flex;gap:12px;align-items:center}
+.mk header svg{width:52px;height:52px;flex:none}
+.mk header small{display:block;font-size:13px;color:var(--ord);font-weight:700}
+.mk h3{font-size:32px}
+.mk>p{margin:0;color:#4d3d36;font-size:15px}
+.mk dl{margin:auto 0 0;display:grid;gap:8px;padding-top:12px;border-top:1px solid var(--line)}
+.mk dl div{display:grid;grid-template-columns:52px minmax(0,1fr);gap:10px;align-items:start}
+.mk dt{background:#fff;border:2px solid var(--ink);border-radius:999px;font:800 12px/1 Manrope,sans-serif;text-align:center;padding:6px 0}
+.mk dt.ai{background:var(--or);border-color:var(--or)}
+.mk dd{margin:0;font-size:14px;color:var(--mute)}
+@media(max-width:960px){.mks{grid-template-columns:repeat(2,minmax(0,1fr))}.mk,.mk:nth-child(4),.mk:nth-child(5){grid-column:auto}.mk:nth-child(5){grid-column:span 2}}
+@media(max-width:640px){.mks{grid-template-columns:minmax(0,1fr)}.mk:nth-child(5){grid-column:auto}}
 .flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-top:32px;align-items:stretch}
 .node{background:#fff;border-radius:22px;padding:20px;position:relative;box-shadow:0 14px 30px -26px rgba(120,50,10,.6)}
 .node.hot{background:var(--or)}
@@ -733,17 +777,18 @@ a.post:hover h3{color:var(--ord)}
 <section class="band ahero" aria-labelledby="ai-h">
  <div class="wrap">
   <div>
-   <h1 id="ai-h" data-t="n.ai">Human × AI</h1>
-   <p class="lede" data-t="a.p1">I see AI as a companion for reaching my own strategic goals. Not a tool I open now and then, but part of every process behind this goal: woven in AI-native, kept up to date with context, and tailored to get me to the start line on 14 March. And across the finish.</p>
-   <p class="lede k" data-t="a.p2">I bring the why, the decisions and the kilometres. Claude brings research, drafts, code and speed. Together we spar until it is good.</p>
+   <p class="eyebrow" data-t="ai.e">Behind the scenes</p>
+   <h1 id="ai-h" data-t="n.ai">How AI helps me</h1>
+   <p class="lede" data-t="a.p1">Runs for Purpose is about MS research and the people who live with MS. AI is not the story. It is the helper in the background that makes it possible for one person to run a whole charity campaign next to a full-time job and fifteen weeks of training.</p>
+   <p class="lede k" data-t="a.p2">I bring the why, the people and the kilometres. AI takes the friction out of everything around them.</p>
   </div>
-  <svg viewBox="0 0 400 300" role="img" aria-label="Two overlapping rings, one for the human and one for AI, with a running route through the overlap">
-   <circle cx="150" cy="150" r="110" fill="none" stroke="#fff" stroke-width="12"/>
-   <circle cx="250" cy="150" r="110" fill="#ff6a13" fill-opacity=".2" stroke="#ff6a13" stroke-width="12"/>
-   <path d="M40 240C120 120 200 240 262 146S340 92 372 70" fill="none" stroke="#ffc37a" stroke-width="6" stroke-linecap="round" stroke-dasharray="1 14"/>
-   <circle cx="200" cy="170" r="11" fill="#ff6a13" stroke="#fff" stroke-width="4"/>
-   <text x="110" y="30" text-anchor="middle" fill="#fff" style="font:800 28px 'Big Shoulders Display',Impact,sans-serif" data-t="r.h">Human</text>
-   <text x="300" y="30" text-anchor="middle" fill="#ffc37a" style="font:800 28px 'Big Shoulders Display',Impact,sans-serif" data-t="r.a">AI</text>
+  <svg viewBox="0 0 400 300" role="img" aria-label="Two overlapping rings, one for me and one for AI, with a running route through the overlap">
+   <circle cx="150" cy="150" r="110" fill="#fff" fill-opacity=".55" stroke="#1d1515" stroke-width="10"/>
+   <circle cx="250" cy="150" r="110" fill="#ff6a13" fill-opacity=".18" stroke="#ff6a13" stroke-width="10"/>
+   <path d="M40 240C120 120 200 240 262 146S340 92 372 70" fill="none" stroke="#c94a08" stroke-width="6" stroke-linecap="round" stroke-dasharray="1 14"/>
+   <path d="M200 184C186 174 180 166 180 159C180 151 186 147 192 147C195 147 198 149 200 152C202 149 205 147 208 147C214 147 220 151 220 159C220 166 214 174 200 184Z" fill="#ff6a13" stroke="#fff" stroke-width="3"/>
+   <text x="110" y="30" text-anchor="middle" fill="#1d1515" style="font:800 28px 'Big Shoulders Display',Impact,sans-serif" data-t="who.me">Me</text>
+   <text x="300" y="30" text-anchor="middle" fill="#c94a08" style="font:800 28px 'Big Shoulders Display',Impact,sans-serif" data-t="r.a">AI</text>
   </svg>
  </div>
 </section>
@@ -772,10 +817,10 @@ a.post:hover h3{color:var(--ord)}
  <div class="wrap">
   <div class="top2">
    <div>
-    <h2 id="good-h" data-t="gd.h">AI for good, starting with one runner</h2>
-    <p class="lede" data-t="gd.p1">This project is also a test: can one person, with AI as a companion, run a charity campaign that would normally take a small team? So far the answer is yes. Research, a partnership pitch in Spanish, a website in three languages, a race shirt design and a training app, all alongside work and training.</p>
-    <p class="lede" data-t="gd.p2">I believe that human and AI working together can do real good for society: for charities, for research and for social projects, as long as it is used with care. That is what I want to show here.</p>
-    <p class="lede k" data-t="gd.k">And I hope it inspires you to start something of your own.</p>
+    <h2 id="good-h" data-t="gd.h">AI as an enabler for good</h2>
+    <p class="lede" data-t="gd.p1">Charities and social projects rarely lack heart. They lack time, hands and budget. That is exactly where AI can help: it researches, drafts, translates and builds, so the people involved can spend their energy on what only they can do.</p>
+    <p class="lede" data-t="gd.p2">I wanted to try this for real, so I set up this project AI-first from day one. Before the first email, I wrote down my why, my goals and my red lines. Everything else was built on top of that with AI at my side: the campaign, my training, my race shirt, and even the tool I use to keep track of it all.</p>
+    <p class="lede k" data-t="gd.k">If it works for one runner, it can work for a small charity, a school project or a neighbourhood initiative too.</p>
    </div>
    <div>
     <h3 style="font-size:30px;margin-bottom:14px" data-t="gd.rh">How I use it responsibly</h3>
@@ -808,8 +853,8 @@ a.post:hover h3{color:var(--ord)}
    </g>
   </svg>
   <div>
-   <h2 id="loop-h" data-t="lo.h">How we spar</h2>
-   <p class="lede" data-t="lo.p">Every piece of this project runs through the same loop. Nothing goes out without my decision, and nothing starts from zero, because the context is always there.</p>
+   <h2 id="loop-h" data-t="lo.h">How we work together</h2>
+   <p class="lede" data-t="lo.p">Every piece of this project follows the same simple loop. I always have the first and the last word, and nothing starts from zero, because the context is written down once and stays there.</p>
    <div class="steps">
     <div class="step"><i class="m" data-t="who.me">Me</i><div><h3 data-t="st1.h">Set the goal</h3><p data-t="st1.p">What I want, why, and where the red lines are.</p></div></div>
     <div class="step"><i class="c">Claude</i><div><h3 data-t="st2.h">Research and draft</h3><p data-t="st2.p">Looks things up, proposes options, writes the first version.</p></div></div>
@@ -820,39 +865,36 @@ a.post:hover h3{color:var(--ord)}
  </div>
 </section>
 
-<section class="band arenas" aria-labelledby="ar-h">
+<section class="band made" aria-labelledby="mk-h">
  <div class="wrap">
-  <h2 id="ar-h" data-t="ar.h">Four arenas, one companion</h2>
-  <p class="lede" data-t="ar.p">Where AI shows up in this project, each with a typical exchange.</p>
-  <div class="hub">
-   <div class="ctx">
-    <h3 data-t="ctx.h">Shared context</h3>
-    <p data-t="ctx.p">One project with Claude holds everything. Every arena draws on it, and every result flows back into it.</p>
-    <div class="tagz"><span data-t="cx1">My why</span><span data-t="cx2">Tone guardrails</span><span data-t="cx3">Donation model</span><span data-t="cx4">FEM contacts</span><span data-t="cx5">Training plan</span><span data-t="cx6">Design</span></div>
-   </div>
-   <article class="arena" style="grid-area:a1">
-    <header><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="#fdeee0"/><path d="M8 28H15L19 16L25 36L30 22L33 28H40" fill="none" stroke="#ff6a13" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg><div><h3 data-t="a1.h">Train</h3><small data-t="a1.s">App builder and coach</small></div></header>
-    <div class="bub me"><b data-t="who.me">Me</b><span data-t="a1.m">Compare Sunday's long run with the plan. Was I too fast?</span></div>
-    <div class="bub cl"><b>Claude</b><span data-t="a1.c">Pulls the run from Garmin, checks pace and heart rate against the session, and suggests how to pace the next one.</span></div>
-    <div class="outs"><span>Marathon Lab</span><span data-t="a1.o2">AI coach</span><span data-t="a1.o3">Sessions on the watch</span></div>
+  <p class="eyebrow" data-t="mk.e">AI first, human always</p>
+  <h2 id="mk-h" data-t="mk.h">What AI made possible</h2>
+  <p class="lede" data-t="mk.p">Five things I could not have built alone next to work and training, and who did what.</p>
+  <div class="mks">
+   <article class="mk">
+    <header><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="#fdeee0"/><path d="M15 33L24 13L33 33" fill="none" stroke="#ff6a13" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M24 30C21 28 19.5 26.5 19.5 25C19.5 23.5 20.7 22.6 21.9 22.6C22.8 22.6 23.5 23.1 24 23.8C24.5 23.1 25.2 22.6 26.1 22.6C27.3 22.6 28.5 23.5 28.5 25C28.5 26.5 27 28 24 30Z" fill="#0b5cad"/></svg><div><small data-t="mk1.s">Partner, donations, launch</small><h3 data-t="mk1.h">The campaign</h3></div></header>
+    <p data-t="mk1.p">Finding the right partner for MS research in Barcelona, a simple donation model and a launch plan for every channel.</p>
+    <dl><div><dt data-t="who.me">Me</dt><dd data-t="mk1.m">The cause, every decision and every conversation with the FEM.</dd></div><div><dt class="ai" data-t="r.a">AI</dt><dd data-t="mk1.a">Research on foundations and platforms, a first pitch in Spanish, and post drafts in three languages.</dd></div></dl>
    </article>
-   <article class="arena" style="grid-area:a2">
-    <header><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="#fdeee0"/><circle cx="21" cy="21" r="9" fill="none" stroke="#0b5cad" stroke-width="3.5"/><path d="M28 28L36 36" stroke="#0b5cad" stroke-width="4" stroke-linecap="round"/></svg><div><h3 data-t="a2.h">Research and partner</h3><small data-t="a2.s">MS, FEM and the plan</small></div></header>
-    <div class="bub me"><b data-t="who.me">Me</b><span data-t="a2.m">Who funds MS research in Barcelona, and how do I get them on board?</span></div>
-    <div class="bub cl"><b>Claude</b><span data-t="a2.c">Maps the foundations and how they connect, finds the right contact and drafts the email in Spanish.</span></div>
-    <div class="outs"><span data-t="a2.o1">FEM partnership</span><span data-t="a2.o2">MS facts</span><span data-t="a2.o3">Donation model</span></div>
+   <article class="mk">
+    <header><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="#fdeee0"/><path d="M8 28H15L19 16L25 36L30 22L33 28H40" fill="none" stroke="#ff6a13" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg><div><small data-t="mk2.s">Marathon Lab</small><h3 data-t="mk2.h">My training</h3></div></header>
+    <p data-t="mk2.p">My own training app around a 15-week plan, connected to my Garmin watch.</p>
+    <dl><div><dt data-t="who.me">Me</dt><dd data-t="mk2.m">The plan, the runs, and honest feedback after each one.</dd></div><div><dt class="ai" data-t="r.a">AI</dt><dd data-t="mk2.a">Built the app with me, compares plan and reality, and suggests how to pace the next run.</dd></div></dl>
    </article>
-   <article class="arena" style="grid-area:a3">
-    <header><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="#fdeee0"/><path d="M18 16L10 24L18 32M30 16L38 24L30 32M27 13L21 35" fill="none" stroke="#1d1515" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg><div><h3 data-t="a3.h">Build and write</h3><small data-t="a3.s">Website, blog, race shirt</small></div></header>
-    <div class="bub me"><b data-t="who.me">Me</b><span data-t="a3.m">Build my blog: Barcelona at sunrise, in three languages.</span></div>
-    <div class="bub cl"><b>Claude</b><span data-t="a3.c">Designs and codes the site, drafts posts in my voice and translates them.</span></div>
-    <div class="outs"><span data-t="a3.o1">This website</span><span data-t="a3.o2">Blog posts</span><span data-t="a3.o3">Shirt design</span></div>
+   <article class="mk">
+    <header><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="#fdeee0"/><path d="M17 13L12 16L9 23L14 25L15 36H33L34 25L39 23L36 16L31 13C29.5 15.5 27 17 24 17S18.5 15.5 17 13Z" fill="#ff6a13"/><rect x="21" y="24" width="7" height="7" rx="1" fill="#fff"/></svg><div><small data-t="mk3.s">Runs for Purpose shirt</small><h3 data-t="mk3.h">The race shirt</h3></div></header>
+    <p data-t="mk3.p">A shirt with a QR code that leads straight to the donation page, worn on race day.</p>
+    <dl><div><dt data-t="who.me">Me</dt><dd data-t="mk3.m">The idea, the look, and finding someone to make a single one.</dd></div><div><dt class="ai" data-t="r.a">AI</dt><dd data-t="mk3.a">Design drafts, print-ready files and research on who can produce just one shirt.</dd></div></dl>
    </article>
-   <article class="arena" style="grid-area:a4">
-    <header><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="#fdeee0"/><path d="M11 20H17L31 12V36L17 28H11Z" fill="#ff6a13"/><path d="M17 28L20 37" stroke="#1d1515" stroke-width="3.5" stroke-linecap="round"/><path d="M36 19Q39 24 36 29" fill="none" stroke="#1d1515" stroke-width="3" stroke-linecap="round"/></svg><div><h3 data-t="a4.h">Reach people</h3><small data-t="a4.s">Channel strategy</small></div></header>
-    <div class="bub me"><b data-t="who.me">Me</b><span data-t="a4.m">After the 10K I want to launch on Instagram, WhatsApp and LinkedIn.</span></div>
-    <div class="bub cl"><b>Claude</b><span data-t="a4.c">Plans the timing, writes a version for each audience and language, and keeps every channel on message.</span></div>
-    <div class="outs"><span data-t="a4.o1">Launch plan</span><span data-t="a4.o2">Post drafts</span><span data-t="a4.o3">Weekly updates</span><span data-t="a4.o4">Project cockpit</span></div>
+   <article class="mk">
+    <header><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="#fdeee0"/><rect x="11" y="13" width="26" height="22" rx="4" fill="none" stroke="#0b5cad" stroke-width="3.5"/><path d="M16 20H26M16 25H31M16 30H23" stroke="#ff6a13" stroke-width="3" stroke-linecap="round"/></svg><div><small data-t="mk4.s">Keeping track of it all</small><h3 data-t="mk4.h">The project cockpit</h3></div></header>
+    <p data-t="mk4.p">My own project management tool: eight workstreams, from the FEM partnership to training, in one view until race day.</p>
+    <dl><div><dt data-t="who.me">Me</dt><dd data-t="mk4.m">Priorities and the weekly check: what is done, what comes next.</dd></div><div><dt class="ai" data-t="r.a">AI</dt><dd data-t="mk4.a">Built the cockpit with me and keeps status, links and the donation total up to date.</dd></div></dl>
+   </article>
+   <article class="mk">
+    <header><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="#fdeee0"/><path d="M18 16L10 24L18 32M30 16L38 24L30 32M27 13L21 35" fill="none" stroke="#1d1515" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg><div><small data-t="mk5.s">Telling the story</small><h3 data-t="mk5.h">This website</h3></div></header>
+    <p data-t="mk5.p">This website and blog, in English, German and Spanish.</p>
+    <dl><div><dt data-t="who.me">Me</dt><dd data-t="mk5.m">My story, my words, and the final say on every sentence.</dd></div><div><dt class="ai" data-t="r.a">AI</dt><dd data-t="mk5.a">Design, code and translations, and a second pair of eyes on facts and sources.</dd></div></dl>
    </article>
   </div>
  </div>
@@ -913,15 +955,15 @@ a.post:hover h3{color:var(--ord)}
  </div>
 </section>
 
-<section class="band good" aria-label="Start your own">
+<section class="band good" aria-labelledby="gs-h">
  <div class="wrap">
   <div class="start" style="margin-top:0">
-   <h3 data-t="gs.h">Planning something similar? Here's how I'd start</h3>
+   <h3 id="gs-h" data-t="gs.h">Using AI for your own social project? Here's how I'd start</h3>
    <div class="stp">
-    <div><b data-t="gs1.h">Pick a cause close to you</b><p data-t="gs1.p">The why carries you through the hard weeks.</p></div>
+    <div><b data-t="gs1.h">Start with the cause, not the tool</b><p data-t="gs1.p">The why carries you through the hard weeks, and it tells AI what really matters.</p></div>
     <div><b data-t="gs2.h">Write the context down once</b><p data-t="gs2.p">Your goal, your red lines, your tone. Every later step builds on it.</p></div>
     <div><b data-t="gs3.h">Let AI research and draft, then decide</b><p data-t="gs3.p">Use it to go wider and faster, not to think less.</p></div>
-    <div><b data-t="gs4.h">Share what you learn</b><p data-t="gs4.p">The next project gets easier for everyone.</p></div>
+    <div><b data-t="gs4.h">Keep the human parts human</b><p data-t="gs4.p">Conversations, thank-yous and your personal story are yours. That is what people respond to.</p></div>
    </div>
    <a class="more" href="#blog" data-t="gs.m">Follow the whole journey on the blog →</a>
   </div>
@@ -1124,8 +1166,57 @@ footer a{color:var(--mute)}
 
 <div id="reader" role="dialog" aria-modal="true" aria-labelledby="r-title">
  <div class="bar"><span class="logo" style="font-size:22px">Runs for Purpose</span><button class="btn ghost" id="r-close" style="min-height:44px" data-t="r.back">Back to the blog</button></div>
- <article><div id="r-art"></div><div class="meta" id="r-meta"></div><h1 id="r-title"></h1><div class="body" id="r-body"></div></article>
+ <article><div id="r-art"></div><div class="meta" id="r-meta"></div><h1 id="r-title"></h1><div class="body" id="r-body"></div>
+  <aside class="rcta" aria-labelledby="rc-h">
+   <h2 id="rc-h" data-t="rc2.h">Every kilometre counts</h2>
+   <p data-t="rc2.p">€50 funds one kilometre, and any amount from €1 helps MS research. Or pass this page on to someone who might want to join in.</p>
+   <div class="ctas"><a class="btn or" href="#donate" data-t="h.c1">Support the run</a><button type="button" class="btn ghost share-btn">Share the page</button></div>
+  </aside>
+ </article>
 </div>
+
+<style>
+.rcta{margin-top:44px;background:var(--sand);border-radius:28px;padding:clamp(22px,4vw,34px)}
+.rcta h2{font-size:clamp(36px,5vw,48px);margin-bottom:10px}
+.rcta p{color:#4d3d36}
+dialog.don{border:0;border-radius:28px;padding:0;max-width:min(520px,calc(100vw - 24px));width:100%;background:var(--paper);color:var(--ink);box-shadow:0 30px 60px -20px rgba(60,20,0,.5)}
+dialog.don::backdrop{background:rgba(29,21,21,.55);backdrop-filter:blur(3px)}
+.don .dtop{background:var(--or);padding:26px 26px 22px;position:relative}
+.don .dtop small{display:block;font-weight:800;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#4a1d05;margin-bottom:8px}
+.don h2{font-size:clamp(34px,6vw,44px);line-height:.95;max-width:12ch}
+.don .x{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.85);font:700 24px/1 Manrope,sans-serif;cursor:pointer;color:var(--ink)}
+.don .dbody{padding:22px 26px 26px}
+.don .dbody>p{margin:0 0 14px}
+.dsteps{list-style:none;padding:0;margin:0 0 20px;display:grid;gap:10px;counter-reset:s}
+.dsteps li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;align-items:start;font-size:15px;color:#4d3d36}
+.dsteps li::before{counter-increment:s;content:counter(s);width:28px;height:28px;border-radius:50%;background:var(--sand);display:grid;place-items:center;font-weight:800;font-size:14px;color:var(--ord)}
+.dact{display:flex;flex-wrap:wrap;gap:10px}
+.dact .btn{flex:1 1 200px}
+.dsoon{margin:0 0 16px;font-size:14px;color:var(--mute);background:var(--sand);border-radius:14px;padding:12px 14px}
+.dshare{display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px;margin-top:14px;font-size:14px;font-weight:700}
+.dshare span{color:var(--mute);font-weight:600}
+@media(max-width:480px){.don .dtop{padding:20px 20px 16px}.don .dbody{padding:18px 20px 20px}.don h2{font-size:34px}}
+.dact [hidden],.dshare [hidden]{display:none}
+.dshare a,.dshare button{color:var(--ord);background:none;border:0;padding:6px 0;font:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+</style>
+<dialog class="don" id="don" aria-labelledby="don-h">
+ <div class="dtop">
+  <small data-t="dm.e">Donate via the FEM</small>
+  <h2 id="don-h" data-t="dm.h">Thank you for supporting MS research</h2>
+  <button type="button" class="x" id="don-x" aria-label="Close">×</button>
+ </div>
+ <div class="dbody">
+  <p data-t="dm.p">You'll now be taken to the donation page of the Fundació Esclerosi Múltiple (FEM) in Barcelona. Your donation goes directly to the foundation; I never handle the money.</p>
+  <ol class="dsteps">
+   <li data-t="dm.s1">Choose any amount, from €1. €50 funds one kilometre.</li>
+   <li data-t="dm.s2">The page is in Spanish and Catalan, and the steps are simple.</li>
+   <li data-t="dm.s3">Pay securely on the FEM's page. It takes about a minute.</li>
+  </ol>
+  <p class="dsoon" id="don-soon" data-t="dm.soon">The donation page with the FEM opens in January. Until then, sharing this page helps just as much.</p>
+  <div class="dact"><a class="btn or" id="don-go" href="#donate" target="_blank" rel="noopener"></a><button type="button" class="btn or share-btn" id="don-sh">Share the page</button><button type="button" class="btn ghost" id="don-back" data-t="dm.back">Back to the page</button></div>
+  <div class="dshare"><span data-t="dm.or">Or pass it on:</span><a id="don-wa" href="#" target="_blank" rel="noopener">WhatsApp</a><button type="button" class="share-btn" id="don-sh2">Share the page</button></div>
+ </div>
+</dialog>
 
 <script src="app.js"></script>
 </body>

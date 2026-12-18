@@ -911,7 +911,23 @@ footer{padding:28px max(5vw,16px);font-size:14px;color:var(--mute);display:flex;
 #reader .body h3{font-size:32px;margin:34px 0 10px}
 #reader .art{width:100%;height:auto;border-radius:24px;margin-bottom:28px;display:block}
 </style>
-<footer><span data-t="ft.1">Run for Purpose · a private, non-commercial project</span><span data-t="ft.2">Donations go directly to the Fundació Esclerosi Múltiple</span></footer>
+<!-- ================= LEGAL ================= -->
+<main id="v-legal" data-view="legal" hidden>
+<style>
+.legal .wrap{max-width:760px}
+.legal h1{font-size:clamp(48px,7vw,80px);font-weight:900;margin-bottom:24px}
+.legal h2{font-size:clamp(30px,4vw,40px);margin:40px 0 12px}
+.legal h3{font-size:24px;margin:26px 0 8px}
+.legal p,.legal li{color:#3d2c26}
+.legal ul{padding-left:20px;margin:0 0 1em}
+.legal address{font-style:normal;margin:0 0 1em;line-height:1.7}
+.legal .upd{font-size:13px;color:var(--mute);margin-top:32px}
+footer a{color:var(--mute)}
+</style>
+<section class="band legal" aria-labelledby="legal-h"><div class="wrap" id="legal-body"></div></section>
+</main>
+
+<footer><span data-t="ft.1">Run for Purpose · a private, non-commercial project</span><span data-t="ft.2">Donations go directly to the Fundació Esclerosi Múltiple</span><a href="#legal" data-t="ft.3">Legal notice &amp; privacy</a></footer>
 
 <div id="reader" role="dialog" aria-modal="true" aria-labelledby="r-title">
  <div class="bar"><span class="logo" style="font-size:22px">Run for Purpose</span><button class="btn ghost" id="r-close" style="min-height:44px" data-t="r.back">Back to the blog</button></div>
@@ -926,7 +942,10 @@ const CONFIG = {
   donateUrl: null,      // FEM donation page, https://...
   linkedin: null,       // https://www.linkedin.com/in/...
   photo: 'philip.jpg',          // portrait on Who am I
-  avatar: 'philip-avatar.jpg'   // round photo on the home page
+  avatar: 'philip-avatar.jpg',  // round photo on the home page
+  // Legal notice (Impressum) and privacy policy
+  owner: { name: 'Philip Mader', street: 'Moorbachweg 34', city: '31535 Neustadt', country: ['Germany','Deutschland','Alemania'] },
+  email: null                   // contact e-mail for the legal notice, e.g. 'info@example.com'
 };
 const RACE = new Date('2027-03-14T08:30:00+01:00');
 const PLAN_START = new Date(2026, 10, 30); // Monday of training week 1
@@ -1089,7 +1108,7 @@ const D = {
  "g2.n":["KI","IA"],"g2.h":["Durch Machen lernen","Aprender haciendo"],"g2.p":["Echte Dinge mit KI bauen, von der Trainings-App bis zu dieser Seite, und meine eigenen KI-Fähigkeiten weiter ausbauen.","Construir cosas reales con IA, de una app de entrenamiento a esta web, y seguir mejorando mis habilidades en IA."],
  "g3.h":["Weitergeben","Compartirlo"],"g3.p":["Teilen, was funktioniert und was nicht, damit andere ihre eigenen Ziele neu angehen können.","Contar lo que funciona y lo que no, para que otros afronten sus propias metas de otra manera."],
  "ar.l":["Artikel auf LinkedIn","Artículos en LinkedIn"],
- "ft.1":["Run for Purpose · ein privates, nicht-kommerzielles Projekt","Run for Purpose · un proyecto personal sin ánimo de lucro"],"ft.2":["Spenden gehen direkt an die Fundació Esclerosi Múltiple","Las donaciones van directamente a la Fundació Esclerosi Múltiple"],
+ "ft.1":["Run for Purpose · ein privates, nicht-kommerzielles Projekt","Run for Purpose · un proyecto personal sin ánimo de lucro"],"ft.2":["Spenden gehen direkt an die Fundació Esclerosi Múltiple","Las donaciones van directamente a la Fundació Esclerosi Múltiple"],"ft.3":["Impressum &amp; Datenschutz","Aviso legal y privacidad"],
  "r.back":["Zurück zum Blog","Volver al blog"]
 };
 
@@ -1264,6 +1283,76 @@ function renderBlog(){
 }
 $('#chips').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { filter = b.dataset.f; renderBlog(); } });
 
+
+// ---- Legal notice and privacy policy: [en, de, es] ----
+const LEGAL_UPDATED = ['18 December 2026', '18. Dezember 2026', '18 de diciembre de 2026'];
+function legalHtml(){
+  const o = CONFIG.owner;
+  const adr = `<address>${esc(o.name)}<br>${esc(o.street)}<br>${esc(o.city)}<br>${esc(o.country[L])}${CONFIG.email ? `<br>${['E-mail','E-Mail','Correo electrónico'][L]}: <a href="mailto:${esc(CONFIG.email)}">${esc(CONFIG.email)}</a>` : ''}</address>`;
+  const X = [
+// ---------- EN ----------
+`<h1 id="legal-h">Legal notice &amp; privacy</h1>
+<h2>Legal notice</h2>
+<p>Information pursuant to § 18 (1) of the German Interstate Media Treaty (MStV):</p>${adr}
+<p>Responsible for the content: ${esc(o.name)}, address as above.</p>
+<p>Run for Purpose is a private, non-commercial project. I do not receive any money through this website. Donations are made directly on the donation page of the Fundació Esclerosi Múltiple (FEM) and go entirely to the foundation.</p>
+<h3>Liability for links</h3>
+<p>This website links to external websites, for example the donation page and social networks. I have no influence on their content; the respective provider is responsible for it. If I become aware of unlawful content, I will remove the link.</p>
+<h2>Privacy policy</h2>
+<h3>Controller</h3><p>The controller within the meaning of the General Data Protection Regulation (GDPR) is:</p>${adr}
+<h3>In short</h3>
+<ul><li>No cookies, no tracking, no analytics tools.</li><li>No contact forms, no comments, no newsletter.</li><li>Fonts are hosted on this server; no requests are sent to Google or other font services.</li></ul>
+<h3>Hosting and server data</h3>
+<p>This website is hosted by Cloudflare, Inc., 101 Townsend St., San Francisco, CA 94107, USA. When you open the website, your browser automatically transmits technical data, in particular your IP address, the date and time of the request, the page requested and information about your browser and operating system. This data is needed to deliver the website securely and to protect it against attacks. The legal basis is Art. 6 (1) (f) GDPR; my legitimate interest is the secure and reliable operation of the website. Data may be processed in the USA. Cloudflare is certified under the EU-U.S. Data Privacy Framework. More information: <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener">cloudflare.com/privacypolicy</a>.</p>
+<h3>Language setting</h3>
+<p>When you choose a language, it is saved in your browser’s local storage so the website opens in that language next time. This information stays on your device and is not sent to me. You can delete it at any time in your browser settings.</p>
+<h3>Donations and external links</h3>
+<p>Donations are not made on this website but on the page of the Fundació Esclerosi Múltiple. If you follow a link to the donation page or to social networks such as LinkedIn or Instagram, the privacy policy of the respective provider applies there.</p>
+<h3>Your rights</h3>
+<p>You have the right to access, rectification, erasure and restriction of processing of your personal data, the right to data portability and the right to object to processing based on Art. 6 (1) (f) GDPR. You also have the right to lodge a complaint with a data protection supervisory authority.</p>`,
+// ---------- DE ----------
+`<h1 id="legal-h">Impressum &amp; Datenschutz</h1>
+<h2>Impressum</h2>
+<p>Angaben gemäß § 18 Abs. 1 Medienstaatsvertrag (MStV):</p>${adr}
+<p>Verantwortlich für den Inhalt: ${esc(o.name)}, Anschrift wie oben.</p>
+<p>Run for Purpose ist ein privates, nicht-kommerzielles Projekt. Über diese Website erhalte ich kein Geld. Spenden erfolgen direkt auf der Spendenseite der Fundació Esclerosi Múltiple (FEM) und gehen vollständig an die Stiftung.</p>
+<h3>Haftung für Links</h3>
+<p>Diese Website verlinkt auf externe Seiten, zum Beispiel die Spendenseite und soziale Netzwerke. Auf deren Inhalte habe ich keinen Einfluss; verantwortlich ist der jeweilige Anbieter. Werden mir rechtswidrige Inhalte bekannt, entferne ich den Link.</p>
+<h2>Datenschutzerklärung</h2>
+<h3>Verantwortlicher</h3><p>Verantwortlich im Sinne der Datenschutz-Grundverordnung (DSGVO) ist:</p>${adr}
+<h3>Kurz gesagt</h3>
+<ul><li>Keine Cookies, kein Tracking, keine Analyse-Tools.</li><li>Keine Kontaktformulare, keine Kommentare, kein Newsletter.</li><li>Die Schriften liegen auf diesem Server; es werden keine Anfragen an Google oder andere Schriften-Dienste gesendet.</li></ul>
+<h3>Hosting und Server-Daten</h3>
+<p>Diese Website wird von Cloudflare, Inc., 101 Townsend St., San Francisco, CA 94107, USA, bereitgestellt. Beim Aufruf übermittelt dein Browser automatisch technische Daten, insbesondere deine IP-Adresse, Datum und Uhrzeit des Abrufs, die aufgerufene Seite sowie Informationen zu Browser und Betriebssystem. Diese Daten sind nötig, um die Website sicher auszuliefern und vor Angriffen zu schützen. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO; mein berechtigtes Interesse ist ein sicherer und zuverlässiger Betrieb der Website. Die Daten können in den USA verarbeitet werden. Cloudflare ist nach dem EU-US Data Privacy Framework zertifiziert. Mehr dazu: <a href="https://www.cloudflare.com/de-de/privacypolicy/" target="_blank" rel="noopener">cloudflare.com/privacypolicy</a>.</p>
+<h3>Spracheinstellung</h3>
+<p>Wenn du eine Sprache auswählst, wird sie im lokalen Speicher deines Browsers gespeichert, damit die Seite beim nächsten Besuch in dieser Sprache öffnet. Diese Information bleibt auf deinem Gerät und wird nicht an mich übertragen. Du kannst sie jederzeit in den Browser-Einstellungen löschen.</p>
+<h3>Spenden und externe Links</h3>
+<p>Gespendet wird nicht auf dieser Website, sondern auf der Seite der Fundació Esclerosi Múltiple. Folgst du einem Link zur Spendenseite oder zu sozialen Netzwerken wie LinkedIn oder Instagram, gilt dort die Datenschutzerklärung des jeweiligen Anbieters.</p>
+<h3>Deine Rechte</h3>
+<p>Du hast das Recht auf Auskunft, Berichtigung, Löschung und Einschränkung der Verarbeitung deiner personenbezogenen Daten, auf Datenübertragbarkeit sowie das Recht, einer Verarbeitung nach Art. 6 Abs. 1 lit. f DSGVO zu widersprechen. Außerdem kannst du dich bei einer Datenschutz-Aufsichtsbehörde beschweren.</p>`,
+// ---------- ES ----------
+`<h1 id="legal-h">Aviso legal y privacidad</h1>
+<h2>Aviso legal</h2>
+<p>Información conforme al art. 18.1 del Tratado Interestatal de Medios alemán (MStV):</p>${adr}
+<p>Responsable del contenido: ${esc(o.name)}, dirección indicada arriba.</p>
+<p>Run for Purpose es un proyecto personal sin ánimo de lucro. No recibo dinero a través de esta web. Las donaciones se realizan directamente en la página de donaciones de la Fundació Esclerosi Múltiple (FEM) y van íntegramente a la fundación.</p>
+<h3>Responsabilidad por los enlaces</h3>
+<p>Esta web enlaza a sitios externos, por ejemplo la página de donaciones y redes sociales. No tengo influencia sobre su contenido; el responsable es cada proveedor. Si tengo conocimiento de contenidos ilícitos, eliminaré el enlace.</p>
+<h2>Política de privacidad</h2>
+<h3>Responsable del tratamiento</h3><p>El responsable del tratamiento en el sentido del Reglamento General de Protección de Datos (RGPD) es:</p>${adr}
+<h3>En resumen</h3>
+<ul><li>Sin cookies, sin seguimiento, sin herramientas de analítica.</li><li>Sin formularios de contacto, comentarios ni boletines.</li><li>Las fuentes tipográficas se alojan en este servidor; no se envían solicitudes a Google ni a otros servicios de fuentes.</li></ul>
+<h3>Alojamiento y datos del servidor</h3>
+<p>Esta web está alojada por Cloudflare, Inc., 101 Townsend St., San Francisco, CA 94107, EE. UU. Al abrirla, tu navegador transmite automáticamente datos técnicos, en particular tu dirección IP, la fecha y hora de la solicitud, la página solicitada e información sobre el navegador y el sistema operativo. Estos datos son necesarios para mostrar la web de forma segura y protegerla frente a ataques. La base jurídica es el art. 6.1.f) RGPD; mi interés legítimo es el funcionamiento seguro y fiable de la web. Los datos pueden tratarse en EE. UU. Cloudflare está certificada en el Marco de Privacidad de Datos UE-EE. UU. Más información: <a href="https://www.cloudflare.com/es-es/privacypolicy/" target="_blank" rel="noopener">cloudflare.com/privacypolicy</a>.</p>
+<h3>Idioma</h3>
+<p>Cuando eliges un idioma, se guarda en el almacenamiento local de tu navegador para que la web se abra en ese idioma la próxima vez. Esta información se queda en tu dispositivo y no se me envía. Puedes borrarla en cualquier momento desde la configuración del navegador.</p>
+<h3>Donaciones y enlaces externos</h3>
+<p>Las donaciones no se hacen en esta web, sino en la página de la Fundació Esclerosi Múltiple. Si sigues un enlace a la página de donaciones o a redes sociales como LinkedIn o Instagram, allí se aplica la política de privacidad de cada proveedor.</p>
+<h3>Tus derechos</h3>
+<p>Tienes derecho de acceso, rectificación, supresión y limitación del tratamiento de tus datos personales, derecho a la portabilidad y derecho a oponerte a un tratamiento basado en el art. 6.1.f) RGPD. También puedes presentar una reclamación ante una autoridad de protección de datos.</p>`
+  ];
+  return X[L] + `<p class="upd">${['Last updated','Stand','Última actualización'][L]}: ${LEGAL_UPDATED[L]}</p>`;
+}
 // everything that depends on language
 const EN = {};
 function render(){
@@ -1293,6 +1382,7 @@ function render(){
     const inner = `<span>${esc(a.t[L])}</span><small>${esc(a.url ? '' : T.coming[L])}</small>`;
     return okUrl(a.url) ? `<a class="art-row" href="${esc(a.url)}" target="_blank" rel="noopener">${inner}</a>` : `<div class="art-row">${inner}</div>`;
   }).join('');
+  $('#legal-body').innerHTML = legalHtml();
   paint(); renderBlog();
   if ($('#reader').classList.contains('open')) go();
 }
@@ -1304,7 +1394,7 @@ function setLang(l){
 $('#lang').addEventListener('click', e => { const b = e.target.closest('button'); if (b) setLang(b.dataset.l); });
 
 // routing
-const VIEWS = ['home', 'blog', 'ms', 'human-ai', 'about'];
+const VIEWS = ['home', 'blog', 'ms', 'human-ai', 'about', 'legal'];
 let last = null;
 function show(v){
   $$('main').forEach(m => m.hidden = m.dataset.view !== v);

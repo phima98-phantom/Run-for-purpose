@@ -509,6 +509,9 @@ a.pcard:hover h3{color:var(--ord)}
 .upnext .meta{color:var(--mute)}
 .upnext b{font-size:16px;line-height:1.35}
 .chips[hidden]{display:none}
+.upnext.wide{grid-column:1/-1}
+.upnext.wide ul{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));column-gap:24px}
+.upnext.wide li,.upnext.wide li:first-child{border-top:1px solid var(--line)}
 .post.soon .meta{color:var(--mute)}
 .post.feat{grid-column:span 2}
 .post.feat .art{height:240px}
@@ -741,7 +744,8 @@ a.post:hover h3{color:var(--ord)}
 .step h3{font-size:28px}
 .step p{margin:2px 0 0;color:var(--mute);font-size:15px}
 @media(max-width:860px){.loop .wrap{grid-template-columns:minmax(0,1fr)}}
-.made{background:var(--sand)}
+.made{background:var(--paper)}
+.loop,.lab{background:var(--sand)}
 .made h2{font-size:clamp(44px,6vw,72px)}
 .mks{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px;margin-top:32px}
 .mk{grid-column:span 2;background:#fff;border-radius:24px;padding:22px;display:flex;flex-direction:column;gap:12px;box-shadow:0 14px 30px -26px rgba(120,50,10,.6)}
@@ -795,14 +799,36 @@ a.post:hover h3{color:var(--ord)}
 
 <style>
 .good{background:var(--or)}
-.good .top2{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:start}
-.good .lede{color:#2a1a12;font-size:18px;font-weight:500}
-.good .lede.k{color:var(--ink);font-weight:800}
-.good h2{font-size:clamp(44px,6.5vw,76px);font-weight:900}
-.rules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.rules div{background:#fff;border-radius:20px;padding:18px 20px}
-.rules h3{font-size:26px;margin-bottom:4px}
-.rules p{margin:0;color:var(--mute);font-size:15px}
+.g2 .eyebrow{font-weight:800;color:var(--ord);text-transform:uppercase;letter-spacing:.08em;font-size:13px;margin-bottom:10px}
+.g2top{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center}
+.g2 h2{font-size:clamp(44px,6.5vw,76px);font-weight:900}
+.g2 .lede{font-size:clamp(18px,1.7vw,21px);color:#3d2c26;font-weight:500;max-width:46ch}
+.gq{margin:0;background:var(--or);border-radius:28px;padding:clamp(24px,3.5vw,40px);position:relative;transform:rotate(1.5deg);box-shadow:0 24px 40px -26px rgba(120,50,10,.6)}
+.gq::before{content:"“";position:absolute;top:8px;left:22px;font:900 120px/1 "Big Shoulders Display",Impact,sans-serif;color:#fff;opacity:.9}
+.gq p{margin:44px 0 0;font:800 clamp(26px,3vw,36px)/1.1 "Big Shoulders Display",Impact,sans-serif;color:var(--ink);max-width:none}
+.gaps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:clamp(32px,5vw,56px)}
+.gap{background:var(--sand);border-radius:24px;padding:22px 24px}
+.gap small{display:block;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.gap b{display:block;font:900 clamp(44px,5vw,60px)/1 "Big Shoulders Display",Impact,sans-serif;color:var(--ink);margin:4px 0 10px}
+.gap p{margin:0;font-size:15px;color:#4d3d36;display:grid;grid-template-columns:30px minmax(0,1fr);gap:8px;align-items:start}
+.gap p::before{content:"→";width:28px;height:28px;border-radius:50%;background:var(--or);display:grid;place-items:center;font-weight:800;color:var(--ink);font-size:14px}
+.gcap{margin:16px 0 0;font-weight:700;color:var(--ink)}
+.g2row{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:18px;margin-top:18px;align-items:start}
+.day{background:var(--ink);color:#fff;border-radius:28px;padding:clamp(22px,3vw,34px)}
+.day h3{font-size:clamp(30px,3.6vw,40px);color:var(--sun);margin-bottom:10px}
+.day p{color:#d9cfc8;margin:0 0 16px}
+.dchips{display:flex;flex-wrap:wrap;gap:8px}
+.dchips span{border:2px solid var(--or);border-radius:999px;padding:7px 14px;font-weight:700;font-size:14px}
+.resp{background:#fff;border:2px solid var(--line);border-radius:28px;padding:clamp(22px,3vw,30px)}
+.resp h3{font-size:30px;margin-bottom:8px}
+.resp ul{list-style:none;margin:0;padding:0}
+.resp li{display:grid;grid-template-columns:26px minmax(0,1fr);gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+.resp li:first-child{border-top:0}
+.resp li::before{content:"✓";width:24px;height:24px;border-radius:50%;background:var(--sea);color:#fff;display:grid;place-items:center;font-weight:800;font-size:13px;margin-top:1px}
+.resp b{display:block;font-size:16px}
+.resp span{font-size:14px;color:var(--mute)}
+@media(max-width:900px){.g2top,.g2row{grid-template-columns:minmax(0,1fr)}.gq{transform:none}}
+@media(max-width:760px){.gaps{grid-template-columns:minmax(0,1fr)}}
 .start{margin-top:clamp(32px,5vw,56px);background:var(--ink);color:#fff;border-radius:28px;padding:clamp(22px,3vw,36px)}
 .start h3{font-size:clamp(32px,4vw,44px);margin-bottom:18px}
 .stp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
@@ -813,23 +839,36 @@ a.post:hover h3{color:var(--ord)}
 @media(max-width:900px){.good .top2{grid-template-columns:minmax(0,1fr)}.stp{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.rules,.stp{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section class="band good" aria-labelledby="good-h">
+<section class="band g2" aria-labelledby="good-h">
  <div class="wrap">
-  <div class="top2">
+  <div class="g2top">
    <div>
+    <p class="eyebrow" data-t="gd.e">Why it matters</p>
     <h2 id="good-h" data-t="gd.h">AI as an enabler for good</h2>
-    <p class="lede" data-t="gd.p1">Charities and social projects rarely lack heart. They lack time, hands and budget. That is exactly where AI can help: it researches, drafts, translates and builds, so the people involved can spend their energy on what only they can do.</p>
-    <p class="lede" data-t="gd.p2">I wanted to try this for real, so I set up this project AI-first from day one. Before the first email, I wrote down my why, my goals and my red lines. Everything else was built on top of that with AI at my side: the campaign, my training, my race shirt, and even the tool I use to keep track of it all.</p>
-    <p class="lede k" data-t="gd.k">If it works for one runner, it can work for a small charity, a school project or a neighbourhood initiative too.</p>
+    <p class="lede" data-t="gd.p1">Charities and social projects rarely lack heart. They lack time, hands and budget. That is exactly where AI can help.</p>
    </div>
-   <div>
-    <h3 style="font-size:30px;margin-bottom:14px" data-t="gd.rh">How I use it responsibly</h3>
-    <div class="rules">
-     <div><h3 data-t="gr1.h">I decide</h3><p data-t="gr1.p">AI proposes, I choose. Nothing goes out without my review.</p></div>
-     <div><h3 data-t="gr2.h">Facts with sources</h3><p data-t="gr2.p">Every number about MS is checked against a named source.</p></div>
-     <div><h3 data-t="gr3.h">Open about AI</h3><p data-t="gr3.p">I say openly where AI helped, like on this page.</p></div>
-     <div><h3 data-t="gr4.h">Personal stays personal</h3><p data-t="gr4.p">My family's story is told my way, with only what I want to share.</p></div>
-    </div>
+   <blockquote class="gq"><p data-t="gd.k">If it works for one runner, it can work for a small charity, a school project or a neighbourhood initiative too.</p></blockquote>
+  </div>
+  <div class="gaps">
+   <div class="gap"><small data-t="gg.l">Often missing</small><b data-t="gg1.h">Time</b><p data-t="gg1.p">AI researches and drafts in an evening what would otherwise take weeks.</p></div>
+   <div class="gap"><small data-t="gg.l">Often missing</small><b data-t="gg2.h">Hands</b><p data-t="gg2.p">AI translates, designs and writes code, without needing a whole team.</p></div>
+   <div class="gap"><small data-t="gg.l">Often missing</small><b data-t="gg3.h">Budget</b><p data-t="gg3.p">AI builds the tools a small project could never pay an agency for.</p></div>
+  </div>
+  <p class="gcap" data-t="gd.c">So the people involved can spend their energy on what only they can do.</p>
+  <div class="g2row">
+   <div class="day">
+    <h3 data-t="gd.dh">AI-first from day one</h3>
+    <p data-t="gd.p2">Before the first email, I wrote down my why, my goals and my red lines. Everything else was built on top of that, with AI at my side:</p>
+    <div class="dchips"><span data-t="mk1.h">The campaign</span><span data-t="mk2.h">My training</span><span data-t="mk3.h">The race shirt</span><span data-t="mk4.h">The project cockpit</span><span data-t="mk5.h">This website</span></div>
+   </div>
+   <div class="resp">
+    <h3 data-t="gd.rh">How I use it responsibly</h3>
+    <ul>
+     <li><div><b data-t="gr1.h">I decide</b><span data-t="gr1.p">AI proposes, I choose. Nothing goes out without my review.</span></div></li>
+     <li><div><b data-t="gr2.h">Facts with sources</b><span data-t="gr2.p">Every number about MS is checked against a named source.</span></div></li>
+     <li><div><b data-t="gr3.h">Open about AI</b><span data-t="gr3.p">I say openly where AI helped, like on this page.</span></div></li>
+     <li><div><b data-t="gr4.h">Personal stays personal</b><span data-t="gr4.p">My family's story is told my way, with only what I want to share.</span></div></li>
+    </ul>
    </div>
   </div>
  </div>
@@ -895,12 +934,13 @@ a.post:hover h3{color:var(--ord)}
     <header><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="#fdeee0"/><path d="M18 16L10 24L18 32M30 16L38 24L30 32M27 13L21 35" fill="none" stroke="#1d1515" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg><div><small data-t="mk5.s">Telling the story</small><h3 data-t="mk5.h">This website</h3></div></header>
     <p data-t="mk5.p">This website and blog, in English, German and Spanish.</p>
     <dl><div><dt data-t="who.me">Me</dt><dd data-t="mk5.m">My story, my words, and the final say on every sentence.</dd></div><div><dt class="ai" data-t="r.a">AI</dt><dd data-t="mk5.a">Design, code and translations, and a second pair of eyes on facts and sources.</dd></div></dl>
+    <a class="more" href="#post-how-i-built-this-website" data-t="mk5.l">How I built it →</a>
    </article>
   </div>
  </div>
 </section>
 
-<section class="band" aria-labelledby="lab-h">
+<section class="band lab" aria-labelledby="lab-h">
  <div class="wrap">
   <h2 id="lab-h" data-t="lab.h">Marathon Lab: my own training app</h2>
   <p class="lede" data-t="lab.p">I started with a 15-week marathon plan from running coach <a href="https://benparkes.com" target="_blank" rel="noopener">Ben Parkes</a>. Then I built my own app around it, connected to my Garmin through athletedata and the Claude connector (MCP). Plan, live data and coaching in one place.</p>
@@ -925,7 +965,7 @@ a.post:hover h3{color:var(--ord)}
 
 
 <style>
-.road{background:var(--sand)}
+.road{background:var(--paper)}
 .weeks{display:grid;grid-template-columns:repeat(15,minmax(0,1fr));gap:5px;margin-top:28px;align-items:end}
 .wk{border-radius:8px 8px 4px 4px;background:#f1d3b8;display:flex;align-items:end;justify-content:center;padding-bottom:6px;font:800 16px "Big Shoulders Display",Impact,sans-serif;color:var(--mute)}
 .wk.done{background:#ffb27a;color:var(--ink)}

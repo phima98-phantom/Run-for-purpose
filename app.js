@@ -140,8 +140,8 @@ const D = {
  "st4.h":["Umsetzen und merken","Construir y recordar"],
  "st4.p":["Macht aus der Entscheidung das fertige Ergebnis und hält es im Projektkontext fest.","Convierte la decisión en el resultado final y lo guarda en el contexto del proyecto."],
  "gd.h":["KI als Enabler für das Gute","La IA como impulso para hacer el bien"],
- "gd.p1":["Wohltätigen und sozialen Projekten fehlt selten das Herz. Es fehlen Zeit, Hände und Budget. Genau da kann KI helfen: Sie recherchiert, entwirft, übersetzt und baut, damit die Menschen ihre Energie in das stecken können, was nur sie können.","A los proyectos solidarios y sociales rara vez les falta corazón. Les faltan tiempo, manos y presupuesto. Ahí es donde la IA puede ayudar: investiga, redacta, traduce y construye, para que las personas puedan dedicar su energía a lo que solo ellas pueden hacer."],
- "gd.p2":["Ich wollte das wirklich ausprobieren und habe dieses Projekt vom ersten Tag an KI-first aufgesetzt. Vor der ersten E-Mail habe ich mein Warum, meine Ziele und meine roten Linien aufgeschrieben. Alles andere ist darauf aufgebaut, mit KI an meiner Seite: die Kampagne, mein Training, mein Trikot und sogar das Tool, mit dem ich den Überblick behalte.","Quería probarlo de verdad, así que monté este proyecto con la IA desde el primer día. Antes del primer correo, escribí mi porqué, mis objetivos y mis líneas rojas. Todo lo demás se construyó sobre esa base, con la IA a mi lado: la campaña, mi entrenamiento, mi camiseta e incluso la herramienta con la que lo tengo todo bajo control."],
+ "gd.p1":["Wohltätigen und sozialen Projekten fehlt selten das Herz. Es fehlen Zeit, Hände und Budget. Genau da kann KI helfen.","A los proyectos solidarios y sociales rara vez les falta corazón. Les faltan tiempo, manos y presupuesto. Ahí es donde la IA puede ayudar."],
+ "gd.p2":["Vor der ersten E-Mail habe ich mein Warum, meine Ziele und meine roten Linien aufgeschrieben. Alles andere ist darauf aufgebaut, mit KI an meiner Seite:","Antes del primer correo, escribí mi porqué, mis objetivos y mis líneas rojas. Todo lo demás se construyó sobre esa base, con la IA a mi lado:"],
  "gd.k":["Wenn es für einen Läufer funktioniert, kann es auch für einen kleinen Verein, ein Schulprojekt oder eine Initiative in der Nachbarschaft funktionieren.","Si funciona para un corredor, también puede funcionar para una pequeña ONG, un proyecto escolar o una iniciativa de barrio."],
  "gd.rh":["Wie ich KI verantwortungsvoll einsetze","Cómo la uso de forma responsable"],
  "gr1.h":["Ich entscheide","Decido yo"],
@@ -355,7 +355,18 @@ const D = {
  "mk5.h":["Diese Website","Esta web"],
  "mk5.p":["Diese Website und der Blog, auf Englisch, Deutsch und Spanisch.","Esta web y el blog, en inglés, alemán y castellano."],
  "mk5.m":["Meine Geschichte, meine Worte und das letzte Wort bei jedem Satz.","Mi historia, mis palabras y la última palabra en cada frase."],
- "mk5.a":["Design, Code und Übersetzungen, dazu ein zweiter Blick auf Fakten und Quellen.","Diseño, código y traducciones, y un segundo par de ojos para datos y fuentes."]
+ "mk5.a":["Design, Code und Übersetzungen, dazu ein zweiter Blick auf Fakten und Quellen.","Diseño, código y traducciones, y un segundo par de ojos para datos y fuentes."],
+ "gd.e":["Warum das wichtig ist","Por qué importa"],
+ "gg.l":["Fehlt oft","Suele faltar"],
+ "gg1.h":["Zeit","Tiempo"],
+ "gg1.p":["KI recherchiert und entwirft an einem Abend, was sonst Wochen dauern würde.","La IA investiga y redacta en una tarde lo que llevaría semanas."],
+ "gg2.h":["Hände","Manos"],
+ "gg2.p":["KI übersetzt, gestaltet und schreibt Code, ohne dass es ein ganzes Team braucht.","La IA traduce, diseña y programa sin necesitar todo un equipo."],
+ "gg3.h":["Budget","Presupuesto"],
+ "gg3.p":["KI baut die Tools, für die ein kleines Projekt nie eine Agentur bezahlen könnte.","La IA construye las herramientas que un proyecto pequeño nunca podría pagarle a una agencia."],
+ "gd.c":["Damit die Menschen ihre Energie in das stecken können, was nur sie können.","Para que las personas puedan dedicar su energía a lo que solo ellas pueden hacer."],
+ "gd.dh":["KI-first vom ersten Tag an","Con IA desde el primer día"],
+ "mk5.l":["So habe ich sie gebaut →","Así la construí →"]
 };
 
 // ---- Text built by the script: [en, de, es] ----
@@ -441,6 +452,54 @@ const POSTS = [
     ['h',"Lo que viene"],
     ['p',"El 20 de diciembre corro mi primera carrera por la EM: los 10 km de «Mou-te per l'esclerosi múltiple», la carrera solidaria de la FEM en el Circuit de Barcelona-Catalunya. Es mi tercera semana de entrenamiento y el inicio oficial de la campaña. En enero se abre la página de donaciones, con enlace y código QR aquí y en mi camiseta."],
     ['p',"Hasta entonces, la mejor forma de ayudar es compartir esta página con alguien que quiera sumarse. Gracias por acompañarme."]]
+  ]},
+ {id:'how-i-built-this-website', facet:'ai', min:5,
+  date:['18 Dec 2026','18. Dez. 2026','18 dic. 2026'],
+  title:["How I built this website with Claude, GitHub and Cloudflare", "Wie ich diese Website mit Claude, GitHub und Cloudflare gebaut habe", "Cómo construí esta web con Claude, GitHub y Cloudflare"],
+  teaser:["No agency, no web developer: how this site went from a chat to its own domain, with a preview for every change and security built in from day one.", "Ohne Agentur, ohne Webentwickler: wie diese Seite vom Chat zur eigenen Domain kam, mit einer Vorschau für jede Änderung und Sicherheit vom ersten Tag an.", "Sin agencia ni desarrollador web: cómo esta página pasó de un chat a su propio dominio, con vista previa para cada cambio y seguridad desde el primer día."],
+  body:[
+   [["p","When I started Runs for Purpose, I wanted one place that tells the whole story: in three languages, with the countdown, the kilometres and the blog. I'm not a web developer. I'm a consultant who likes building things. So I built it the way I build everything in this project: together with Claude."],
+    ["h","From a chat to a real website"],
+    ["p","It started as a page inside Claude: the design, the texts in English, German and Spanish, Barcelona at sunrise. But a campaign with a QR code on a race shirt needs a proper home: its own domain, reliable hosting and a safe way to change things, even in the middle of marathon training."],
+    ["h","The setup: GitHub and Cloudflare, connected to Claude"],
+    ["p","All the code lives in a GitHub repository. The website is hosted on Cloudflare, and the domain runsforpurpose.org is registered there too. Both are connected to Claude through connectors. Claude works directly in the repository and guided me through the Cloudflare setup step by step: hosting, domain, my email address and the security settings. Claude explained what each setting does and why it matters. I checked, clicked and decided."],
+    ["h","My workflow: preview first, then live"],
+    ["p","This is the part I like most, because it is exactly how professional teams work. Claude never changes the live website directly. Every change goes to a staging branch first, and Cloudflare automatically builds a preview of it on its own address. Claude then opens a pull request on GitHub and sends me the preview link."],
+    ["p","I look at the preview on my laptop and on my phone. If something is off, I say so in the chat and we fix it. Only when I'm happy do I merge the pull request with one click on GitHub, and shortly after the change is live on runsforpurpose.org. These rules are written into the repository itself, so they apply every time: nothing goes straight to the live site, and I decide what goes live."],
+    ["h","Security from day one"],
+    ["p","A small website still deserves the basics. With Claude's help I set up two-factor authentication for GitHub, Cloudflare and my email; protection for the live branch, so nothing can be deleted or overwritten; secret scanning, which stops passwords or keys from ending up in the code; DNSSEC and email protection for the domain; and strict security headers that only allow the website's own scripts. The preview is hidden from search engines."],
+    ["p","Privacy matters too: no cookies, no tracking, and the fonts are delivered with the website instead of being loaded from Google. Once everything was set up, I disconnected the Cloudflare connector again. Access only when it is needed."],
+    ["h","What I learned"],
+    ["p","AI didn't replace knowing what I want. It replaced the hours of searching for how to do it. I set the goals and the red lines, Claude did the heavy lifting and explained every step, and every decision stayed with me. The result is a website I understand and can change myself, with a process I would recommend to any small charity or social project."],
+    ["p","And if you're reading this, it worked. Thank you for being here. If you'd like to support the run: every kilometre counts."]],
+   [["p","Als ich mit Runs for Purpose angefangen habe, wollte ich einen Ort, der die ganze Geschichte erzählt: in drei Sprachen, mit Countdown, Kilometern und Blog. Ich bin kein Webentwickler. Ich bin Berater und baue gern Dinge. Also habe ich die Website so gebaut wie alles in diesem Projekt: zusammen mit Claude."],
+    ["h","Vom Chat zur echten Website"],
+    ["p","Angefangen hat es als Seite direkt in Claude: das Design, die Texte auf Englisch, Deutsch und Spanisch, Barcelona im Sonnenaufgang. Aber eine Kampagne mit QR-Code auf dem Trikot braucht ein richtiges Zuhause: eine eigene Domain, verlässliches Hosting und einen sicheren Weg, Dinge zu ändern, auch mitten im Marathontraining."],
+    ["h","Das Setup: GitHub und Cloudflare, verbunden mit Claude"],
+    ["p","Der gesamte Code liegt in einem GitHub-Repository. Gehostet wird die Website bei Cloudflare, und auch die Domain runsforpurpose.org ist dort registriert. Beides ist über Konnektoren mit Claude verbunden. Claude arbeitet direkt im Repository und hat mich Schritt für Schritt durch die Einrichtung bei Cloudflare geführt: Hosting, Domain, meine E-Mail-Adresse und die Sicherheitseinstellungen. Claude hat erklärt, was jede Einstellung macht und warum sie wichtig ist. Ich habe geprüft, geklickt und entschieden."],
+    ["h","Mein Workflow: erst die Vorschau, dann live"],
+    ["p","Das ist der Teil, den ich am meisten mag, weil er genau so funktioniert wie in professionellen Teams. Claude ändert nie direkt die Live-Website. Jede Änderung landet zuerst auf einem Staging-Branch, und Cloudflare baut daraus automatisch eine Vorschau unter einer eigenen Adresse. Danach legt Claude einen Pull Request auf GitHub an und schickt mir den Link zur Vorschau."],
+    ["p","Ich schaue mir die Vorschau auf dem Laptop und auf dem Handy an. Wenn etwas nicht passt, sage ich es im Chat, und wir ändern es. Erst wenn ich zufrieden bin, merge ich den Pull Request mit einem Klick auf GitHub, und kurz darauf ist die Änderung auf runsforpurpose.org live. Diese Regeln stehen im Repository selbst und gelten deshalb jedes Mal: Nichts geht direkt auf die Live-Seite, und was live geht, entscheide ich."],
+    ["h","Sicherheit von Anfang an"],
+    ["p","Auch eine kleine Website verdient die Grundlagen. Mit Claudes Hilfe habe ich eingerichtet: Zwei-Faktor-Authentifizierung für GitHub, Cloudflare und meine E-Mail; einen Schutz für den Live-Branch, damit nichts gelöscht oder überschrieben werden kann; Secret Scanning, das verhindert, dass Passwörter oder Schlüssel im Code landen; DNSSEC und E-Mail-Schutz für die Domain; und strenge Sicherheits-Header, die nur die eigenen Skripte der Website zulassen. Die Vorschau ist für Suchmaschinen unsichtbar."],
+    ["p","Auch Datenschutz gehört dazu: keine Cookies, kein Tracking, und die Schriften werden mit der Website ausgeliefert, statt von Google geladen zu werden. Als alles eingerichtet war, habe ich den Cloudflare-Konnektor wieder getrennt. Zugriff nur, wenn er gebraucht wird."],
+    ["h","Was ich gelernt habe"],
+    ["p","KI hat nicht ersetzt, dass ich weiß, was ich will. Sie hat die Stunden ersetzt, in denen ich gesucht hätte, wie es geht. Ich habe die Ziele und die roten Linien gesetzt, Claude hat die schwere Arbeit gemacht und jeden Schritt erklärt, und jede Entscheidung lag bei mir. Herausgekommen ist eine Website, die ich verstehe und selbst ändern kann, mit einem Ablauf, den ich jedem kleinen Verein und jedem sozialen Projekt empfehlen würde."],
+    ["p","Und wenn du das hier liest, hat es funktioniert. Danke, dass du da bist. Wenn du den Lauf unterstützen möchtest: Jeder Kilometer zählt."]],
+   [["p","Cuando empecé Runs for Purpose, quería un lugar que contara toda la historia: en tres idiomas, con la cuenta atrás, los kilómetros y el blog. No soy desarrollador web. Soy consultor y me gusta construir cosas. Así que construí la web como todo en este proyecto: junto con Claude."],
+    ["h","De un chat a una web de verdad"],
+    ["p","Empezó como una página dentro de Claude: el diseño, los textos en inglés, alemán y castellano, Barcelona al amanecer. Pero una campaña con un código QR en la camiseta necesita una casa de verdad: su propio dominio, un alojamiento fiable y una forma segura de hacer cambios, incluso en plena preparación de la maratón."],
+    ["h","La configuración: GitHub y Cloudflare, conectados a Claude"],
+    ["p","Todo el código está en un repositorio de GitHub. La web está alojada en Cloudflare, y el dominio runsforpurpose.org también está registrado allí. Ambos están conectados a Claude mediante conectores. Claude trabaja directamente en el repositorio y me guio paso a paso en la configuración de Cloudflare: el alojamiento, el dominio, mi dirección de correo y los ajustes de seguridad. Claude me explicó qué hace cada ajuste y por qué importa. Yo revisé, hice clic y decidí."],
+    ["h","Mi flujo de trabajo: primero la vista previa, después en vivo"],
+    ["p","Es la parte que más me gusta, porque funciona exactamente como en los equipos profesionales. Claude nunca cambia directamente la web en vivo. Cada cambio va primero a una rama de staging, y Cloudflare crea automáticamente una vista previa en su propia dirección. Después, Claude abre un pull request en GitHub y me envía el enlace a la vista previa."],
+    ["p","Miro la vista previa en el portátil y en el móvil. Si algo no encaja, lo digo en el chat y lo cambiamos. Solo cuando estoy contento hago merge del pull request con un clic en GitHub, y poco después el cambio está en vivo en runsforpurpose.org. Estas reglas están escritas en el propio repositorio, así que se aplican siempre: nada va directamente a la web en vivo, y yo decido qué se publica."],
+    ["h","Seguridad desde el primer día"],
+    ["p","Una web pequeña también merece lo básico. Con la ayuda de Claude configuré la verificación en dos pasos para GitHub, Cloudflare y mi correo; una protección para la rama en vivo, para que nada se pueda borrar ni sobrescribir; el escaneo de secretos, que evita que contraseñas o claves acaben en el código; DNSSEC y protección del correo para el dominio; y cabeceras de seguridad estrictas que solo permiten los scripts propios de la web. La vista previa no aparece en los buscadores."],
+    ["p","La privacidad también cuenta: sin cookies, sin seguimiento, y las fuentes se sirven con la propia web en lugar de cargarse desde Google. Cuando todo estuvo configurado, desconecté de nuevo el conector de Cloudflare. Acceso solo cuando hace falta."],
+    ["h","Lo que he aprendido"],
+    ["p","La IA no sustituyó saber lo que quiero. Sustituyó las horas buscando cómo hacerlo. Yo puse los objetivos y las líneas rojas, Claude hizo el trabajo pesado y me explicó cada paso, y todas las decisiones fueron mías. El resultado es una web que entiendo y que puedo cambiar yo mismo, con un proceso que recomendaría a cualquier pequeña ONG o proyecto social."],
+    ["p","Y si estás leyendo esto, ha funcionado. Gracias por estar aquí. Si quieres apoyar la carrera: cada kilómetro cuenta."]]
   ]},
  {id:'kick-off-10k', facet:'training', soon:true, date:['20 Dec 2026','20. Dez. 2026','20 dic. 2026'],
   title:['Kick-off: 10K at Montmeló','Auftakt: 10K in Montmeló','Arranque: 10K en Montmeló'],
@@ -559,13 +618,16 @@ const upNext = (list) => `<div class="upnext"><h3>${esc(t('upNext'))}</h3><ul>${
 let filter = 'all';
 function renderBlog(){
   const live = POSTS.filter(p => !p.soon), soon = POSTS.filter(p => p.soon);
-  $('#latest').innerHTML = live.slice(0, 1).map(p => card(p, true)).join('') + upNext(soon.slice(0, 4));
+  // the pinned post (feat) leads; on the home page the next published post sits beside it, else the outlook
+  const pin = live.find(p => p.feat) || live[0], rest = live.filter(p => p !== pin);
+  $('#latest').innerHTML = card(pin, true) + (rest.length ? card(rest[0], false) : upNext(soon.slice(0, 4)));
   // filter chips only make sense once there are a few published posts
   const chips = live.length >= 3;
   $('#chips').hidden = !chips;
   $('#chips').innerHTML = chips ? FACETS.map(f => `<button type="button" aria-pressed="${f.id === filter}" data-f="${f.id}">${esc(f.n[L])}</button>`).join('') : '';
-  const shown = live.filter(p => !chips || filter === 'all' || p.facet === filter);
-  $('#posts').innerHTML = shown.map((p, i) => card(p, i === 0 && (!chips || filter === 'all'))).join('') + upNext(soon.filter(p => !chips || filter === 'all' || p.facet === filter));
+  const match = p => !chips || filter === 'all' || p.facet === filter;
+  const shown = [pin, ...rest].filter(match), up = soon.filter(match);
+  $('#posts').innerHTML = shown.map((p, i) => card(p, i === 0 && p === pin)).join('') + (up.length ? upNext(up).replace('class="upnext"', 'class="upnext wide"') : '');
 }
 $('#chips').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { filter = b.dataset.f; renderBlog(); } });
 

@@ -241,14 +241,14 @@ nav .in{display:flex;align-items:center;gap:14px;padding:8px max(4vw,12px)}
 .rfacts div{background:var(--sand);border-radius:20px;padding:16px 18px}
 .rfacts strong{display:block;font:900 clamp(34px,4vw,46px)/1 "Big Shoulders Display",Impact,sans-serif;color:var(--ink)}
 .rfacts span{font-size:14px;color:var(--mute);font-weight:600}
-.road{background:var(--ink);color:#fff;border-radius:28px;padding:clamp(22px,3vw,34px)}
-.road h3{font-size:clamp(30px,3.6vw,40px);margin-bottom:18px}
-.stop{display:grid;grid-template-columns:88px minmax(0,1fr);gap:16px;padding:16px 0;border-top:1px solid #3a2c28}
-.stop b{font:900 30px/1 "Big Shoulders Display",Impact,sans-serif;color:var(--or)}
-.stop b small{display:block;font:700 13px Manrope,sans-serif;color:#cdbfb8;margin-top:4px}
-.stop h4{margin:0 0 4px;font-size:17px}
-.stop p{margin:0;color:#cdbfb8;font-size:15px}
-.road .more{color:var(--sun)}
+.rroad{background:var(--ink);color:#fff;border-radius:28px;padding:clamp(22px,3vw,34px)}
+.rroad h3{font-size:clamp(30px,3.6vw,40px);margin-bottom:18px}
+.rroad .stop{display:grid;grid-template-columns:88px minmax(0,1fr);gap:16px;padding:16px 0;border-top:1px solid #3a2c28}
+.rroad .stop b{font:900 30px/1 "Big Shoulders Display",Impact,sans-serif;color:var(--or)}
+.rroad .stop b small{display:block;font:700 13px Manrope,sans-serif;color:#cdbfb8;margin-top:4px}
+.rroad .stop h4{margin:0 0 4px;font-size:17px}
+.rroad .stop p{margin:0;color:#cdbfb8;font-size:15px}
+.rroad .more{color:var(--sun)}
 @media(max-width:860px){.race .wrap{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="band race" aria-labelledby="race-h">
@@ -258,14 +258,14 @@ nav .in{display:flex;align-items:center;gap:14px;padding:8px max(4vw,12px)}
    <h2 id="race-h">Zurich Marató Barcelona</h2>
    <p class="lede" data-t="rc.p">On 14 March 2027 I'll run the Barcelona Marathon: 42.195 km on a flat, fast course from the modernist avenues of the Eixample to the seafront. One of the biggest marathons in Europe, and my first one for a cause.</p>
    <div class="rfacts">
-    <div><strong data-t="rf1.n">14.03.2027</strong><span data-t="rf1.t">Sunday, start 8:30</span></div>
-    <div><strong>42.195 km</strong><span data-t="rf2.t">through the heart of Barcelona</span></div>
-    <div><strong data-t="rf3.n">Passeig de Gràcia</strong><span data-t="rf3.t">start line</span></div>
+    <div><strong data-t="rf1.n">14.03.2027</strong><span data-t="rf1.t">Sunday, 8:30 start on Passeig de Gràcia</span></div>
+    <div><strong data-t="rf2.n">42.195 km</strong><span data-t="rf2.t">through the heart of Barcelona</span></div>
+    <div><strong>Top 4</strong><span data-t="rf3.t">among Europe's marathons</span></div>
     <div><strong data-t="rf4.n">32,000</strong><span data-t="rf4.t">runners at the 2026 record edition</span></div>
    </div>
    <a class="more" href="https://zurichmaratobarcelona.es/en" target="_blank" rel="noopener" data-t="rc.l">Official race website →</a>
   </div>
-  <div class="road">
+  <div class="rroad">
    <h3 data-t="rd.h">Road to the start line</h3>
    <div class="stop"><b data-t="rd1.d">20.12.<small>2026</small></b><div><h4 data-t="rd1.h">10K at “Mou-te per l'esclerosi múltiple”</h4><p data-t="rd1.p">The FEM's charity run at the Circuit de Barcelona-Catalunya in Montmeló. The kick-off of my campaign.</p></div></div>
    <div class="stop"><b data-t="rd2.d">15 <small>weeks</small></b><div><h4 data-t="rd2.h">Training block</h4><p data-t="rd2.p">Long runs, intervals and recovery, documented on the blog.</p></div></div>
@@ -1233,10 +1233,10 @@ const D = {
  "rc.e":["Renntag", "Día de carrera"],
  "rc.p":["Am 14. März 2027 laufe ich den Barcelona-Marathon: 42,195 km auf einer flachen, schnellen Strecke von den modernistischen Boulevards des Eixample bis ans Meer. Einer der größten Marathons Europas und mein erster für einen guten Zweck.", "El 14 de marzo de 2027 correré la Maratón de Barcelona: 42,195 km por un recorrido llano y rápido, desde las avenidas modernistas del Eixample hasta el frente marítimo. Una de las maratones más grandes de Europa, y la primera que corro por una causa."],
  "rf1.n":["14.03.2027", "14.03.2027"],
- "rf1.t":["Sonntag, Start 8:30 Uhr", "Domingo, salida a las 8:30"],
+ "rf1.t":["Sonntag, Start 8:30 Uhr am Passeig de Gràcia", "Domingo, salida a las 8:30 en el Passeig de Gràcia"],
+ "rf2.n":["42,195 km", "42,195 km"],
  "rf2.t":["mitten durch Barcelona", "por el corazón de Barcelona"],
- "rf3.n":["Passeig de Gràcia", "Passeig de Gràcia"],
- "rf3.t":["Startlinie", "línea de salida"],
+ "rf3.t":["unter den Marathons Europas", "entre las maratones de Europa"],
  "rf4.n":["32.000", "32.000"],
  "rf4.t":["Läufer:innen bei der Rekordausgabe 2026", "corredores en la edición récord de 2026"],
  "rc.l":["Offizielle Website des Rennens →", "Web oficial de la carrera →"],

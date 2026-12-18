@@ -1,0 +1,1348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Run for Purpose</title>
+<meta name="claude:search" content="A personal website and blog in English, German and Spanish for a charity marathon run for multiple sclerosis research, told as a story of human and AI collaboration. It has a landing page with a countdown and a race-bib donation tracker counted in kilometres, a blog, an explainer page about multiple sclerosis and the foundation it supports, a page showing how AI is used across training, research, building and communication and how it can be used for good, including a shared project cockpit, and an about page. Bright and sunny, in orange, Mediterranean blue and warm white, with an illustrated Barcelona beach at sunrise and a runner on the marathon route. Similar to a race diary, fundraising page or personal running blog.">
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+:root{color-scheme:light;--paper:#fffaf5;--sand:#fdeee0;--ink:#1d1515;--mute:#6b5d56;--or:#ff6a13;--ord:#c94a08;--sea:#0b5cad;--sun:#ffc37a;--line:#f0dccb}
+:root[data-theme=dark],:root[data-theme=light]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;background:var(--paper)}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Big Shoulders Display",Impact,"Arial Narrow",sans-serif;font-weight:800;line-height:1;margin:0}
+h2{font-size:clamp(40px,6vw,64px)}
+p{margin:0 0 1em;max-width:64ch}
+a{color:var(--ord)}
+.band{padding-block:clamp(44px,7vw,96px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lede{color:var(--mute);font-size:17px;margin-top:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 24px;border-radius:999px;font:700 16px Manrope,sans-serif;text-decoration:none;border:2px solid var(--ink);background:var(--ink);color:#fff;cursor:pointer}
+.btn.or{background:var(--or);border-color:var(--or);color:var(--ink)}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn[aria-disabled=true]{opacity:.6;cursor:default}
+.more{font-weight:700;text-decoration:none;color:var(--ord);display:inline-block;padding:10px 0}
+main[hidden]{display:none}
+:focus-visible{outline:3px solid var(--sea);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:20;background:rgba(255,250,245,.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .in{display:flex;align-items:center;gap:14px;padding:8px max(4vw,12px)}
+.logo{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font:800 26px/1 "Big Shoulders Display",Impact,sans-serif;white-space:nowrap;flex:none}
+.links{display:flex;gap:2px;overflow-x:auto;margin-left:auto;scrollbar-width:none}
+.links a{flex:none;color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;padding:11px 12px;border-radius:999px}
+.links a:hover{background:var(--sand)}
+.links a[aria-current=page]{background:var(--sand);color:var(--ord)}
+.links a.don{background:var(--or);color:var(--ink);font-weight:700;margin-left:4px}
+.lang{display:flex;gap:2px;background:var(--sand);border-radius:999px;padding:3px;flex:none}
+.lang button{min-height:38px;min-width:38px;border:0;border-radius:999px;background:transparent;font:800 13px Manrope,sans-serif;color:var(--mute);cursor:pointer}
+.lang button[aria-pressed=true]{background:#fff;color:var(--ink)}
+@media(max-width:860px){.logo span{display:none}}
+@media(max-width:560px){.links a[data-v=home]{display:none}.links a{padding:11px 9px;font-size:14px}}
+</style>
+<nav aria-label="Main">
+ <div class="in">
+  <a class="logo" href="#home" aria-label="Run for Purpose">
+   <svg width="26" height="34" viewBox="0 0 26 34" aria-hidden="true"><path d="M5 31L16 12C19 7 16 3 13 3S7 7 10 12L21 31" fill="none" stroke="#ff6a13" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+   <span>Run for Purpose</span>
+  </a>
+  <div class="links" id="links">
+   <a href="#home" data-v="home" data-t="n.home">Home</a><a href="#blog" data-v="blog" data-t="n.blog">Blog</a><a href="#ms" data-v="ms" data-t="n.ms">About MS</a><a href="#human-ai" data-v="human-ai" data-t="n.ai">Human × AI</a><a href="#about" data-v="about" data-t="n.about">Who am I</a><a class="don" href="#donate" data-t="n.don">Donate</a>
+  </div>
+  <div class="lang" id="lang" role="group" aria-label="Language">
+   <button type="button" data-l="en">EN</button><button type="button" data-l="de">DE</button><button type="button" data-l="es">ES</button>
+  </div>
+ </div>
+</nav>
+
+<!-- ================= HOME ================= -->
+<main id="v-home" data-view="home">
+
+<style>
+.hero{background:linear-gradient(#fff4e8 0%,#ffd9b3 70%,#ffc08a 100%);padding-top:clamp(28px,5vw,64px)}
+.hero .top{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:28px;align-items:end;padding-inline:max(5vw,16px)}
+.hero h1{font-size:clamp(64px,11vw,148px);line-height:.88;font-weight:900}
+.hero .sub{font-size:clamp(17px,1.7vw,21px);color:#3d2c26;margin:18px 0 24px;max-width:44ch;font-weight:500}
+.ctas{display:flex;flex-wrap:wrap;gap:12px}
+.count{background:#fff;border-radius:24px;padding:20px 22px;box-shadow:0 18px 40px -24px rgba(120,50,10,.45)}
+.cdrow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;text-align:center;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.cdrow strong{display:block;font:900 clamp(40px,5vw,60px)/1 "Big Shoulders Display",Impact,sans-serif}
+.cdrow span{font-size:13px;color:var(--mute);font-weight:600}
+.prog{margin-top:14px;text-decoration:none;color:inherit;display:block}
+.pl{display:flex;justify-content:space-between;gap:10px;font-size:13px;font-weight:700;color:var(--mute)}
+.pl b{color:var(--ink)}
+.segs{display:grid;grid-template-columns:repeat(15,minmax(0,1fr));gap:3px;margin-top:6px}
+.segs i{height:12px;border-radius:3px;background:#f3e1d1}
+.segs i.d{background:#ffb27a}.segs i.n{background:var(--or)}
+.segs.f{grid-template-columns:repeat(42,minmax(0,1fr));gap:2px}
+.segs.f i.on{background:var(--ink)}
+.count p{margin:14px 0 0;font-size:13px;color:var(--mute);text-align:center;max-width:none}
+.scene{display:block;width:100%;height:auto;margin-top:clamp(12px,3vw,40px)}
+.scene .lbl{font:700 13px Manrope,sans-serif;fill:#4a2531}
+.scene .km{font:800 22px "Big Shoulders Display",Impact,sans-serif;fill:#1d1515}
+@media(max-width:820px){.hero .top{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.scene .lbl{font-size:26px}.scene .km{font-size:38px}.scene .me-tag{font-size:30px}}
+</style>
+<header class="hero">
+ <div class="wrap top">
+  <div>
+   <h1>Run for Purpose</h1>
+   <p class="sub" data-t="h.sub">42.195 km through Barcelona for multiple sclerosis research. One runner, AI as a companion, and 15 weeks to tell the story.</p>
+   <div class="ctas"><a class="btn or" href="#donate" data-t="h.c1">Support the run</a><a class="btn ghost" href="#blog" data-t="h.c2">Read the blog</a></div>
+  </div>
+  <div class="count">
+   <div class="cdrow">
+    <div><strong id="cd-d">–</strong><span data-t="cd.d">days</span></div>
+    <div><strong id="cd-h">–</strong><span data-t="cd.h">hours</span></div>
+    <div><strong id="cd-m">–</strong><span data-t="cd.m">minutes</span></div>
+   </div>
+   <a class="prog" href="#human-ai"><div class="pl"><span data-t="cd.tr">Training journey</span><b id="pr-t"></b></div><div class="segs" id="sg-t" aria-hidden="true"></div></a>
+   <a class="prog" href="#donate"><div class="pl"><span data-t="cd.fu">Funded for MS research</span><b id="pr-f"></b></div><div class="segs f" id="sg-f" aria-hidden="true"></div></a>
+   <p data-t="cd.r">Zurich Marató Barcelona · Sunday 14 March 2027 · 8:30 start</p>
+  </div>
+ </div>
+ <svg class="scene" id="scene" viewBox="0 0 1200 560" role="img" aria-label="Barcelona at sunrise: Montjuïc, Tibidabo, the W hotel, Sagrada Família, Torre Glòries and Port Olímpic above the sea, with runners and spectators along the beach route">
+  <defs>
+   <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffc08a"/><stop offset="1" stop-color="#ff7a2a"/></linearGradient>
+   <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b5cad"/><stop offset="1" stop-color="#083f7a"/></linearGradient>
+   <linearGradient id="sand" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffdcb5"/><stop offset="1" stop-color="#f6c08a"/></linearGradient>
+   <linearGradient id="glass" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5b3446"/><stop offset="1" stop-color="#8a5a64"/></linearGradient>
+   <g id="rn">
+    <g stroke-linecap="round" stroke-linejoin="round" fill="none">
+     <polyline points="-3,-24 -10,-8 -26,-6" stroke="#1d1515" stroke-width="8"/>
+     <polyline points="2,-46 -10,-36 -20,-44" stroke="#1d1515" stroke-width="7"/>
+     <line x1="3" y1="-50" x2="-3" y2="-24" stroke="currentColor" stroke-width="14"/>
+     <polyline points="-3,-24 12,-14 8,0" stroke="#1d1515" stroke-width="8"/>
+     <polyline points="3,-46 14,-38 22,-48" stroke="#1d1515" stroke-width="7"/>
+    </g>
+    <circle cx="6" cy="-63" r="8" fill="#1d1515"/>
+   </g>
+   <g id="fan"><path d="M-6 -15L-12 -31M6 -15L12 -31" stroke="#3a1d28" stroke-width="3.5" stroke-linecap="round"/><rect x="-7" y="-19" width="14" height="19" rx="5" fill="currentColor"/><circle cy="-25" r="5.5" fill="#3a1d28"/></g>
+  </defs>
+  <rect width="1200" height="362" fill="url(#sky)"/>
+  <g fill="#fff" opacity=".4"><ellipse cx="210" cy="92" rx="74" ry="13"/><ellipse cx="250" cy="80" rx="40" ry="12"/><ellipse cx="980" cy="64" rx="86" ry="12"/><ellipse cx="1020" cy="54" rx="40" ry="10"/></g>
+  <g fill="none" stroke="#4a2531" stroke-width="2.5" stroke-linecap="round"><path d="M650 66q7-7 14 0q7-7 14 0"/><path d="M700 92q5-5 10 0q5-5 10 0"/><path d="M430 128q6-6 12 0q6-6 12 0"/></g>
+  <circle cx="860" cy="362" r="170" fill="#ffe1bf" opacity=".45"/>
+  <circle cx="860" cy="362" r="108" fill="#fff3df"/>
+  <path d="M0 322C120 282 240 262 350 258S560 276 700 288S980 282 1200 296V362H0Z" fill="#f7a86f"/>
+  <g fill="#e08348" stroke="#e08348"><rect x="344" y="242" width="22" height="16"/><path d="M355 242V222M349 229H361" stroke-width="3" fill="none"/><path d="M470 270V186" stroke-width="3"/><ellipse cx="470" cy="212" rx="10" ry="4"/></g>
+  <text class="lbl" x="355" y="208" text-anchor="middle">Tibidabo</text>
+  <path d="M0 362C140 300 300 312 430 330S720 306 920 330S1110 310 1200 322V362H0Z" fill="#f0843f"/>
+  <path d="M0 362C60 284 180 262 300 300C344 314 366 338 386 362Z" fill="#7a3434"/>
+  <rect x="150" y="262" width="36" height="16" fill="#7a3434"/><rect x="161" y="250" width="14" height="14" fill="#7a3434"/>
+  <text class="lbl" x="128" y="236">Montjuïc</text>
+  <g fill="#4a2531" id="blocks"></g>
+  <path d="M392 362V258C424 276 446 316 452 362Z" fill="url(#glass)"/><path d="M394 268C420 284 438 316 444 356" fill="none" stroke="#ffb27a" stroke-opacity=".6" stroke-width="2"/>
+  <g fill="#3a1d28">
+   <rect x="506" y="314" width="128" height="48"/>
+   <path d="M512 362L520 232L528 362Z"/><path d="M528 362L537 212L546 362Z"/><path d="M546 362L554 238L562 362Z"/>
+   <path d="M558 362L570 128L582 362Z"/><path d="M582 362L592 164L602 362Z"/>
+   <path d="M598 362L606 232L614 362Z"/><path d="M612 362L621 212L630 362Z"/>
+   <circle cx="520" cy="230" r="4"/><circle cx="537" cy="210" r="4"/><circle cx="554" cy="236" r="4"/><circle cx="592" cy="162" r="4"/><circle cx="606" cy="230" r="4"/><circle cx="621" cy="210" r="4"/>
+   <path d="M570 128V108M563 116H577" stroke="#3a1d28" stroke-width="3"/>
+   <path d="M700 362V208C700 150 772 150 772 208V362Z"/>
+   <rect x="958" y="204" width="38" height="158"/><rect x="1018" y="196" width="36" height="166"/>
+  </g>
+  <g fill="#ff9a5a" id="glories"></g>
+  <g stroke="#9a6a74" stroke-width="2.5" id="hotelarts"></g>
+  <g stroke="#7a5060" stroke-width="2"><path d="M1018 224H1054M1018 250H1054M1018 276H1054M1018 302H1054M1018 328H1054"/></g>
+  <path d="M898 348C914 328 944 326 960 342L976 330L973 356L960 348C944 364 914 362 898 348Z" fill="#ffc37a" stroke="#c98a3a" stroke-width="2"/>
+  <text class="lbl" x="568" y="96" text-anchor="middle">Sagrada Família</text>
+  <text class="lbl" x="736" y="138" text-anchor="middle">Torre Glòries</text>
+  <text class="lbl" x="1006" y="180" text-anchor="middle">Port Olímpic</text>
+  <rect y="362" width="1200" height="110" fill="url(#sea)"/>
+  <g fill="#ffd3a8"><rect x="790" y="374" width="140" height="4" rx="2"/><rect x="810" y="390" width="100" height="4" rx="2" opacity=".8"/><rect x="828" y="406" width="64" height="4" rx="2" opacity=".6"/><rect x="842" y="422" width="36" height="4" rx="2" opacity=".4"/></g>
+  <g fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="3" stroke-linecap="round"><path d="M80 400q20-8 40 0M300 424q20-8 40 0M520 396q20-8 40 0M1060 410q20-8 40 0M680 432q20-8 40 0"/></g>
+  <g transform="translate(600 392)"><path d="M-2 20H48L40 29H6Z" fill="#fff"/><path d="M24 18V-26L44 16Z" fill="#fff"/><path d="M21 18V-16L4 16Z" fill="#ffd3a8"/></g>
+  <g transform="translate(250 410) scale(.6)"><path d="M-2 20H48L40 29H6Z" fill="#fff" opacity=".85"/><path d="M24 18V-26L44 16Z" fill="#fff" opacity=".85"/></g>
+  <path d="M0 470C300 450 720 482 1200 456V560H0Z" fill="url(#sand)"/>
+  <g stroke="#3a1d28" stroke-linecap="round" fill="none">
+   <g transform="translate(-58 0)"><path d="M96 520C92 480 100 450 118 424" stroke-width="9"/>
+   <path d="M118 424C96 410 78 414 64 428M118 424C112 400 96 392 80 394M118 424C134 404 152 402 168 410M118 424C142 422 156 432 162 446M118 424C120 404 128 394 138 388" stroke-width="7"/></g>
+   <path d="M1124 512C1128 476 1122 448 1106 424" stroke-width="9"/>
+   <path d="M1106 424C1128 410 1146 414 1160 428M1106 424C1112 400 1128 392 1144 394M1106 424C1090 404 1072 402 1056 410M1106 424C1082 422 1068 432 1062 446" stroke-width="7"/>
+  </g>
+  <g>
+   <use href="#fan" x="300" y="497" style="color:#0b5cad"/><use href="#fan" x="322" y="499" style="color:#ffc37a"/>
+   <use href="#fan" x="680" y="495" style="color:#ff6a13"/><use href="#fan" x="702" y="494" style="color:#fff"/><use href="#fan" x="724" y="493" style="color:#0b5cad"/>
+   <use href="#fan" x="872" y="489" style="color:#ffc37a"/><use href="#fan" x="894" y="488" style="color:#ff6a13"/>
+  </g>
+  <path id="route" d="M-10 528C200 494 420 536 640 510S1000 488 1210 516" fill="none" stroke="#ff6a13" stroke-width="7" stroke-linecap="round" stroke-dasharray="1 16"/>
+  <g id="marks"></g>
+  <g id="others"></g>
+  <g id="me"><ellipse cx="0" cy="2" rx="22" ry="4" fill="#3a1d28" opacity=".2"/><use href="#rn" style="color:#ff6a13"/></g>
+  <text id="me-tag" class="lbl me-tag" text-anchor="middle" style="fill:#fff"></text>
+ </svg>
+</header>
+
+<style>
+.hi{background:var(--sand)}
+.hi .wrap{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
+.hi .lead{font-size:clamp(19px,1.8vw,22px);font-weight:600;line-height:1.5;color:var(--ink);margin-top:14px;max-width:62ch}
+.facets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:22px 0 18px}
+.facets div{background:#fff;border-radius:18px;padding:16px 18px}
+.facets h3{font-size:26px;color:var(--ord);margin-bottom:6px}
+.facets p{margin:0;font-size:15px;color:#4d3d36}
+@media(max-width:960px){.facets{grid-template-columns:minmax(0,1fr)}}
+.avatar{aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffc37a,#ff6a13 60%,#c94a08);display:grid;place-items:center;font:900 96px "Big Shoulders Display",Impact,sans-serif;color:#fff;overflow:hidden;border:6px solid #fff}
+.avatar img,.photo img{width:100%;height:100%;object-fit:cover;display:block}
+.avatar img{object-position:50% 30%}
+.hi h2{font-size:clamp(40px,5vw,56px)}
+.hi .lede{color:#4d3d36;font-size:18px}
+.hi .lede.k{color:var(--ink);font-weight:800}
+@media(max-width:640px){.hi .wrap{grid-template-columns:minmax(0,1fr)}.avatar{width:140px;font-size:72px}}
+</style>
+<section class="band hi" aria-labelledby="hi-h">
+ <div class="wrap">
+  <div class="avatar ph" aria-hidden="true">P</div>
+  <div>
+   <h2 id="hi-h" data-t="hi.h">Hi, I'm Philip</h2>
+   <p class="lead" data-t="hi.p">I run for a reason. MS has been part of my family's life for as long as I can remember, and somewhere on the long runs I realised that I want to be strong for the people around me who are struggling. That is my purpose. Everything else I bring is what makes this run possible.</p>
+   <div class="facets">
+    <div><h3 data-t="hf1.h">At work</h3><p data-t="hf1.p">Strategy consultant for data and AI transformation. I help organisations put AI to work, and that is where the idea comes from to run this project AI-native.</p></div>
+    <div><h3 data-t="hf2.h">On the road</h3><p data-t="hf2.p">For two years I have set myself races as personal strategic goals. Long runs taught me patience, and that growth starts outside the comfort zone.</p></div>
+    <div><h3 data-t="hf3.h">In life</h3><p data-t="hf3.p">Between Germany, Spain and Portugal: a Master's in Lisbon, my working life in Germany, my girlfriend and family in Spain. Barcelona is where it all comes together.</p></div>
+   </div>
+   <p class="lede k" data-t="hi.k">Run with me: donate, share, or simply follow along.</p>
+   <a class="more" href="#about" data-t="hi.m">My story and why I run →</a>
+  </div>
+ </div>
+</section>
+
+<style>
+.fund{background:var(--or)}
+.fund .wrap{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.bib{background:#fff;border-radius:18px;position:relative;transform:rotate(-2.5deg);box-shadow:0 24px 40px -22px rgba(80,20,0,.55);overflow:hidden}
+.bib .t{background:var(--sea);color:#fff;padding:12px 22px;font:800 22px "Big Shoulders Display",Impact,sans-serif;display:flex;justify-content:space-between}
+.bib .n{padding:14px 22px 6px;font:900 clamp(96px,15vw,150px)/.9 "Big Shoulders Display",Impact,sans-serif;text-align:center}
+.bib .n small{font-size:.38em;font-weight:800}
+.bib .c{padding:0 22px 22px;text-align:center;font-weight:700;color:var(--mute)}
+.bib i{position:absolute;width:14px;height:14px;border-radius:50%;background:#d9cfc8;border:3px solid #a99a90}
+.fund h2{font-size:clamp(38px,5vw,60px)}
+.fund p{font-weight:600;color:#2a1a12;margin-top:12px}
+.kms{display:grid;grid-template-columns:repeat(42,minmax(0,1fr));gap:3px;margin-top:24px}
+.kms i{height:34px;border-radius:4px;background:rgba(29,21,21,.16)}
+.kms i.on{background:var(--ink)}
+.kms i:nth-child(10n){box-shadow:inset 0 -7px 0 rgba(255,255,255,.4)}
+.scale{display:flex;justify-content:space-between;font-size:13px;font-weight:700;margin:6px 0 24px}
+.give{display:flex;flex-wrap:wrap;gap:16px 24px;align-items:center}
+.qrm{display:flex;gap:14px;align-items:center;background:#fff;border-radius:18px;padding:12px 16px 12px 12px;max-width:340px}
+.qrm div{width:84px;height:84px;flex:none;border:3px dashed var(--ink);border-radius:10px;display:grid;place-items:center;font:900 22px "Big Shoulders Display",Impact,sans-serif}
+.qrm p{margin:0;font-size:14px;font-weight:600;color:var(--ink)}
+@media(max-width:820px){.fund .wrap{grid-template-columns:minmax(0,1fr)}.bib{max-width:380px}.kms{gap:2px}.kms i{height:24px}}
+</style>
+<section class="band fund" id="fund" aria-labelledby="fund-h">
+ <div class="wrap">
+  <div class="bib" aria-hidden="true">
+   <i style="top:58px;left:10px"></i><i style="top:58px;right:10px"></i><i style="bottom:10px;left:10px"></i><i style="bottom:10px;right:10px"></i>
+   <div class="t"><span>Run for Purpose</span><span>BCN 2027</span></div>
+   <div class="n">42<small> km</small></div>
+   <div class="c" data-t="bib.c">€50 each · €2,110 for MS research</div>
+  </div>
+  <div>
+   <h2 id="fund-h"></h2>
+   <p data-t="f.p">Every kilometre is worth €50, and any amount counts, from €1. All donations go straight to the Fundació Esclerosi Múltiple (FEM) in Barcelona.</p>
+   <div class="kms" id="kms" aria-hidden="true"></div>
+   <div class="scale"><span data-t="s.0">Start</span><span>10</span><span data-t="s.h">Half</span><span>30</span><span data-t="s.f">Finish</span></div>
+   <div class="give">
+    <a class="btn donate-btn" href="#donate" aria-disabled="true"></a>
+    <div class="qrm"><div aria-hidden="true">QR</div><p data-t="qr.m">The QR code to scan and donate appears here, together with the donation page. Same code as on my race shirt.</p></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<style>
+.ways .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:32px}
+.way{border-radius:26px;overflow:hidden;text-decoration:none;color:var(--ink);display:flex;flex-direction:column;background:#fff;box-shadow:0 14px 34px -26px rgba(120,50,10,.5)}
+.way svg{display:block;width:100%;height:auto}
+.way div{padding:22px 24px 24px;display:flex;flex-direction:column;gap:8px;flex:1}
+.way h3{font-size:36px}
+.way p{margin:0;color:var(--mute);flex:1}
+.way:hover h3{color:var(--ord)}
+@media(max-width:860px){.ways .grid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band ways" aria-labelledby="ways-h">
+ <div class="wrap">
+  <h2 id="ways-h" data-t="w.h">One goal, three ways in</h2>
+  <p class="lede" data-t="w.p">The marathon is the finish line. The story is how you get there: with a purpose, with a plan, and with AI at my side.</p>
+  <div class="grid">
+   <a class="way" href="#blog">
+    <svg viewBox="0 0 400 200" aria-hidden="true"><rect width="400" height="200" fill="#ff6a13"/><circle cx="300" cy="70" r="44" fill="#ffc37a"/><path d="M-10 160C90 110 170 190 260 140S360 100 410 120" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-dasharray="1 16"/><rect x="60" y="40" width="120" height="96" rx="10" fill="#fff"/><path d="M80 66H160M80 86H160M80 106H138" stroke="#1d1515" stroke-width="7" stroke-linecap="round"/></svg>
+    <div><h3 data-t="w1.h">The blog</h3><p data-t="w1.p">Stories from the road to Barcelona: training, purpose, MS and what I learn along the way.</p><span class="more" data-t="w1.m">Read the blog →</span></div>
+   </a>
+   <a class="way" href="#human-ai">
+    <svg viewBox="0 0 400 200" aria-hidden="true"><rect width="400" height="200" fill="#0b5cad"/><circle cx="165" cy="100" r="62" fill="none" stroke="#fff" stroke-width="10"/><circle cx="235" cy="100" r="62" fill="#ff6a13" fill-opacity=".25" stroke="#ff6a13" stroke-width="10"/><circle cx="200" cy="100" r="9" fill="#fff"/></svg>
+    <div><h3 data-t="n.ai">Human × AI</h3><p data-t="w2.p">The system behind it: how AI runs through every part of the project, and why I believe it can do real good.</p><span class="more" data-t="w2.m">See how it works →</span></div>
+   </a>
+   <a class="way" href="#about">
+    <svg viewBox="0 0 400 200" aria-hidden="true"><rect width="400" height="200" fill="#fdeee0"/><circle cx="200" cy="230" r="120" fill="#ffc37a"/><circle cx="200" cy="82" r="38" fill="#1d1515"/><path d="M128 200C134 148 164 128 200 128S266 148 272 200Z" fill="#ff6a13"/></svg>
+    <div><h3 data-t="n.about">Who am I</h3><p data-t="w3.p">Data and AI consultant, runner between Germany, Spain and Portugal, and someone who leaves his comfort zone on purpose.</p><span class="more" data-t="w3.m">Meet me →</span></div>
+   </a>
+  </div>
+ </div>
+</section>
+
+<style>
+.latest{background:var(--sand)}
+.lhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px;margin-bottom:26px}
+.posts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.post{background:#fff;border-radius:24px;overflow:hidden;display:flex;flex-direction:column;text-decoration:none;color:var(--ink);box-shadow:0 14px 34px -28px rgba(120,50,10,.55)}
+.post .art{height:160px;width:100%;display:block}
+.post div{padding:18px 22px 24px;display:flex;flex-direction:column;gap:8px;flex:1}
+.post h3{font-size:30px}
+.post p{margin:0;color:var(--mute);font-size:15px}
+.meta{font-size:13px;color:var(--ord);font-weight:700}
+.post.soon .art{filter:saturate(.55)}
+.post.soon .meta{color:var(--mute)}
+.post.feat{grid-column:span 2}
+.post.feat .art{height:240px}
+.post.feat h3{font-size:44px}
+a.post:hover h3{color:var(--ord)}
+@media(max-width:900px){.posts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.posts{grid-template-columns:minmax(0,1fr)}.post.feat{grid-column:auto}.post.feat h3{font-size:34px}}
+</style>
+<section class="band latest" aria-labelledby="latest-h">
+ <div class="wrap">
+  <div class="lhead"><h2 id="latest-h" data-t="l.h">Latest from the blog</h2><a class="more" href="#blog" data-t="l.a">All posts →</a></div>
+  <div class="posts" id="latest"></div>
+ </div>
+</section>
+
+<style>
+.ms .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.ms .btn{margin-top:8px}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 28px;margin:0 0 18px}
+.facts strong{display:block;font:900 clamp(48px,6vw,68px)/1 "Big Shoulders Display",Impact,sans-serif;color:var(--or)}
+.facts span{font-size:15px;color:var(--mute);font-weight:500}
+.src{font-size:13px;color:var(--mute)}
+.field{background:var(--ink);border-radius:28px;padding:clamp(18px,3vw,30px)}
+.dots{display:grid;grid-template-columns:repeat(40,minmax(0,1fr));gap:3px}
+.dots i{aspect-ratio:1;border-radius:50%;background:#4a3a36;transition:background .4s}
+.dots i.o{background:var(--or)}
+.sym{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.sym button{min-height:44px;padding:0 16px;border-radius:999px;border:2px solid #4a3a36;background:transparent;color:#fff;font:600 15px Manrope,sans-serif;cursor:pointer}
+.sym button[aria-pressed=true]{background:var(--or);border-color:var(--or);color:var(--ink)}
+.field p{color:#cdbfb8;font-size:14px;margin:14px 0 0}
+@media(max-width:860px){.ms .wrap{grid-template-columns:minmax(0,1fr)}.dots{gap:2px}}
+</style>
+<section class="band ms" aria-labelledby="ms-h">
+ <div class="wrap">
+  <div>
+   <h2 id="ms-h" data-t="ms.h">The disease with a thousand faces</h2>
+   <p class="lede" data-t="ms.p1">Multiple sclerosis is a chronic disease in which the immune system attacks the brain and spinal cord. It looks different in every person, and many of its symptoms are invisible. Its cause is still not fully understood, and its effects range from mild to life-changing. MS is part of my family's story, and it deserves far more attention than it gets.</p>
+   <a class="btn or" href="#ms" data-t="ms.more">Learn about MS and the FEM</a>
+  </div>
+  <div>
+   <div class="facts">
+    <div><strong data-t="f1.n">2.8 M</strong><span data-t="f1.t">people live with MS worldwide</span></div>
+    <div><strong>32</strong><span data-t="f2.t">average age at diagnosis</span></div>
+    <div><strong data-t="f3.n">2×</strong><span data-t="f3.t">as many women as men are affected</span></div>
+    <div><strong data-t="f4.n">55,000+</strong><span data-t="f4.t">people with MS in Spain</span></div>
+   </div>
+   <p class="src" data-t="ms.src">Sources: MS International Federation, Atlas of MS, 3rd edition (2020); Sociedad Española de Neurología; Esclerosis Múltiple España.</p>
+  </div>
+ </div>
+</section>
+
+<style>
+.cta{background:var(--sea);color:#fff}
+.cta .wrap{display:block}
+.cta h2{font-size:clamp(48px,8vw,96px);font-weight:900}
+.cta p{font-weight:500;margin-top:14px;color:#dbe8f7;font-size:18px}
+.qr{background:#fff;border-radius:24px;padding:20px;text-align:center;color:var(--ink);transform:rotate(2deg)}
+.qr div{aspect-ratio:1;border:3px dashed var(--ink);border-radius:14px;display:grid;place-items:center;font:700 15px Manrope,sans-serif;padding:18px}
+.qr small{display:block;margin-top:10px;font-size:13px;font-weight:600}
+.cl{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.cta .btn.ghost{color:#fff;border-color:#fff}
+@media(max-width:700px){.cta .wrap{grid-template-columns:minmax(0,1fr)}.qr{max-width:280px}}
+</style>
+<section class="band cta" aria-labelledby="c-h">
+ <div class="wrap">
+  <div>
+   <h2 id="c-h" data-t="c.h">Every kilometre counts</h2>
+   <p data-t="c.p">Donate, share the link, or follow the journey.</p>
+   <div class="cl cl-links"></div>
+  </div>
+ </div>
+</section>
+</main>
+
+<!-- ================= BLOG ================= -->
+<main id="v-blog" data-view="blog" hidden>
+<style>
+.phead{background:linear-gradient(#fff4e8,#ffd9b3);position:relative;overflow:hidden}
+.phead h1{font-size:clamp(64px,10vw,128px);font-weight:900;line-height:.9}
+.phead .lede{font-size:18px;max-width:56ch;color:#3d2c26}
+.phead .deco{position:absolute;inset:auto 0 0 0;width:100%;height:60px;pointer-events:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px;position:relative}
+.chips button{min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--ink);background:transparent;color:var(--ink);font:700 15px Manrope,sans-serif;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--ink);color:#fff}
+</style>
+<section class="band phead" aria-labelledby="blog-h">
+ <div class="wrap">
+  <h1 id="blog-h" data-t="b.h">The blog</h1>
+  <p class="lede" data-t="b.p">Fifteen weeks, one marathon, one purpose. Stories, numbers and lessons from the road to Barcelona, written as they happen.</p>
+  <div class="chips" id="chips" role="group" aria-label="Filter posts"></div>
+ </div>
+ <svg class="deco" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true"><path d="M-10 40C200 10 420 56 640 30S1000 14 1210 36" fill="none" stroke="#ff6a13" stroke-width="5" stroke-linecap="round" stroke-dasharray="1 14"/></svg>
+</section>
+<section class="band">
+ <div class="wrap"><div class="posts" id="posts"></div></div>
+</section>
+</main>
+
+<!-- ================= ABOUT MS ================= -->
+<main id="v-ms" data-view="ms" hidden>
+<style>
+.mhero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,5vw,64px);align-items:center}
+.mhero h1{font-size:clamp(56px,9vw,112px);font-weight:900;line-height:.9}
+.mhero .lede{font-size:18px;color:#3d2c26}
+.nerve{background:#fff;border-radius:28px;padding:clamp(12px,2vw,22px);box-shadow:0 18px 40px -26px rgba(120,50,10,.5)}
+.nerve svg{width:100%;height:auto;display:block}
+.nerve text{font:700 15px Manrope,sans-serif;fill:#1d1515}
+.nerve .o{fill:#c94a08}
+@media(max-width:860px){.mhero .wrap{grid-template-columns:minmax(0,1fr)}}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,5vw,72px);align-items:start}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+.course{display:grid;gap:12px;margin-top:22px}
+.crow{display:grid;grid-template-columns:minmax(0,1fr) 70px;gap:12px;align-items:center}
+.crow div{background:#f3e1d1;border-radius:10px;height:44px;position:relative;overflow:hidden}
+.crow i{position:absolute;inset:0 auto 0 0;background:var(--or);border-radius:10px}
+.crow span{position:relative;z-index:1;display:flex;align-items:center;height:100%;padding:0 14px;font-weight:700;font-size:15px;white-space:nowrap}
+.crow b{font:900 34px/1 "Big Shoulders Display",Impact,sans-serif;text-align:right}
+.causes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:28px}
+.causes div{background:#fff;border-radius:22px;padding:22px;box-shadow:0 14px 30px -26px rgba(120,50,10,.6)}
+.causes svg{width:48px;height:48px;margin-bottom:10px}
+.causes h3{font-size:28px;margin-bottom:6px}
+.causes p{margin:0;color:var(--mute);font-size:15px}
+@media(max-width:900px){.causes{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.causes{grid-template-columns:minmax(0,1fr)}}
+.tl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:32px;border-top:4px dotted var(--or);padding-top:0}
+.tl div{padding:22px 20px 0 0;position:relative}
+.tl div::before{content:"";position:absolute;top:-13px;left:0;width:20px;height:20px;border-radius:50%;background:#fff;border:4px solid var(--or)}
+.tl div:last-child::before{background:var(--or)}
+.tl strong{display:block;font:900 40px/1 "Big Shoulders Display",Impact,sans-serif;color:#fff;margin-bottom:8px}
+.tl p{margin:0;color:#dbe8f7;font-size:15px}
+.research{background:var(--sea);color:#fff}
+.research .lede{color:#dbe8f7}
+@media(max-width:820px){.tl{grid-template-columns:minmax(0,1fr);border-top:0;border-left:4px dotted var(--or);padding-left:22px}.tl div{padding:0 0 22px}.tl div::before{left:-35px;top:2px}}
+.femgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:22px}
+.femgrid div{background:#fff;border-radius:20px;padding:18px 20px}
+.femgrid h3{font-size:26px;color:var(--ord);margin-bottom:4px}
+.femgrid p{margin:0;color:var(--mute);font-size:15px}
+@media(max-width:560px){.femgrid{grid-template-columns:minmax(0,1fr)}}
+.mine{background:var(--or);border-radius:28px;padding:clamp(22px,3vw,36px)}
+.mine h3{font-size:clamp(32px,4vw,44px);margin-bottom:12px}
+.mine p{color:#2a1a12;font-weight:500;font-size:17px}
+.mine .ctas{margin-top:18px}
+.mine .more{color:var(--ink)}
+.disc{font-size:13px;color:var(--mute);margin-top:28px}
+</style>
+<section class="band phead mhero" aria-labelledby="msp-h">
+ <div class="wrap">
+  <div>
+   <h1 id="msp-h" data-t="mp.h">Multiple sclerosis, explained</h1>
+   <p class="lede" data-t="mp.p">MS is the most common cause of non-traumatic disability in young adults, and still not fully understood. Here is what it is, what we know so far, and why I'm running for research.</p>
+  </div>
+  <figure class="nerve" style="margin:0">
+   <svg viewBox="0 0 620 260" role="img" aria-label="A nerve fibre wrapped in myelin; where the myelin is damaged, the signal fades">
+    <g stroke="#1d1515" stroke-width="5" stroke-linecap="round" fill="none"><path d="M40 130L12 98M40 130L8 140M40 130L20 172M52 112L40 70"/></g>
+    <circle cx="58" cy="130" r="34" fill="#ffc37a" stroke="#1d1515" stroke-width="5"/><circle cx="58" cy="130" r="11" fill="#1d1515"/>
+    <path d="M92 130H600" stroke="#1d1515" stroke-width="6" stroke-linecap="round"/>
+    <g fill="#0b5cad"><rect x="104" y="112" width="62" height="36" rx="18"/><rect x="180" y="112" width="62" height="36" rx="18"/><rect x="256" y="112" width="62" height="36" rx="18"/><rect x="484" y="112" width="62" height="36" rx="18"/></g>
+    <rect x="332" y="112" width="62" height="36" rx="18" fill="none" stroke="#ff6a13" stroke-width="4" stroke-dasharray="6 7"/>
+    <path d="M408 118q12-8 22 0t22 0q8 6 16 0" fill="none" stroke="#ff6a13" stroke-width="4" stroke-linecap="round"/><path d="M408 142q12 8 22 0t22 0q8-6 16 0" fill="none" stroke="#ff6a13" stroke-width="4" stroke-linecap="round"/>
+    <g fill="#ff6a13"><circle cx="135" cy="130" r="7"/><circle cx="211" cy="130" r="7"/><circle cx="287" cy="130" r="7"/><circle cx="363" cy="130" r="5" opacity=".55"/><circle cx="436" cy="130" r="3.5" opacity=".3"/></g>
+    <path d="M211 100V70" stroke="#1d1515" stroke-width="2"/><text x="211" y="60" text-anchor="middle" data-t="nv.my">Myelin</text>
+    <path d="M400 100V70" stroke="#c94a08" stroke-width="2"/><text class="o" x="400" y="60" text-anchor="middle" data-t="nv.dm">Damaged myelin</text>
+    <path d="M287 160V190" stroke="#1d1515" stroke-width="2"/><text x="287" y="212" text-anchor="middle" data-t="nv.sg">Signal</text>
+    <path d="M560 136V190" stroke="#1d1515" stroke-width="2"/><text x="560" y="212" text-anchor="end" data-t="nv.nf">Nerve fibre</text>
+   </svg>
+  </figure>
+ </div>
+</section>
+
+<section class="band" aria-labelledby="wh-h">
+ <div class="wrap two">
+  <div>
+   <h2 id="wh-h" data-t="wh.h">What happens in the body</h2>
+   <p class="lede" data-t="wh.p">Our nerves are wrapped in myelin, a protective layer that lets signals travel fast. In MS, the immune system mistakenly attacks this layer in the brain and spinal cord. Where it is damaged, signals slow down or get lost on the way, and that is what causes the symptoms.</p>
+   <h2 style="margin-top:44px" data-t="co.h">How MS runs its course</h2>
+   <p class="lede" data-t="co.p">At diagnosis, most people have relapsing-remitting MS: phases with new or worse symptoms, called relapses, followed by recovery. Others have a progressive course from the start, where symptoms slowly increase.</p>
+   <div class="course">
+    <div class="crow"><div><i style="width:85%"></i><span data-t="co.1">Relapsing-remitting</span></div><b>85%</b></div>
+    <div class="crow"><div><i style="width:12%"></i><span data-t="co.2">Progressive from the start</span></div><b>12%</b></div>
+    <div class="crow"><div><i style="width:3%"></i><span data-t="co.3">Course unclear at diagnosis</span></div><b>3%</b></div>
+   </div>
+   <p class="src" style="margin-top:10px" data-t="co.s">Share of people at first diagnosis. Source: Atlas of MS, 2020.</p>
+  </div>
+  <div>
+   <h2 data-t="tf.h">A thousand faces</h2>
+   <p class="lede" data-t="tf.p">No two people with MS have the same disease. Symptoms depend on where the damage is, and they can change over time. Many are invisible: someone can look completely fine and still be exhausted, in pain or struggling to see. People with MS can have up to 14 symptoms at the same time; fatigue, sensory problems, sleep problems, mood changes and pain are among the most common.</p>
+   <figure class="field" style="margin:22px 0 0">
+    <div class="dots" id="dots" role="img" aria-label="A thousand dots, each one a different person living with MS"></div>
+    <div class="sym" id="sym" role="group" aria-label="Symptoms"></div>
+    <p data-t="sym.n">Tap a symptom. Every dot is a different person, and no two light up the same way. Illustrative, not real data.</p>
+   </figure>
+  </div>
+ </div>
+</section>
+
+<section class="band" style="background:var(--sand)" aria-labelledby="ca-h">
+ <div class="wrap">
+  <h2 id="ca-h" data-t="ca.h">Why? Nobody knows for sure</h2>
+  <p class="lede" data-t="ca.p">The cause of MS is still unknown. Researchers think it is a mix of genes, environment and lifestyle that comes together in some people.</p>
+  <div class="causes">
+   <div><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M16 6C32 16 16 32 32 42M32 6C16 16 32 32 16 42" fill="none" stroke="#0b5cad" stroke-width="4" stroke-linecap="round"/><path d="M19 14H29M18 24H30M19 34H29" stroke="#ff6a13" stroke-width="3" stroke-linecap="round"/></svg><h3 data-t="c1.h">Genes</h3><p data-t="c1.p">MS is not directly inherited, but more than 100 gene variants are linked to a higher risk.</p></div>
+   <div><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="11" fill="#ff6a13"/><g stroke="#ff6a13" stroke-width="4" stroke-linecap="round"><path d="M24 4V10M24 38V44M4 24H10M38 24H44M10 10L14 14M34 34L38 38M38 10L34 14M10 38L14 34"/></g></svg><h3 data-t="c2.h">Epstein-Barr virus</h3><p data-t="c2.p">A very common virus. A large study published in Science in 2022 found the risk of MS rose 32-fold after infection.</p></div>
+   <div><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="10" fill="#ffc37a"/><g stroke="#ffc37a" stroke-width="4" stroke-linecap="round"><path d="M24 4V9M24 39V44M4 24H9M39 24H44M10 10L13 13M35 35L38 38M38 10L35 13M10 38L13 35"/></g><text x="24" y="29" text-anchor="middle" style="font:900 14px Manrope,sans-serif" fill="#1d1515">D</text></svg><h3 data-t="c3.h">Vitamin D and sunlight</h3><p data-t="c3.p">MS is more common farther from the equator, and low vitamin D early in life may raise the risk.</p></div>
+   <div><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="26" width="34" height="8" rx="2" fill="#1d1515"/><rect x="32" y="26" width="6" height="8" fill="#ff6a13"/><path d="M42 22C42 16 36 16 38 10" fill="none" stroke="#a99a90" stroke-width="3" stroke-linecap="round"/></svg><h3 data-t="c4.h">Smoking</h3><p data-t="c4.p">Smoking raises the risk of developing MS.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band research" aria-labelledby="re-h">
+ <div class="wrap">
+  <h2 id="re-h" data-t="re.h">What research has already changed</h2>
+  <p class="lede" data-t="re.p">Thirty years ago there was no treatment that changed the course of MS. Today there are many. That is what research does.</p>
+  <div class="tl">
+   <div><strong data-t="t1.d">1990s</strong><p data-t="t1.p">The first disease-modifying therapy, interferon beta, is approved.</p></div>
+   <div><strong>2022</strong><p data-t="t2.p">A study following more than 10 million young adults points to the Epstein-Barr virus as a likely leading cause.</p></div>
+   <div><strong data-t="t3.d">Today</strong><p data-t="t3.p">More than 18 therapies are approved for relapsing MS, and there is a first one for primary progressive MS.</p></div>
+   <div><strong data-t="t4.d">Next</strong><p data-t="t4.p">Still no cure. The next breakthroughs, like stopping progression for good, need research, and research needs funding.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" aria-labelledby="fem-h">
+ <div class="wrap two">
+  <div>
+   <h2 id="fem-h" data-t="fem.h">Why I'm running for the FEM</h2>
+   <p class="lede" data-t="fem.p">The Fundació Esclerosi Múltiple (FEM) was founded in Barcelona in 1989 as a non-profit, to improve the lives of people with MS and their families and to drive research. It is a pioneer of neurorehabilitation in Spain and has worked with MS for more than 35 years.</p>
+   <div class="femgrid">
+    <div><h3 data-t="fg1.h">Care</h3><p data-t="fg1.p">Neurorehabilitation, psychological and social support, and help finding work.</p></div>
+    <div><h3 data-t="fg2.h">Research</h3><p data-t="fg2.p">The FEM co-founded the Cemcat, the MS Centre of Catalonia at Vall d'Hebron, and is linked to the Fundació Cemcat, which funds its research.</p></div>
+    <div><h3 data-t="fg3.h">Trust</h3><p data-t="fg3.p">Accredited by Fundación Lealtad for meeting its principles of transparency and good practice.</p></div>
+    <div><h3 data-t="fg4.h">Community</h3><p data-t="fg4.p">Every year it organises “Mou-te per l'esclerosi múltiple”, the run where my campaign starts on 20 December.</p></div>
+   </div>
+  </div>
+  <div class="mine">
+   <h3 data-t="mi.h">My run, their work</h3>
+   <p data-t="mi.p">Together with the FEM I'm setting up a personal fundraising page. My goal is €2,110, €50 for every kilometre of the marathon, and I've asked for the money to go to MS research. Every donation goes directly to the FEM; I never touch the money.</p>
+   <div class="ctas"><a class="btn" href="#donate" data-t="h.c1">Support the run</a></div>
+   <a class="more" href="#post-why-i-run" data-t="mi.b">Why I'm doing this: read the first post →</a>
+  </div>
+ </div>
+ <div class="wrap">
+  <p class="disc" data-t="mp.src">Sources: Atlas of MS, 3rd edition (MSIF, 2020); Sociedad Española de Neurología; Esclerosis Múltiple España; MS Society UK; Bjornevik et al., Science (2022); Fundació Esclerosi Múltiple; Fundación Lealtad. This page is for awareness and is not medical advice.</p>
+ </div>
+</section>
+</main>
+
+<!-- ================= HUMAN × AI ================= -->
+<main id="v-human-ai" data-view="human-ai" hidden>
+<style>
+.ahero{background:var(--sea);color:#fff}
+.ahero .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center}
+.ahero h1{font-size:clamp(64px,10vw,128px);font-weight:900;line-height:.9}
+.ahero .lede{color:#dbe8f7;font-size:18px}
+.ahero .lede.k{color:#fff;font-weight:700}
+.ahero svg{width:100%;height:auto}
+@media(max-width:820px){.ahero .wrap{grid-template-columns:minmax(0,1fr)}.ahero svg{max-width:420px}}
+.loop .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center}
+.loop svg{width:100%;max-width:480px;height:auto;justify-self:center}
+.steps{display:grid;gap:18px;margin-top:26px}
+.step{display:grid;grid-template-columns:72px minmax(0,1fr);gap:14px;align-items:start}
+.step i{height:32px;border-radius:999px;display:grid;place-items:center;font:800 13px Manrope,sans-serif;font-style:normal;margin-top:2px}
+.step i.m{background:#fff;border:2px solid var(--ink)}
+.step i.c{background:var(--or)}
+.step h3{font-size:28px}
+.step p{margin:2px 0 0;color:var(--mute);font-size:15px}
+@media(max-width:860px){.loop .wrap{grid-template-columns:minmax(0,1fr)}}
+.arenas{background:var(--sand)}
+.hub{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.82fr) minmax(0,1fr);grid-template-areas:"a1 ctx a2" "a3 ctx a4";gap:18px;margin-top:32px}
+.ctx{grid-area:ctx;background:var(--or);border-radius:28px;padding:28px 24px;display:flex;flex-direction:column;justify-content:center;gap:14px}
+.ctx h3{font-size:44px}
+.ctx p{margin:0;color:#2a1a12;font-weight:500}
+.tagz{display:flex;flex-wrap:wrap;gap:6px}
+.tagz span{background:rgba(255,255,255,.88);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:700}
+.arena{background:#fff;border-radius:24px;padding:22px;display:flex;flex-direction:column;gap:12px;box-shadow:0 14px 30px -26px rgba(120,50,10,.6)}
+.arena header{display:flex;gap:12px;align-items:center}
+.arena header svg{width:48px;height:48px;flex:none}
+.arena h3{font-size:32px}
+.arena header small{display:block;font-size:13px;color:var(--mute);font-weight:700}
+.bub{max-width:92%;padding:11px 14px;border-radius:18px;font-size:15px;line-height:1.45}
+.bub b{display:block;font-size:12px;font-weight:800;margin-bottom:2px;opacity:.75}
+.bub.me{align-self:flex-end;background:var(--or);color:var(--ink);border-bottom-right-radius:4px}
+.bub.cl{align-self:flex-start;background:var(--sea);color:#fff;border-bottom-left-radius:4px}
+.outs{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:8px;border-top:1px solid var(--line)}
+.outs span{background:var(--sand);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:700}
+@media(max-width:960px){.hub{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"ctx ctx" "a1 a2" "a3 a4"}}
+@media(max-width:640px){.hub{grid-template-columns:minmax(0,1fr);grid-template-areas:"ctx" "a1" "a2" "a3" "a4"}}
+.flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-top:32px;align-items:stretch}
+.node{background:#fff;border-radius:22px;padding:20px;position:relative;box-shadow:0 14px 30px -26px rgba(120,50,10,.6)}
+.node.hot{background:var(--or)}
+.node small{display:block;font-size:13px;color:var(--ord);font-weight:700;margin-bottom:6px}
+.node.hot small{color:var(--ink)}
+.node h3{font-size:30px;margin-bottom:6px}
+.node p{margin:0;font-size:15px;color:var(--mute)}
+.node.hot p{color:#2a1a12}
+.node svg{width:56px;height:56px;margin-bottom:8px}
+.node:not(:last-child)::after{content:"→";position:absolute;right:-7px;top:50%;transform:translate(50%,-50%);color:var(--or);font:800 22px Manrope,sans-serif;z-index:1}
+.feats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;margin-top:40px}
+.feats div{border-top:3px solid var(--or);padding-top:14px}
+.feats h3{font-size:26px;margin-bottom:6px}
+.feats p{margin:0;color:var(--mute);font-size:15px}
+@media(max-width:900px){.flow{grid-template-columns:minmax(0,1fr)}.node:not(:last-child)::after{content:"↓";right:50%;top:auto;bottom:-8px;transform:translate(50%,50%)}.feats{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band ahero" aria-labelledby="ai-h">
+ <div class="wrap">
+  <div>
+   <h1 id="ai-h" data-t="n.ai">Human × AI</h1>
+   <p class="lede" data-t="a.p1">I see AI as a companion for reaching my own strategic goals. Not a tool I open now and then, but part of every process behind this goal: woven in AI-native, kept up to date with context, and tailored to get me to the start line on 14 March. And across the finish.</p>
+   <p class="lede k" data-t="a.p2">I bring the why, the decisions and the kilometres. Claude brings research, drafts, code and speed. Together we spar until it is good.</p>
+  </div>
+  <svg viewBox="0 0 400 300" role="img" aria-label="Two overlapping rings, one for the human and one for AI, with a running route through the overlap">
+   <circle cx="150" cy="150" r="110" fill="none" stroke="#fff" stroke-width="12"/>
+   <circle cx="250" cy="150" r="110" fill="#ff6a13" fill-opacity=".2" stroke="#ff6a13" stroke-width="12"/>
+   <path d="M40 240C120 120 200 240 262 146S340 92 372 70" fill="none" stroke="#ffc37a" stroke-width="6" stroke-linecap="round" stroke-dasharray="1 14"/>
+   <circle cx="200" cy="170" r="11" fill="#ff6a13" stroke="#fff" stroke-width="4"/>
+   <text x="110" y="30" text-anchor="middle" fill="#fff" style="font:800 28px 'Big Shoulders Display',Impact,sans-serif" data-t="r.h">Human</text>
+   <text x="300" y="30" text-anchor="middle" fill="#ffc37a" style="font:800 28px 'Big Shoulders Display',Impact,sans-serif" data-t="r.a">AI</text>
+  </svg>
+ </div>
+</section>
+
+<section class="band loop" aria-labelledby="loop-h">
+ <div class="wrap">
+  <svg viewBox="0 0 400 400" role="img" aria-label="A loop of four steps around a shared context, alternating between me and Claude">
+   <circle cx="200" cy="200" r="140" fill="none" stroke="#ff6a13" stroke-width="6" stroke-dasharray="2 12" stroke-linecap="round"/>
+   <g fill="none" stroke="#ff6a13" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M-8-9L4 0L-8 9" transform="translate(299 101) rotate(45)"/><path d="M-8-9L4 0L-8 9" transform="translate(299 299) rotate(135)"/><path d="M-8-9L4 0L-8 9" transform="translate(101 299) rotate(225)"/><path d="M-8-9L4 0L-8 9" transform="translate(101 101) rotate(315)"/>
+   </g>
+   <circle cx="200" cy="200" r="84" fill="#0b5cad"/>
+   <text x="200" y="196" text-anchor="middle" fill="#fff" style="font:800 22px 'Big Shoulders Display',Impact,sans-serif" data-t="ctx.l1">Shared</text>
+   <text x="200" y="222" text-anchor="middle" fill="#fff" style="font:800 22px 'Big Shoulders Display',Impact,sans-serif" data-t="ctx.l2">context</text>
+   <g style="font:800 24px 'Big Shoulders Display',Impact,sans-serif" text-anchor="middle">
+    <circle cx="200" cy="60" r="46" fill="#fff" stroke="#1d1515" stroke-width="4"/><text x="200" y="68" fill="#1d1515" data-t="who.me">Me</text>
+    <circle cx="340" cy="200" r="46" fill="#ff6a13"/><text x="340" y="208" fill="#1d1515">Claude</text>
+    <circle cx="200" cy="340" r="46" fill="#fff" stroke="#1d1515" stroke-width="4"/><text x="200" y="348" fill="#1d1515" data-t="who.me">Me</text>
+    <circle cx="60" cy="200" r="46" fill="#ff6a13"/><text x="60" y="208" fill="#1d1515">Claude</text>
+   </g>
+  </svg>
+  <div>
+   <h2 id="loop-h" data-t="lo.h">How we spar</h2>
+   <p class="lede" data-t="lo.p">Every piece of this project runs through the same loop. Nothing goes out without my decision, and nothing starts from zero, because the context is always there.</p>
+   <div class="steps">
+    <div class="step"><i class="m" data-t="who.me">Me</i><div><h3 data-t="st1.h">Set the goal</h3><p data-t="st1.p">What I want, why, and where the red lines are.</p></div></div>
+    <div class="step"><i class="c">Claude</i><div><h3 data-t="st2.h">Research and draft</h3><p data-t="st2.p">Looks things up, proposes options, writes the first version.</p></div></div>
+    <div class="step"><i class="m" data-t="who.me">Me</i><div><h3 data-t="st3.h">Challenge and decide</h3><p data-t="st3.p">I push back, pick, and add what only I know.</p></div></div>
+    <div class="step"><i class="c">Claude</i><div><h3 data-t="st4.h">Build and remember</h3><p data-t="st4.p">Turns the decision into the real thing and keeps it in the project context.</p></div></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band arenas" aria-labelledby="ar-h">
+ <div class="wrap">
+  <h2 id="ar-h" data-t="ar.h">Four arenas, one companion</h2>
+  <p class="lede" data-t="ar.p">Where AI shows up in this project, each with a typical exchange.</p>
+  <div class="hub">
+   <div class="ctx">
+    <h3 data-t="ctx.h">Shared context</h3>
+    <p data-t="ctx.p">One project with Claude holds everything. Every arena draws on it, and every result flows back into it.</p>
+    <div class="tagz"><span data-t="cx1">My why</span><span data-t="cx2">Tone guardrails</span><span data-t="cx3">Donation model</span><span data-t="cx4">FEM contacts</span><span data-t="cx5">Training plan</span><span data-t="cx6">Design</span></div>
+   </div>
+   <article class="arena" style="grid-area:a1">
+    <header><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="#fdeee0"/><path d="M8 28H15L19 16L25 36L30 22L33 28H40" fill="none" stroke="#ff6a13" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg><div><h3 data-t="a1.h">Train</h3><small data-t="a1.s">App builder and coach</small></div></header>
+    <div class="bub me"><b data-t="who.me">Me</b><span data-t="a1.m">Compare Sunday's long run with the plan. Was I too fast?</span></div>
+    <div class="bub cl"><b>Claude</b><span data-t="a1.c">Pulls the run from Garmin, checks pace and heart rate against the session, and suggests how to pace the next one.</span></div>
+    <div class="outs"><span>Marathon Lab</span><span data-t="a1.o2">AI coach</span><span data-t="a1.o3">Sessions on the watch</span></div>
+   </article>
+   <article class="arena" style="grid-area:a2">
+    <header><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="#fdeee0"/><circle cx="21" cy="21" r="9" fill="none" stroke="#0b5cad" stroke-width="3.5"/><path d="M28 28L36 36" stroke="#0b5cad" stroke-width="4" stroke-linecap="round"/></svg><div><h3 data-t="a2.h">Research and partner</h3><small data-t="a2.s">MS, FEM and the plan</small></div></header>
+    <div class="bub me"><b data-t="who.me">Me</b><span data-t="a2.m">Who funds MS research in Barcelona, and how do I get them on board?</span></div>
+    <div class="bub cl"><b>Claude</b><span data-t="a2.c">Maps the foundations and how they connect, finds the right contact and drafts the email in Spanish.</span></div>
+    <div class="outs"><span data-t="a2.o1">FEM partnership</span><span data-t="a2.o2">MS facts</span><span data-t="a2.o3">Donation model</span></div>
+   </article>
+   <article class="arena" style="grid-area:a3">
+    <header><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="#fdeee0"/><path d="M18 16L10 24L18 32M30 16L38 24L30 32M27 13L21 35" fill="none" stroke="#1d1515" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg><div><h3 data-t="a3.h">Build and write</h3><small data-t="a3.s">Website, blog, race shirt</small></div></header>
+    <div class="bub me"><b data-t="who.me">Me</b><span data-t="a3.m">Build my blog: Barcelona at sunrise, in three languages.</span></div>
+    <div class="bub cl"><b>Claude</b><span data-t="a3.c">Designs and codes the site, drafts posts in my voice and translates them.</span></div>
+    <div class="outs"><span data-t="a3.o1">This website</span><span data-t="a3.o2">Blog posts</span><span data-t="a3.o3">Shirt design</span></div>
+   </article>
+   <article class="arena" style="grid-area:a4">
+    <header><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="#fdeee0"/><path d="M11 20H17L31 12V36L17 28H11Z" fill="#ff6a13"/><path d="M17 28L20 37" stroke="#1d1515" stroke-width="3.5" stroke-linecap="round"/><path d="M36 19Q39 24 36 29" fill="none" stroke="#1d1515" stroke-width="3" stroke-linecap="round"/></svg><div><h3 data-t="a4.h">Reach people</h3><small data-t="a4.s">Channel strategy</small></div></header>
+    <div class="bub me"><b data-t="who.me">Me</b><span data-t="a4.m">After the 10K I want to launch on Instagram, WhatsApp and LinkedIn.</span></div>
+    <div class="bub cl"><b>Claude</b><span data-t="a4.c">Plans the timing, writes a version for each audience and language, and keeps every channel on message.</span></div>
+    <div class="outs"><span data-t="a4.o1">Launch plan</span><span data-t="a4.o2">Post drafts</span><span data-t="a4.o3">Weekly updates</span><span data-t="a4.o4">Project cockpit</span></div>
+   </article>
+  </div>
+ </div>
+</section>
+
+<section class="band" aria-labelledby="lab-h">
+ <div class="wrap">
+  <h2 id="lab-h" data-t="lab.h">Marathon Lab: my own training app</h2>
+  <p class="lede" data-t="lab.p">I started with a 15-week marathon plan from running coach <a href="https://benparkes.com" target="_blank" rel="noopener">Ben Parkes</a>. Then I built my own app around it, connected to my Garmin through athletedata and the Claude connector (MCP). Plan, live data and coaching in one place.</p>
+  <div class="flow">
+   <div class="node"><svg viewBox="0 0 56 56" aria-hidden="true"><rect x="10" y="6" width="36" height="44" rx="6" fill="#fdeee0"/><path d="M18 20H38M18 29H38M18 38H30" stroke="#ff6a13" stroke-width="4" stroke-linecap="round"/></svg><small data-t="n1.s">The plan</small><h3>Ben Parkes</h3><p data-t="n1.p">A bought 15-week marathon plan, every session stored in the app.</p></div>
+   <div class="node"><svg viewBox="0 0 56 56" aria-hidden="true"><path d="M6 34H16L21 20L28 44L34 26L38 34H50" fill="none" stroke="#0b5cad" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><small data-t="n2.s">The data</small><h3>Garmin</h3><p data-t="n2.p">Runs, heart rate and pace from my watch, in near real time.</p></div>
+   <div class="node"><svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="14" cy="28" r="8" fill="#0b5cad"/><circle cx="42" cy="28" r="8" fill="#ff6a13"/><path d="M22 28H34" stroke="#1d1515" stroke-width="4" stroke-linecap="round"/></svg><small data-t="n3.s">The bridge</small><h3>athletedata · MCP</h3><p data-t="n3.p">Connects the watch data with Claude and the app.</p></div>
+   <div class="node hot"><svg viewBox="0 0 56 56" aria-hidden="true"><rect x="14" y="4" width="28" height="48" rx="6" fill="#1d1515"/><rect x="18" y="10" width="20" height="32" rx="3" fill="#fff"/><path d="M21 36V30M26 36V24M31 36V27M35 36V19" stroke="#ff6a13" stroke-width="3" stroke-linecap="round"/></svg><small data-t="n4.s">The hub</small><h3>Marathon Lab</h3><p data-t="n4.p">Plan vs. actual, dashboards and an AI coach.</p></div>
+   <div class="node"><svg viewBox="0 0 56 56" aria-hidden="true"><rect x="20" y="2" width="16" height="10" rx="3" fill="#1d1515"/><rect x="20" y="44" width="16" height="10" rx="3" fill="#1d1515"/><circle cx="28" cy="28" r="17" fill="#1d1515"/><circle cx="28" cy="28" r="12" fill="#0b5cad"/><path d="M28 20V28L33 31" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg><small data-t="n5.s">Back on the wrist</small><h3 data-t="n5.h">The watch</h3><p data-t="n5.p">Each day's session pushed to the watch, which guides me through it.</p></div>
+  </div>
+  <div class="feats">
+   <div><h3 data-t="fe1.h">Plan vs. actual</h3><p data-t="fe1.p">Every run tracked against the session it was meant to be, day by day.</p></div>
+   <div><h3 data-t="fe2.h">Zones on the wrist</h3><p data-t="fe2.p">Pace zones for intervals and long runs, so the watch tells me when to slow down or push.</p></div>
+   <div><h3 data-t="fe3.h">Faster at the same heart rate?</h3><p data-t="fe3.p">Analyses and dashboards that show whether my fitness is actually improving.</p></div>
+   <div><h3 data-t="fe4.h">An AI coach</h3><p data-t="fe4.p">Reads my recent sessions and training weeks, analyses them and suggests what to improve.</p></div>
+   <div><h3 data-t="fe5.h">15 weeks in one view</h3><p data-t="fe5.p">The whole plan stored in the app, from base miles to taper.</p></div>
+   <div><h3 data-t="fe6.h">Built, not bought</h3><p data-t="fe6.p">Designed and coded together with AI. The full story is coming as a blog post.</p></div>
+  </div>
+ </div>
+</section>
+
+<style>
+.good{background:var(--or)}
+.good .top2{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:start}
+.good .lede{color:#2a1a12;font-size:18px;font-weight:500}
+.good .lede.k{color:var(--ink);font-weight:800}
+.good h2{font-size:clamp(44px,6.5vw,76px);font-weight:900}
+.rules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.rules div{background:#fff;border-radius:20px;padding:18px 20px}
+.rules h3{font-size:26px;margin-bottom:4px}
+.rules p{margin:0;color:var(--mute);font-size:15px}
+.start{margin-top:clamp(32px,5vw,56px);background:var(--ink);color:#fff;border-radius:28px;padding:clamp(22px,3vw,36px)}
+.start h3{font-size:clamp(32px,4vw,44px);margin-bottom:18px}
+.stp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.stp div{border-top:3px solid var(--or);padding-top:12px}
+.stp b{display:block;font:800 22px/1.15 "Big Shoulders Display",Impact,sans-serif;color:var(--sun);margin-bottom:6px}
+.stp p{margin:0;color:#d9cfc8;font-size:15px}
+.start .more{color:var(--sun);margin-top:14px}
+@media(max-width:900px){.good .top2{grid-template-columns:minmax(0,1fr)}.stp{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.rules,.stp{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band good" aria-labelledby="good-h">
+ <div class="wrap">
+  <div class="top2">
+   <div>
+    <h2 id="good-h" data-t="gd.h">AI for good, starting with one runner</h2>
+    <p class="lede" data-t="gd.p1">This project is also a test: can one person, with AI as a companion, run a charity campaign that would normally take a small team? So far the answer is yes. Research, a partnership pitch in Spanish, a website in three languages, a race shirt design and a training app, all alongside work and training.</p>
+    <p class="lede" data-t="gd.p2">I believe that human and AI working together can do real good for society: for charities, for research and for social projects, as long as it is used with care. That is what I want to show here.</p>
+    <p class="lede k" data-t="gd.k">And I hope it inspires you to start something of your own.</p>
+   </div>
+   <div>
+    <h3 style="font-size:30px;margin-bottom:14px" data-t="gd.rh">How I use it responsibly</h3>
+    <div class="rules">
+     <div><h3 data-t="gr1.h">I decide</h3><p data-t="gr1.p">AI proposes, I choose. Nothing goes out without my review.</p></div>
+     <div><h3 data-t="gr2.h">Facts with sources</h3><p data-t="gr2.p">Every number about MS is checked against a named source.</p></div>
+     <div><h3 data-t="gr3.h">Open about AI</h3><p data-t="gr3.p">I say openly where AI helped, like on this page.</p></div>
+     <div><h3 data-t="gr4.h">Personal stays personal</h3><p data-t="gr4.p">My family's story is told my way, with only what I want to share.</p></div>
+    </div>
+   </div>
+  </div>
+  <div class="start">
+   <h3 data-t="gs.h">Planning something similar? Here's how I'd start</h3>
+   <div class="stp">
+    <div><b data-t="gs1.h">Pick a cause close to you</b><p data-t="gs1.p">The why carries you through the hard weeks.</p></div>
+    <div><b data-t="gs2.h">Write the context down once</b><p data-t="gs2.p">Your goal, your red lines, your tone. Every later step builds on it.</p></div>
+    <div><b data-t="gs3.h">Let AI research and draft, then decide</b><p data-t="gs3.p">Use it to go wider and faster, not to think less.</p></div>
+    <div><b data-t="gs4.h">Share what you learn</b><p data-t="gs4.p">The next project gets easier for everyone.</p></div>
+   </div>
+   <a class="more" href="#blog" data-t="gs.m">Follow the whole journey on the blog →</a>
+  </div>
+ </div>
+</section>
+
+<style>
+.road{background:var(--sand)}
+.weeks{display:grid;grid-template-columns:repeat(15,minmax(0,1fr));gap:5px;margin-top:28px;align-items:end}
+.wk{border-radius:8px 8px 4px 4px;background:#f1d3b8;display:flex;align-items:end;justify-content:center;padding-bottom:6px;font:800 16px "Big Shoulders Display",Impact,sans-serif;color:var(--mute)}
+.wk.done{background:#ffb27a;color:var(--ink)}
+.wk.now{background:var(--or);color:var(--ink)}
+.phases{display:grid;grid-template-columns:5fr 5fr 3fr 2fr;gap:5px;margin-top:8px;font-size:13px;font-weight:700;color:var(--mute)}
+.phases span{border-top:3px solid #e2bfa2;padding-top:6px}
+.miles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:44px}
+.mile strong{display:block;font:900 40px/1 "Big Shoulders Display",Impact,sans-serif;color:var(--ord)}
+.mile h3{font:700 17px Manrope,sans-serif;margin:10px 0 4px}
+.mile p{margin:0;color:var(--mute);font-size:15px}
+.note{font-size:13px;color:var(--mute);margin-top:14px}
+@media(max-width:700px){.weeks{gap:2px}.wk{font-size:0}.wk.now{font-size:14px}.miles{grid-template-columns:repeat(2,minmax(0,1fr))}.phases{font-size:12px}}
+</style>
+<section class="band road" aria-labelledby="road-h">
+ <div class="wrap">
+  <h2 id="road-h" data-t="rd.h">Road to 14 March</h2>
+  <p class="lede" data-t="rd.p">Fifteen weeks of training, building up to race day. The orange bar is where I am right now.</p>
+  <div class="weeks" id="weeks"></div>
+  <div class="phases"><span data-t="ph1">Base</span><span data-t="ph2">Build</span><span data-t="ph3">Peak</span><span data-t="ph4">Taper</span></div>
+  <p class="note" data-t="rd.n">Bar heights and phases are a rough outline; real numbers follow in the training posts.</p>
+  <div class="miles">
+   <div class="mile"><strong data-t="m1.d">20 Dec</strong><h3 data-t="m1.h">Kick-off 10K</h3><p data-t="m1.p">“Mou-te per l'esclerosi múltiple”, the FEM's own run at Circuit de Barcelona-Catalunya.</p></div>
+   <div class="mile"><strong data-t="m2.d">January</strong><h3 data-t="m2.h">Donation page live</h3><p data-t="m2.p">Personal page with the FEM, link and QR code here and on my shirt.</p></div>
+   <div class="mile"><strong data-t="m3.d">February</strong><h3 data-t="m3.h">The shirt arrives</h3><p data-t="m3.p">“Run for Purpose” race shirt, tested on long runs.</p></div>
+   <div class="mile"><strong data-t="m4.d">14 March</strong><h3 data-t="m4.h">Race day</h3><p data-t="m4.p">8:30 start on Passeig de Gràcia. 42.195 km, and hopefully 42 km funded.</p></div>
+  </div>
+ </div>
+</section>
+</main>
+
+<!-- ================= ABOUT ================= -->
+<main id="v-about" data-view="about" hidden>
+<style>
+.me{background:linear-gradient(#fff4e8,#fdeee0)}
+.me .wrap{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center}
+.photo{aspect-ratio:4/5;border-radius:32px;background:radial-gradient(circle at 40% 30%,#ffc37a,#ff6a13 55%,#c94a08);display:grid;place-items:center;position:relative;overflow:hidden;transform:rotate(-2deg);box-shadow:0 28px 50px -30px rgba(120,50,10,.6)}
+.photo b{font:900 170px "Big Shoulders Display",Impact,sans-serif;color:#fff}
+.photo span{position:absolute;bottom:14px;font-size:13px;font-weight:600;color:#fff}
+.me h1{font-size:clamp(64px,10vw,128px);font-weight:900;line-height:.9;margin-bottom:10px}
+.me .big{font-size:20px;color:var(--ink);font-weight:600}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.tags span{padding:8px 14px;border-radius:999px;background:#fff;font-size:14px;font-weight:600}
+@media(max-width:760px){.me .wrap{grid-template-columns:minmax(0,1fr)}.photo{max-width:280px}}
+.tri{background:var(--sea);color:#fff}
+.tri .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(28px,5vw,72px);align-items:center}
+.tri svg{width:100%;max-width:520px;height:auto}
+.tri .lede{color:#dbe8f7;font-size:18px}
+.tri .lede.k{color:#fff;font-weight:700}
+.places{display:grid;gap:12px;margin:24px 0}
+.place{display:grid;grid-template-columns:130px minmax(0,1fr);gap:14px;border-top:2px solid rgba(255,255,255,.3);padding-top:12px}
+.place b{font:800 28px/1.1 "Big Shoulders Display",Impact,sans-serif}
+.place b.o{color:var(--sun)}
+.place p{margin:0;color:#dbe8f7}
+@media(max-width:820px){.tri .wrap{grid-template-columns:minmax(0,1fr)}.place{grid-template-columns:minmax(0,1fr);gap:2px}}
+.why{background:var(--or)}
+.why .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:center}
+.why .lede{color:#2a1a12;font-size:18px;font-weight:500}
+.why .lede.k{font-weight:800;color:var(--ink)}
+.pull{margin:0;font:900 clamp(48px,6.5vw,84px)/.95 "Big Shoulders Display",Impact,sans-serif;color:#fff}
+.pull small{display:block;font:700 15px Manrope,sans-serif;color:var(--ink);margin-top:18px}
+@media(max-width:820px){.why .wrap{grid-template-columns:minmax(0,1fr)}}
+.goals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:30px}
+.goals div{background:#fff;border-radius:24px;padding:24px;box-shadow:0 14px 30px -26px rgba(120,50,10,.6)}
+.goals strong{font:900 56px/1 "Big Shoulders Display",Impact,sans-serif;color:var(--or)}
+.goals h3{font-size:30px;margin:8px 0 8px}
+.goals p{margin:0;color:var(--mute)}
+@media(max-width:820px){.goals{grid-template-columns:minmax(0,1fr)}}
+.arts{display:grid;gap:10px;margin-top:20px}
+.art-row{display:flex;justify-content:space-between;gap:16px;align-items:center;background:#fff;border-radius:16px;padding:18px 20px;color:inherit;text-decoration:none;font-weight:700}
+.art-row small{color:var(--ord);font-size:13px;white-space:nowrap}
+</style>
+<section class="band me" aria-labelledby="me-h">
+ <div class="wrap">
+  <div class="photo ph"><b>P</b></div>
+  <div>
+   <h1 id="me-h" data-t="n.about">Who am I</h1>
+   <p class="big" data-t="me.b">I'm Philip, a Senior Strategy Consultant focused on data and AI transformation. I live between Germany, Spain and Portugal.</p>
+   <p class="lede" data-t="me.p1">Most of my work has been advising clients on delivery projects with a strong data and AI angle: making things actually work in practice, not just on slides. Recently I worked with the leadership team of an IT organisation on agentic AI, AI use cases, how to operationalise them, and what AI leadership really means.</p>
+   <p class="lede" data-t="me.p2">I see AI as a companion for reaching my own goals. With this project I want to build the system behind a personal goal AI-native, learn along the way, and pass on what I learn.</p>
+   <div class="tags"><span data-t="tg1">Data and AI transformation</span><span>Agentic AI</span><span data-t="tg3">AI leadership</span><span data-t="tg4">Endurance running</span><span data-t="tg5">Germany · Spain · Portugal</span></div>
+  </div>
+ </div>
+</section>
+<section class="band tri" aria-labelledby="tri-h">
+ <div class="wrap">
+  <svg viewBox="0 0 520 380" role="img" aria-label="Three connected points: Germany, Lisbon and Barcelona">
+   <g fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="4" stroke-dasharray="1 12" stroke-linecap="round"><path d="M400 80C340 150 320 200 290 262"/><path d="M90 300C160 250 220 260 290 262"/><path d="M90 300C150 170 280 90 400 80"/></g>
+   <circle cx="400" cy="80" r="16" fill="#fff"/>
+   <circle cx="90" cy="300" r="16" fill="#fff"/>
+   <circle cx="290" cy="262" r="40" fill="#ff6a13" opacity=".3"/><circle cx="290" cy="262" r="22" fill="#ff6a13" stroke="#fff" stroke-width="5"/>
+   <g style="font:800 30px 'Big Shoulders Display',Impact,sans-serif" fill="#fff">
+    <text x="400" y="44" text-anchor="middle" data-t="pl.de">Germany</text>
+    <text x="90" y="350" text-anchor="middle" data-t="pl.li">Lisbon</text>
+    <text x="290" y="336" text-anchor="middle" fill="#ffc37a">Barcelona</text>
+   </g>
+  </svg>
+  <div>
+   <h2 id="tri-h" data-t="tri.h">Three countries, one finish line</h2>
+   <div class="places">
+    <div class="place"><b data-t="pl.pt">Portugal</b><p data-t="pl.ptp">I did my Master's in Lisbon.</p></div>
+    <div class="place"><b data-t="pl.de">Germany</b><p data-t="pl.dep">Where I have spent most of my working life.</p></div>
+    <div class="place"><b class="o" data-t="pl.es">Spain</b><p data-t="pl.esp">My girlfriend is Spanish. We have been together for more than five years, so I have family in Spain too.</p></div>
+   </div>
+   <p class="lede" data-t="tri.p">That is why my first marathon had to be Barcelona. The city is beautiful, it is personal, and I simply feel at home there.</p>
+   <p class="lede k" data-t="tri.k">I can hardly wait for the crowds along the course to cheer me all the way to the finish.</p>
+  </div>
+ </div>
+</section>
+<section class="band why" aria-labelledby="why-h">
+ <div class="wrap">
+  <div>
+   <h2 id="why-h" data-t="why.h">Why I run</h2>
+   <p class="lede" data-t="why.p1">On the long weekend runs, the ones that go past an hour and a half, sometimes two, and sometimes without headphones, something happens. After all those kilometres, you know why you are doing this.</p>
+   <p class="lede" data-t="why.p1b">Out there, in wind and rain or in sunshine, at six or seven in the morning as the sun comes up or in the evening as it goes down, you meet so many different people, each with their own purpose. I see their discipline, and it inspires and motivates me. You run alone, and yet you are part of something much bigger. That is what I love about running, and it is how I found my own purpose.</p>
+   <p class="lede" data-t="why.p2">Mine is to be strong for the people in my life who are struggling, whether with their physical or their mental health.</p>
+   <p class="lede" data-t="why.p3">MS has been real in my family for as long as I can remember. I am not affected myself, but the disease has been with me, in a way, my whole life. So I want to be strong for those who are not doing so well. And I want to appreciate what I have: that I am healthy, that I can build my life the way I want, set goals and reach them, and train towards something like this.</p>
+   <p class="lede k" data-t="why.k">Showing strength, challenging myself, and now giving a part of it back. That is my purpose.</p>
+  </div>
+  <blockquote class="pull"><span data-t="pu.q">After all the kilometres, you know why you're doing this.</span><small data-t="pu.s">For two years I have set myself races as personal goals. When something feels comfortable, I look for the next step.</small></blockquote>
+ </div>
+</section>
+<section class="band" style="background:var(--sand)" aria-labelledby="learn-h">
+ <div class="wrap">
+  <h2 id="learn-h" data-t="g.h">What I want to get out of it</h2>
+  <div class="goals">
+   <div><strong>42</strong><h3 data-t="g1.h">Reach the goal</h3><p data-t="g1.p">Finish 42.195 km in Barcelona and fund all 42 kilometres for MS research.</p></div>
+   <div><strong data-t="g2.n">AI</strong><h3 data-t="g2.h">Learn by doing</h3><p data-t="g2.p">Build real things with AI, from a training app to this site, and keep growing my own AI skills.</p></div>
+   <div><strong>↗</strong><h3 data-t="g3.h">Pass it on</h3><p data-t="g3.p">Share what works and what does not, so others can approach their own goals in new ways.</p></div>
+  </div>
+  <h2 style="margin-top:60px;font-size:clamp(36px,5vw,48px)" data-t="ar.l">Articles on LinkedIn</h2>
+  <div class="arts" id="arts"></div>
+  <div class="cl cl-links" style="margin-top:24px"></div>
+ </div>
+</section>
+</main>
+
+<style>
+footer{padding:28px max(5vw,16px);font-size:14px;color:var(--mute);display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;border-top:1px solid var(--line);font-weight:500}
+#reader{position:fixed;inset:0;z-index:50;background:var(--paper);overflow-y:auto;display:none}
+#reader.open{display:block}
+#reader .bar{position:sticky;top:0;background:rgba(255,250,245,.95);padding:8px max(5vw,16px);display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line)}
+#reader article{max-width:720px;margin:0 auto;padding:36px 16px 80px}
+#reader h1{font-size:clamp(48px,7vw,72px);margin:10px 0 26px}
+#reader .body p{font-size:18px;line-height:1.75;max-width:none}
+#reader .body h3{font-size:32px;margin:34px 0 10px}
+#reader .art{width:100%;height:auto;border-radius:24px;margin-bottom:28px;display:block}
+</style>
+<footer><span data-t="ft.1">Run for Purpose · a private, non-commercial project</span><span data-t="ft.2">Donations go directly to the Fundació Esclerosi Múltiple</span></footer>
+
+<div id="reader" role="dialog" aria-modal="true" aria-labelledby="r-title">
+ <div class="bar"><span class="logo" style="font-size:22px">Run for Purpose</span><button class="btn ghost" id="r-close" style="min-height:44px" data-t="r.back">Back to the blog</button></div>
+ <article><div id="r-art"></div><div class="meta" id="r-meta"></div><h1 id="r-title"></h1><div class="body" id="r-body"></div></article>
+</div>
+
+<script>
+{
+// ---- Edit here: campaign settings ----
+const CONFIG = {
+  raised: 0,            // € collected so far
+  donateUrl: null,      // FEM donation page, https://...
+  linkedin: null,       // https://www.linkedin.com/in/...
+  photo: 'philip.jpg',          // portrait on Who am I
+  avatar: 'philip-avatar.jpg'   // round photo on the home page
+};
+const RACE = new Date('2027-03-14T08:30:00+01:00');
+const PLAN_START = new Date(2026, 10, 30); // Monday of training week 1
+const LANGS = ['en', 'de', 'es'];
+
+// ---- Static text: German and Spanish (English lives in the HTML) ----
+const D = {
+ "n.home":["Start","Inicio"],"n.blog":["Blog","Blog"],"n.ai":["Mensch × KI","Humano × IA"],"n.about":["Wer bin ich","Quién soy"],"n.don":["Spenden","Donar"],
+ "h.sub":["42,195 km durch Barcelona für die Multiple-Sklerose-Forschung. Ein Läufer, KI als Begleiter und 15 Wochen, um die Geschichte zu erzählen.","42,195 km por Barcelona para la investigación de la esclerosis múltiple. Un corredor, la IA como compañera y 15 semanas para contar la historia."],
+ "h.c1":["Lauf unterstützen","Apoya la carrera"],"h.c2":["Zum Blog","Leer el blog"],
+ "cd.d":["Tage","días"],"cd.h":["Stunden","horas"],"cd.m":["Minuten","minutos"],"cd.tr":["Trainingsweg","Camino de entreno"],"cd.fu":["Finanziert für die MS-Forschung","Financiado para investigar la EM"],
+ "cd.r":["Zurich Marató Barcelona · Sonntag, 14. März 2027 · Start 8:30 Uhr","Zurich Marató Barcelona · domingo, 14 de marzo de 2027 · salida a las 8:30"],
+ "hi.h":["Hi, ich bin Philip","Hola, soy Philip"],
+ "n.ms":["Über MS","Sobre la EM"],
+ "hi.p":["Ich laufe aus einem Grund. MS gehört zum Leben meiner Familie, seit ich denken kann, und irgendwo auf den langen Läufen ist mir klar geworden: Ich will stark sein für die Menschen um mich herum, die zu kämpfen haben. Das ist mein Purpose. Alles andere, was ich mitbringe, macht diesen Lauf erst möglich.","Corro por una razón. La EM forma parte de la vida de mi familia desde que tengo memoria y, en algún momento de las tiradas largas, entendí que quiero ser fuerte por las personas de mi entorno que lo están pasando mal. Ese es mi propósito. Todo lo demás que aporto es lo que hace posible esta carrera."],
+ "hf1.h":["Bei der Arbeit","En el trabajo"],"hf1.p":["Strategieberater für Data- und KI-Transformation. Ich helfe Organisationen, KI wirklich einzusetzen, und daher kommt die Idee, dieses Projekt KI-nativ aufzuziehen.","Consultor de estrategia en transformación de datos e IA. Ayudo a organizaciones a poner la IA a trabajar, y de ahí nace la idea de montar este proyecto de forma AI-native."],
+ "hf2.h":["Auf der Strecke","En la carretera"],"hf2.p":["Seit zwei Jahren setze ich mir Läufe als persönliche strategische Ziele. Lange Läufe haben mich Geduld gelehrt, und dass Wachstum außerhalb der Komfortzone beginnt.","Desde hace dos años me pongo carreras como metas estratégicas personales. Las tiradas largas me han enseñado paciencia, y que el crecimiento empieza fuera de la zona de confort."],
+ "hf3.h":["Im Leben","En la vida"],"hf3.p":["Zwischen Deutschland, Spanien und Portugal: der Master in Lissabon, mein Berufsleben in Deutschland, meine Freundin und Familie in Spanien. In Barcelona kommt alles zusammen.","Entre Alemania, España y Portugal: el máster en Lisboa, mi vida laboral en Alemania, y mi novia y mi familia en España. En Barcelona todo se junta."],
+ "ms.more":["Mehr über MS und die FEM","Más sobre la EM y la FEM"],
+ "mp.h":["Multiple Sklerose, erklärt","La esclerosis múltiple, explicada"],
+ "mp.p":["MS ist die häufigste Ursache für nicht unfallbedingte Behinderungen bei jungen Erwachsenen und bis heute nicht vollständig verstanden. Hier steht, was sie ist, was wir bisher wissen und warum ich für die Forschung laufe.","La EM es la primera causa de discapacidad no traumática en personas jóvenes y todavía no se comprende del todo. Aquí cuento qué es, qué sabemos hasta ahora y por qué corro por la investigación."],
+ "nv.my":["Myelin","Mielina"],"nv.dm":["Geschädigtes Myelin","Mielina dañada"],"nv.sg":["Signal","Señal"],"nv.nf":["Nervenfaser","Fibra nerviosa"],
+ "wh.h":["Was im Körper passiert","Qué ocurre en el cuerpo"],
+ "wh.p":["Unsere Nerven sind von Myelin umhüllt, einer Schutzschicht, durch die Signale schnell weitergeleitet werden. Bei MS greift das Immunsystem diese Schicht in Gehirn und Rückenmark fälschlicherweise an. Wo sie beschädigt ist, werden Signale langsamer oder gehen unterwegs verloren, und daraus entstehen die Symptome.","Nuestros nervios están recubiertos de mielina, una capa protectora que permite que las señales viajen rápido. En la EM, el sistema inmunitario ataca por error esta capa en el cerebro y la médula espinal. Donde se daña, las señales se ralentizan o se pierden por el camino, y de ahí vienen los síntomas."],
+ "co.h":["Wie MS verläuft","Cómo evoluciona la EM"],
+ "co.p":["Bei der Diagnose haben die meisten Menschen eine schubförmig-remittierende MS: Phasen mit neuen oder stärkeren Symptomen, sogenannten Schüben, danach Erholung. Bei anderen verläuft die Krankheit von Anfang an fortschreitend, und die Symptome nehmen langsam zu.","En el diagnóstico, la mayoría tiene EM remitente-recurrente: fases con síntomas nuevos o más intensos, llamadas brotes, seguidas de recuperación. Otras personas tienen desde el principio una forma progresiva, en la que los síntomas aumentan poco a poco."],
+ "co.1":["Schubförmig-remittierend","Remitente-recurrente"],"co.2":["Von Beginn an fortschreitend","Progresiva desde el inicio"],"co.3":["Verlauf bei Diagnose unklar","Evolución incierta al diagnóstico"],
+ "co.s":["Anteil der Menschen bei der ersten Diagnose. Quelle: Atlas of MS, 2020.","Proporción de personas en el primer diagnóstico. Fuente: Atlas of MS, 2020."],
+ "tf.h":["Tausend Gesichter","Mil caras"],
+ "tf.p":["Keine zwei Menschen mit MS haben dieselbe Krankheit. Welche Symptome auftreten, hängt davon ab, wo die Schäden liegen, und sie können sich mit der Zeit verändern. Viele sind unsichtbar: Jemand kann völlig gesund aussehen und trotzdem erschöpft sein, Schmerzen haben oder schlecht sehen. Menschen mit MS können bis zu 14 Symptome gleichzeitig haben; Fatigue, Empfindungsstörungen, Schlafprobleme, Stimmungsschwankungen und Schmerzen gehören zu den häufigsten.","No hay dos personas con EM que tengan la misma enfermedad. Los síntomas dependen de dónde esté el daño y pueden cambiar con el tiempo. Muchos son invisibles: alguien puede parecer perfectamente bien y estar agotado, tener dolor o ver mal. Las personas con EM pueden tener hasta 14 síntomas a la vez; la fatiga, los problemas sensoriales, los trastornos del sueño, los cambios de humor y el dolor están entre los más comunes."],
+ "ca.h":["Warum? Das weiß niemand genau","¿Por qué? Nadie lo sabe con certeza"],
+ "ca.p":["Die Ursache von MS ist bis heute unbekannt. Forschende gehen von einem Zusammenspiel aus Genen, Umwelt und Lebensstil aus, das bei manchen Menschen zusammenkommt.","La causa de la EM sigue siendo desconocida. Los investigadores creen que es una combinación de genes, entorno y estilo de vida que coincide en algunas personas."],
+ "c1.h":["Gene","Genes"],"c1.p":["MS wird nicht direkt vererbt, aber über 100 Genvarianten sind mit einem höheren Risiko verbunden.","La EM no se hereda directamente, pero más de 100 variantes genéticas se asocian a un mayor riesgo."],
+ "c2.h":["Epstein-Barr-Virus","Virus de Epstein-Barr"],"c2.p":["Ein sehr verbreitetes Virus. Eine große Studie in Science fand 2022, dass das MS-Risiko nach einer Infektion um das 32-Fache stieg.","Un virus muy común. Un gran estudio publicado en Science en 2022 halló que el riesgo de EM se multiplicaba por 32 tras la infección."],
+ "c3.h":["Vitamin D und Sonnenlicht","Vitamina D y luz solar"],"c3.p":["MS ist weiter weg vom Äquator häufiger, und wenig Vitamin D in jungen Jahren könnte das Risiko erhöhen.","La EM es más frecuente lejos del ecuador, y tener poca vitamina D de joven podría aumentar el riesgo."],
+ "c4.h":["Rauchen","Tabaco"],"c4.p":["Rauchen erhöht das Risiko, an MS zu erkranken.","Fumar aumenta el riesgo de desarrollar EM."],
+ "re.h":["Was die Forschung schon verändert hat","Lo que la investigación ya ha cambiado"],
+ "re.p":["Vor dreißig Jahren gab es keine Therapie, die den Verlauf von MS verändert hat. Heute gibt es viele. Das ist es, was Forschung bewirkt.","Hace treinta años no había ningún tratamiento que cambiara el curso de la EM. Hoy hay muchos. Eso es lo que consigue la investigación."],
+ "t1.d":["1990er","Años 90"],"t1.p":["Die erste verlaufsmodifizierende Therapie, Interferon beta, wird zugelassen.","Se aprueba la primera terapia modificadora de la enfermedad, el interferón beta."],
+ "t2.p":["Eine Studie mit mehr als 10 Millionen jungen Erwachsenen deutet auf das Epstein-Barr-Virus als wahrscheinlich wichtigste Ursache hin.","Un estudio con más de 10 millones de adultos jóvenes señala al virus de Epstein-Barr como probable causa principal."],
+ "t3.d":["Heute","Hoy"],"t3.p":["Mehr als 18 Therapien sind für schubförmige MS zugelassen, und es gibt eine erste für primär progrediente MS.","Hay más de 18 terapias aprobadas para la EM recurrente y una primera para la EM primaria progresiva."],
+ "t4.d":["Als Nächstes","Lo próximo"],"t4.p":["Noch keine Heilung. Die nächsten Durchbrüche, etwa den Verlauf dauerhaft zu stoppen, brauchen Forschung, und Forschung braucht Geld.","Todavía no hay cura. Los próximos avances, como frenar la progresión para siempre, necesitan investigación, y la investigación necesita fondos."],
+ "fem.h":["Warum ich für die FEM laufe","Por qué corro por la FEM"],
+ "fem.p":["Die Fundació Esclerosi Múltiple (FEM) wurde 1989 in Barcelona als gemeinnützige Stiftung gegründet, um das Leben von Menschen mit MS und ihren Familien zu verbessern und die Forschung voranzubringen. Sie ist Pionierin der Neurorehabilitation in Spanien und arbeitet seit über 35 Jahren mit MS.","La Fundació Esclerosi Múltiple (FEM) nació en Barcelona en 1989 como entidad sin ánimo de lucro, para mejorar la vida de las personas con EM y sus familias e impulsar la investigación. Es pionera en neurorrehabilitación en España y lleva más de 35 años trabajando con la EM."],
+ "fg1.h":["Versorgung","Atención"],"fg1.p":["Neurorehabilitation, psychologische und soziale Unterstützung und Hilfe bei der Arbeitssuche.","Neurorrehabilitación, apoyo psicológico y social, y ayuda para encontrar trabajo."],
+ "fg2.h":["Forschung","Investigación"],"fg2.p":["Die FEM hat das Cemcat mitgegründet, das MS-Zentrum Kataloniens am Vall d'Hebron, und ist mit der Fundació Cemcat verbunden, die dessen Forschung finanziert.","La FEM cofundó el Cemcat, el Centro de Esclerosis Múltiple de Cataluña en Vall d'Hebron, y está vinculada a la Fundació Cemcat, que financia su investigación."],
+ "fg3.h":["Vertrauen","Confianza"],"fg3.p":["Von der Fundación Lealtad für Transparenz und gute Praxis akkreditiert.","Acreditada por la Fundación Lealtad por cumplir sus principios de transparencia y buenas prácticas."],
+ "fg4.h":["Gemeinschaft","Comunidad"],"fg4.p":["Jedes Jahr organisiert sie „Mou-te per l'esclerosi múltiple“, den Lauf, mit dem meine Kampagne am 20. Dezember startet.","Cada año organiza el «Mou-te per l'esclerosi múltiple», la carrera con la que empieza mi campaña el 20 de diciembre."],
+ "mi.h":["Mein Lauf, ihre Arbeit","Mi carrera, su trabajo"],
+ "mi.p":["Gemeinsam mit der FEM richte ich eine eigene Spendenseite ein. Mein Ziel sind 2.110 €, 50 € für jeden Kilometer des Marathons, und ich habe darum gebeten, dass das Geld in die MS-Forschung fließt. Jede Spende geht direkt an die FEM, ich selbst komme mit dem Geld nie in Berührung.","Junto con la FEM estoy creando una página de donaciones propia. Mi objetivo son 2.110 €, 50 € por cada kilómetro de la maratón, y he pedido que el dinero se destine a la investigación de la EM. Cada donación va directamente a la FEM; yo nunca toco el dinero."],
+ "mi.b":["Warum ich das mache: zum ersten Beitrag →","Por qué lo hago: lee la primera entrada →"],
+ "mp.src":["Quellen: Atlas of MS, 3. Ausgabe (MSIF, 2020); Sociedad Española de Neurología; Esclerosis Múltiple España; MS Society UK; Bjornevik et al., Science (2022); Fundació Esclerosi Múltiple; Fundación Lealtad. Diese Seite dient der Aufklärung und ersetzt keinen ärztlichen Rat.","Fuentes: Atlas of MS, 3.ª edición (MSIF, 2020); Sociedad Española de Neurología; Esclerosis Múltiple España; MS Society UK; Bjornevik et al., Science (2022); Fundació Esclerosi Múltiple; Fundación Lealtad. Esta página sirve para informar y no sustituye el consejo médico."],
+ "hi.k":["Lauf mit: Spende, teile oder begleite mich einfach auf dem Weg.","Corre conmigo: dona, compártelo o simplemente acompáñame en el camino."],
+ "hi.m":["Meine Geschichte und warum ich laufe →","Mi historia y por qué corro →"],
+ "bib.c":["50 € pro km · 2.110 € für die MS-Forschung","50 € por km · 2.110 € para investigar la EM"],
+ "f.p":["Jeder Kilometer ist 50 € wert, und jeder Betrag zählt, schon ab 1 €. Alle Spenden gehen direkt an die Fundació Esclerosi Múltiple (FEM) in Barcelona.","Cada kilómetro vale 50 €, y cualquier cantidad cuenta, desde 1 €. Todas las donaciones van directamente a la Fundació Esclerosi Múltiple (FEM) de Barcelona."],
+ "s.0":["Start","Salida"],"s.h":["Halbzeit","Media"],"s.f":["Ziel","Meta"],
+ "w.h":["Ein Ziel, drei Wege hinein","Una meta, tres caminos"],
+ "w.p":["Der Marathon ist die Ziellinie. Die Geschichte ist der Weg dorthin: mit einem Purpose, mit einem Plan und mit KI an meiner Seite.","La maratón es la línea de meta. La historia es cómo llegar: con un propósito, con un plan y con la IA a mi lado."],
+ "w1.h":["Der Blog","El blog"],"w1.p":["Geschichten vom Weg nach Barcelona: Training, Purpose, MS und was ich unterwegs lerne.","Historias del camino a Barcelona: entrenamiento, propósito, EM y lo que aprendo por el camino."],"w1.m":["Zum Blog →","Leer el blog →"],
+ "w2.p":["Das System dahinter: wie KI in jedem Teil des Projekts steckt und warum ich glaube, dass sie wirklich Gutes bewirken kann.","El sistema detrás: cómo la IA está en cada parte del proyecto y por qué creo que puede hacer un bien real."],"w2.m":["So funktioniert's →","Cómo funciona →"],
+ "w3.p":["Data- und KI-Berater, Läufer zwischen Deutschland, Spanien und Portugal, und jemand, der seine Komfortzone mit Absicht verlässt.","Consultor de datos e IA, corredor entre Alemania, España y Portugal, y alguien que sale de su zona de confort a propósito."],"w3.m":["Lern mich kennen →","Conóceme →"],
+ "l.h":["Neu im Blog","Lo último del blog"],"l.a":["Alle Beiträge →","Todas las entradas →"],
+ "ms.h":["Die Krankheit mit den 1000 Gesichtern","La enfermedad de las mil caras"],
+ "ms.p1":["Multiple Sklerose ist eine chronische Erkrankung, bei der das Immunsystem Gehirn und Rückenmark angreift. Sie zeigt sich bei jedem Menschen anders, und viele Symptome sind unsichtbar. Ihre Ursache ist bis heute nicht vollständig geklärt, und ihre Folgen reichen von mild bis lebensverändernd. MS ist Teil der Geschichte meiner Familie, und sie verdient viel mehr Aufmerksamkeit, als sie bekommt.","La esclerosis múltiple es una enfermedad crónica en la que el sistema inmunitario ataca el cerebro y la médula espinal. Se manifiesta de forma distinta en cada persona y muchos de sus síntomas son invisibles. Su causa aún no se conoce del todo y sus efectos van de leves a cambiar una vida. La EM forma parte de la historia de mi familia y merece mucha más atención de la que recibe."],
+ "f1.n":["2,8 Mio.","2,8 M"],"f1.t":["Menschen leben weltweit mit MS","personas viven con EM en el mundo"],
+ "f2.t":["Durchschnittsalter bei der Diagnose","edad media al diagnóstico"],
+ "f3.n":["2×","2:1"],"f3.t":["so viele Frauen wie Männer sind betroffen","mujeres por cada hombre con EM"],
+ "f4.n":["55.000+","55.000+"],"f4.t":["Menschen mit MS in Spanien","personas con EM en España"],
+ "ms.src":["Quellen: MS International Federation, Atlas of MS, 3. Ausgabe (2020); Sociedad Española de Neurología; Esclerosis Múltiple España.","Fuentes: MS International Federation, Atlas of MS, 3.ª edición (2020); Sociedad Española de Neurología; Esclerosis Múltiple España."],
+ "sym.n":["Tippe auf ein Symptom. Jeder Punkt ist ein anderer Mensch, und keine zwei leuchten gleich auf. Zur Veranschaulichung, keine echten Daten.","Toca un síntoma. Cada punto es una persona distinta y no hay dos que se iluminen igual. Ilustrativo, no son datos reales."],
+ "c.h":["Jeder Kilometer zählt","Cada kilómetro cuenta"],"c.p":["Spende, teile den Link oder begleite mich auf dem Weg.","Dona, comparte el enlace o sigue el camino."],
+ "qr.m":["Hier erscheint der QR-Code zum Scannen und Spenden, zusammen mit der Spendenseite. Derselbe Code wie auf meinem Trikot.","Aquí aparecerá el código QR para escanear y donar, junto con la página de donaciones. El mismo código que en mi camiseta."],
+ "b.h":["Der Blog","El blog"],"b.p":["Fünfzehn Wochen, ein Marathon, ein Purpose. Geschichten, Zahlen und Erkenntnisse vom Weg nach Barcelona, geschrieben, während sie passieren.","Quince semanas, una maratón, un propósito. Historias, cifras y lecciones del camino a Barcelona, escritas mientras suceden."],
+ "a.p1":["Ich sehe KI als Begleiter auf dem Weg zu meinen eigenen strategischen Zielen. Nicht als Werkzeug, das ich ab und zu öffne, sondern als Teil jedes Prozesses hinter diesem Ziel: KI-nativ eingebunden, laufend mit Kontext versorgt und darauf zugeschnitten, mich am 14. März an die Startlinie zu bringen. Und über die Ziellinie.","Veo la IA como una compañera para alcanzar mis propias metas estratégicas. No como una herramienta que abro de vez en cuando, sino como parte de cada proceso detrás de esta meta: integrada de forma AI-native, alimentada con contexto y hecha a medida para llevarme a la línea de salida el 14 de marzo. Y hasta la meta."],
+ "a.p2":["Ich bringe das Warum, die Entscheidungen und die Kilometer. Claude bringt Recherche, Entwürfe, Code und Tempo. Gemeinsam sparren wir, bis es gut ist.","Yo pongo el porqué, las decisiones y los kilómetros. Claude aporta investigación, borradores, código y velocidad. Juntos hacemos sparring hasta que sale bien."],
+ "r.h":["Mensch","Humano"],"r.a":["KI","IA"],
+ "ctx.l1":["Gemeinsamer","Contexto"],"ctx.l2":["Kontext","compartido"],"who.me":["Ich","Yo"],
+ "lo.h":["So sparren wir","Así hacemos sparring"],
+ "lo.p":["Jeder Teil dieses Projekts läuft durch dieselbe Schleife. Nichts geht ohne meine Entscheidung raus, und nichts beginnt bei null, weil der Kontext immer da ist.","Cada parte de este proyecto pasa por el mismo ciclo. Nada sale sin mi decisión y nada empieza de cero, porque el contexto siempre está ahí."],
+ "st1.h":["Ziel setzen","Fijar la meta"],"st1.p":["Was ich will, warum, und wo die roten Linien sind.","Qué quiero, por qué y dónde están los límites."],
+ "st2.h":["Recherchieren und entwerfen","Investigar y proponer"],"st2.p":["Recherchiert, schlägt Optionen vor und schreibt die erste Version.","Busca información, plantea opciones y escribe la primera versión."],
+ "st3.h":["Hinterfragen und entscheiden","Cuestionar y decidir"],"st3.p":["Ich hake nach, wähle aus und ergänze, was nur ich weiß.","Rebato, elijo y añado lo que solo yo sé."],
+ "st4.h":["Umsetzen und merken","Construir y recordar"],"st4.p":["Macht aus der Entscheidung das fertige Ergebnis und hält es im Projektkontext fest.","Convierte la decisión en el resultado final y lo guarda en el contexto del proyecto."],
+ "ar.h":["Vier Arenen, ein Begleiter","Cuatro frentes, una compañera"],"ar.p":["Wo KI in diesem Projekt steckt, jeweils mit einem typischen Austausch.","Dónde aparece la IA en este proyecto, con un intercambio típico en cada frente."],
+ "ctx.h":["Gemeinsamer Kontext","Contexto compartido"],"ctx.p":["Ein Projekt mit Claude hält alles zusammen. Jede Arena greift darauf zu, und jedes Ergebnis fließt zurück.","Un proyecto con Claude lo reúne todo. Cada frente se apoya en él y cada resultado vuelve a él."],
+ "cx1":["Mein Warum","Mi porqué"],"cx2":["Leitplanken für den Ton","Pautas de tono"],"cx3":["Spendenmodell","Modelo de donación"],"cx4":["Kontakte zur FEM","Contactos de la FEM"],"cx5":["Trainingsplan","Plan de entrenamiento"],"cx6":["Design","Diseño"],
+ "a1.h":["Trainieren","Entrenar"],"a1.s":["App-Bau und Coach","Mi app y mi coach"],
+ "a1.m":["Vergleich meinen Longrun vom Sonntag mit dem Plan. War ich zu schnell?","Compara la tirada larga del domingo con el plan. ¿Fui demasiado rápido?"],
+ "a1.c":["Holt den Lauf aus Garmin, prüft Pace und Herzfrequenz gegen die Einheit und schlägt vor, wie ich die nächste angehe.","Trae la carrera de Garmin, compara ritmo y pulso con la sesión y propone cómo plantear la siguiente."],
+ "a1.o2":["KI-Coach","Coach de IA"],"a1.o3":["Einheiten auf der Uhr","Sesiones en el reloj"],
+ "a2.h":["Recherche und Partner","Investigar y aliarse"],"a2.s":["MS, FEM und der Plan","EM, FEM y el plan"],
+ "a2.m":["Wer fördert MS-Forschung in Barcelona, und wie gewinne ich sie als Partner?","¿Quién financia la investigación de la EM en Barcelona y cómo los sumo al proyecto?"],
+ "a2.c":["Kartiert die Stiftungen und wie sie zusammenhängen, findet die richtige Ansprechperson und entwirft die E-Mail auf Spanisch.","Mapea las fundaciones y cómo se relacionan, encuentra el contacto adecuado y redacta el correo en español."],
+ "a2.o1":["Partnerschaft mit der FEM","Alianza con la FEM"],"a2.o2":["Fakten zu MS","Datos sobre la EM"],"a2.o3":["Spendenmodell","Modelo de donación"],
+ "a3.h":["Bauen und schreiben","Construir y escribir"],"a3.s":["Website, Blog, Trikot","Web, blog, camiseta"],
+ "a3.m":["Bau meinen Blog: Barcelona bei Sonnenaufgang, in drei Sprachen.","Construye mi blog: Barcelona al amanecer, en tres idiomas."],
+ "a3.c":["Gestaltet und programmiert die Seite, entwirft Beiträge in meiner Stimme und übersetzt sie.","Diseña y programa la web, redacta las entradas con mi voz y las traduce."],
+ "a3.o1":["Diese Website","Esta web"],"a3.o2":["Blogbeiträge","Entradas del blog"],"a3.o3":["Trikot-Design","Diseño de la camiseta"],
+ "a4.h":["Menschen erreichen","Llegar a la gente"],"a4.s":["Kanalstrategie","Estrategia de canales"],
+ "a4.m":["Nach dem 10K will ich auf Instagram, WhatsApp und LinkedIn starten.","Después de los 10K quiero lanzarlo en Instagram, WhatsApp y LinkedIn."],
+ "a4.c":["Plant das Timing, schreibt für jedes Publikum und jede Sprache eine eigene Version und hält alle Kanäle auf Linie.","Planifica los tiempos, escribe una versión para cada público e idioma y mantiene el mismo mensaje en todos los canales."],
+ "a4.o1":["Launch-Plan","Plan de lanzamiento"],"a4.o2":["Post-Entwürfe","Borradores de posts"],"a4.o3":["Wöchentliche Updates","Novedades semanales"],"a4.o4":["Projekt-Cockpit","Cockpit del proyecto"],
+ "gd.h":["KI für den guten Zweck, angefangen mit einem Läufer","IA para el bien, empezando por un corredor"],
+ "gd.p1":["Dieses Projekt ist auch ein Test: Kann eine einzelne Person mit KI als Begleiter eine Spendenkampagne stemmen, für die man normalerweise ein kleines Team bräuchte? Bisher lautet die Antwort: ja. Recherche, ein Partnerschafts-Pitch auf Spanisch, eine Website in drei Sprachen, ein Trikot-Design und eine Trainings-App, alles neben Arbeit und Training.","Este proyecto también es una prueba: ¿puede una sola persona, con la IA como compañera, sacar adelante una campaña solidaria que normalmente necesitaría un pequeño equipo? De momento, la respuesta es sí. Investigación, una propuesta de colaboración en español, una web en tres idiomas, el diseño de una camiseta y una app de entrenamiento, todo junto al trabajo y los entrenamientos."],
+ "gd.p2":["Ich glaube, dass Mensch und KI gemeinsam der Gesellschaft wirklich Gutes tun können: für gemeinnützige Organisationen, für die Forschung und für soziale Projekte, solange man KI mit Sorgfalt einsetzt. Genau das will ich hier zeigen.","Creo que las personas y la IA, trabajando juntas, pueden hacer un bien real a la sociedad: a las entidades solidarias, a la investigación y a los proyectos sociales, siempre que se use con cuidado. Eso es lo que quiero demostrar aquí."],
+ "gd.k":["Und ich hoffe, es inspiriert dich, selbst etwas zu starten.","Y ojalá te inspire a empezar algo propio."],
+ "gd.rh":["Wie ich KI verantwortungsvoll einsetze","Cómo la uso de forma responsable"],
+ "gr1.h":["Ich entscheide","Decido yo"],"gr1.p":["Die KI schlägt vor, ich wähle aus. Nichts geht raus, ohne dass ich es geprüft habe.","La IA propone y yo elijo. Nada sale sin mi revisión."],
+ "gr2.h":["Fakten mit Quellen","Datos con fuentes"],"gr2.p":["Jede Zahl zu MS ist mit einer genannten Quelle abgeglichen.","Cada cifra sobre la EM está contrastada con una fuente citada."],
+ "gr3.h":["Offen mit KI","Transparencia con la IA"],"gr3.p":["Ich sage offen, wo KI geholfen hat, so wie auf dieser Seite.","Digo abiertamente dónde ha ayudado la IA, como en esta página."],
+ "gr4.h":["Persönliches bleibt persönlich","Lo personal, personal"],"gr4.p":["Die Geschichte meiner Familie erzähle ich auf meine Art, mit nur dem, was ich teilen möchte.","La historia de mi familia la cuento a mi manera, solo con lo que quiero compartir."],
+ "gs.h":["Du planst etwas Ähnliches? So würde ich anfangen","¿Planeas algo parecido? Así empezaría yo"],
+ "gs1.h":["Such dir ein Anliegen, das dir nahegeht","Elige una causa cercana a ti"],"gs1.p":["Das Warum trägt dich durch die harten Wochen.","El porqué te sostiene en las semanas difíciles."],
+ "gs2.h":["Schreib den Kontext einmal auf","Escribe el contexto una sola vez"],"gs2.p":["Dein Ziel, deine roten Linien, dein Ton. Jeder weitere Schritt baut darauf auf.","Tu meta, tus límites, tu tono. Cada paso posterior se apoya en ello."],
+ "gs3.h":["Lass die KI recherchieren und entwerfen, dann entscheide","Deja que la IA investigue y proponga, y luego decide"],"gs3.p":["Nutze sie, um breiter und schneller zu denken, nicht weniger.","Úsala para llegar más lejos y más rápido, no para pensar menos."],
+ "gs4.h":["Teile, was du lernst","Comparte lo que aprendes"],"gs4.p":["So wird das nächste Projekt für alle leichter.","Así el próximo proyecto será más fácil para todos."],
+ "gs.m":["Begleite die ganze Reise im Blog →","Sigue todo el camino en el blog →"],
+ "lab.h":["Marathon Lab: meine eigene Trainings-App","Marathon Lab: mi propia app de entrenamiento"],
+ "lab.p":["Angefangen habe ich mit einem 15-Wochen-Marathonplan von Laufcoach <a href=\"https://benparkes.com\" target=\"_blank\" rel=\"noopener\">Ben Parkes</a>. Darum herum habe ich meine eigene App gebaut, die über athletedata und den Claude Connector (MCP) mit meiner Garmin verbunden ist. Plan, Live-Daten und Coaching an einem Ort.","Empecé con un plan de maratón de 15 semanas del entrenador <a href=\"https://benparkes.com\" target=\"_blank\" rel=\"noopener\">Ben Parkes</a>. Después construí mi propia app a su alrededor, conectada a mi Garmin a través de athletedata y el conector de Claude (MCP). Plan, datos en vivo y coaching en un solo lugar."],
+ "n1.s":["Der Plan","El plan"],"n1.p":["Ein gekaufter 15-Wochen-Marathonplan, jede Einheit in der App hinterlegt.","Un plan de maratón de 15 semanas, con cada sesión guardada en la app."],
+ "n2.s":["Die Daten","Los datos"],"n2.p":["Läufe, Herzfrequenz und Pace von meiner Uhr, nahezu in Echtzeit.","Carreras, pulso y ritmo desde mi reloj, casi en tiempo real."],
+ "n3.s":["Die Brücke","El puente"],"n3.p":["Verbindet die Uhrdaten mit Claude und der App.","Conecta los datos del reloj con Claude y la app."],
+ "n4.s":["Die Zentrale","El centro"],"n4.p":["Soll gegen Ist, Dashboards und ein KI-Coach.","Plan frente a realidad, paneles y un coach de IA."],
+ "n5.s":["Zurück am Handgelenk","De vuelta a la muñeca"],"n5.h":["Die Uhr","El reloj"],"n5.p":["Die Einheit des Tages landet auf der Uhr, die mich hindurchführt.","La sesión de cada día llega al reloj, que me guía durante ella."],
+ "fe1.h":["Soll gegen Ist","Plan frente a realidad"],"fe1.p":["Jeder Lauf wird mit der geplanten Einheit verglichen, Tag für Tag.","Cada carrera comparada con la sesión prevista, día a día."],
+ "fe2.h":["Zonen am Handgelenk","Zonas en la muñeca"],"fe2.p":["Pace-Zonen für Intervalle und Longruns, damit die Uhr mir sagt, wann ich bremsen oder Gas geben soll.","Zonas de ritmo para series y tiradas largas, para que el reloj me diga cuándo frenar o apretar."],
+ "fe3.h":["Schneller bei gleichem Puls?","¿Más rápido con el mismo pulso?"],"fe3.p":["Analysen und Dashboards, die zeigen, ob meine Form wirklich besser wird.","Análisis y paneles que muestran si mi forma mejora de verdad."],
+ "fe4.h":["Ein KI-Coach","Un coach de IA"],"fe4.p":["Liest meine letzten Einheiten und Trainingswochen, analysiert sie und schlägt vor, was ich verbessern kann.","Lee mis últimas sesiones y semanas, las analiza y me sugiere qué mejorar."],
+ "fe5.h":["15 Wochen auf einen Blick","15 semanas de un vistazo"],"fe5.p":["Der ganze Plan in der App, von den Grundlagen bis zum Tapering.","Todo el plan en la app, desde la base hasta la puesta a punto."],
+ "fe6.h":["Gebaut, nicht gekauft","Construida, no comprada"],"fe6.p":["Gemeinsam mit KI entworfen und programmiert. Die ganze Geschichte kommt als Blogbeitrag.","Diseñada y programada junto con la IA. La historia completa llegará en el blog."],
+ "rd.h":["Der Weg zum 14. März","Camino al 14 de marzo"],"rd.p":["Fünfzehn Wochen Training bis zum Renntag. Der orange Balken zeigt, wo ich gerade stehe.","Quince semanas de entrenamiento hasta el día de la carrera. La barra naranja marca dónde estoy ahora."],
+ "ph1":["Grundlage","Base"],"ph2":["Aufbau","Construcción"],"ph3":["Spitze","Pico"],"ph4":["Tapering","Puesta a punto"],
+ "rd.n":["Balkenhöhen und Phasen sind ein grober Umriss; echte Zahlen folgen in den Trainingsbeiträgen.","Las alturas y fases son orientativas; los datos reales llegarán en las entradas de entrenamiento."],
+ "m1.d":["20. Dez.","20 dic."],"m1.h":["Auftakt-10K","10K de arranque"],"m1.p":["„Mou-te per l'esclerosi múltiple“, der Lauf der FEM auf dem Circuit de Barcelona-Catalunya.","«Mou-te per l'esclerosi múltiple», la carrera de la FEM en el Circuit de Barcelona-Catalunya."],
+ "m2.d":["Januar","Enero"],"m2.h":["Spendenseite live","Página de donaciones"],"m2.p":["Eigene Seite bei der FEM, Link und QR-Code hier und auf meinem Trikot.","Página propia con la FEM, enlace y código QR aquí y en mi camiseta."],
+ "m3.d":["Februar","Febrero"],"m3.h":["Das Trikot kommt","Llega la camiseta"],"m3.p":["Das „Run for Purpose“-Trikot, getestet auf langen Läufen.","La camiseta «Run for Purpose», probada en tiradas largas."],
+ "m4.d":["14. März","14 de marzo"],"m4.h":["Renntag","Día de carrera"],"m4.p":["Start um 8:30 Uhr am Passeig de Gràcia. 42,195 km und hoffentlich 42 finanzierte Kilometer.","Salida a las 8:30 en el Passeig de Gràcia. 42,195 km y, ojalá, 42 km financiados."],
+  "me.b":["Ich bin Philip, Senior Strategy Consultant mit Fokus auf Data- und KI-Transformation. Ich lebe zwischen Deutschland, Spanien und Portugal.","Soy Philip, Senior Strategy Consultant especializado en transformación de datos e IA. Vivo entre Alemania, España y Portugal."],
+ "me.p1":["Den Großteil meiner Arbeit habe ich Kunden in Delivery-Projekten mit starkem Data- und KI-Bezug beraten: Dinge in der Praxis zum Laufen bringen, nicht nur auf Folien. Zuletzt habe ich mit den Führungskräften einer IT-Organisation zu Agentic AI, KI-Use-Cases, ihrer Operationalisierung und der Rolle von AI Leadership gearbeitet.","La mayor parte de mi trabajo ha sido asesorar a clientes en proyectos de delivery con un fuerte componente de datos e IA: hacer que las cosas funcionen en la práctica, no solo en diapositivas. Hace poco trabajé con el equipo directivo de una organización de TI sobre IA agéntica, casos de uso de IA, cómo operacionalizarlos y qué significa de verdad liderar con IA."],
+ "me.p2":["Ich sehe KI als Begleiter auf dem Weg zu meinen Zielen. Mit diesem Projekt will ich das System hinter einem persönlichen Ziel KI-nativ aufbauen, dabei lernen und weitergeben, was ich lerne.","Veo la IA como una compañera para alcanzar mis metas. Con este proyecto quiero construir de forma AI-native el sistema detrás de una meta personal, aprender por el camino y compartir lo que aprendo."],
+ "tg1":["Data- und KI-Transformation","Transformación de datos e IA"],"tg3":["AI Leadership","Liderazgo en IA"],"tg4":["Ausdauerlauf","Running de fondo"],"tg5":["Deutschland · Spanien · Portugal","Alemania · España · Portugal"],
+ "tri.h":["Drei Länder, eine Ziellinie","Tres países, una meta"],
+ "pl.pt":["Portugal","Portugal"],"pl.ptp":["In Lissabon habe ich meinen Master gemacht.","En Lisboa hice mi máster."],
+ "pl.de":["Deutschland","Alemania"],"pl.dep":["Hier habe ich den Großteil meines Berufslebens verbracht.","Donde he pasado la mayor parte de mi vida laboral."],
+ "pl.es":["Spanien","España"],"pl.esp":["Meine Freundin ist Spanierin. Wir sind seit über fünf Jahren zusammen, und so habe ich auch in Spanien Familie.","Mi novia es española. Llevamos juntos más de cinco años, así que también tengo familia en España."],
+ "pl.li":["Lissabon","Lisboa"],
+ "tri.p":["Deshalb musste mein erster Marathon Barcelona sein. Die Stadt ist wunderschön, sie ist persönlich, und ich fühle mich dort einfach zu Hause.","Por eso mi primera maratón tenía que ser Barcelona. La ciudad es preciosa, es algo personal y allí me siento como en casa."],
+ "tri.k":["Ich kann es kaum erwarten, mich von den Zuschauern an der Strecke bis ins Ziel anfeuern zu lassen.","Tengo muchísimas ganas de que el público de Barcelona me anime hasta la meta."],
+ "why.h":["Warum ich laufe","Por qué corro"],
+ "why.p1":["Bei den langen Läufen am Wochenende, die über anderthalb, manchmal zwei Stunden gehen und manchmal ohne Kopfhörer, passiert etwas. Nach all den Kilometern weißt du, warum du dir das antust.","En las tiradas largas del fin de semana, las que pasan de hora y media, a veces de dos, y a veces sin auriculares, pasa algo. Después de todos esos kilómetros, sabes por qué lo haces."],
+ "why.p1b":["Da draußen, bei Wind und Regen oder in der Sonne, morgens um sechs oder sieben, wenn die Sonne aufgeht, oder abends, wenn sie untergeht, begegnest du so vielen verschiedenen Menschen, jeder mit seinem eigenen Purpose. Ich sehe ihre Disziplin, und sie inspiriert und motiviert mich. Du läufst allein und bist doch Teil von etwas viel Größerem. Das ist es, was mich am Laufen begeistert, und so habe ich meinen eigenen Purpose gefunden.","Ahí fuera, con viento y lluvia o con sol, a las seis o las siete de la mañana cuando sale el sol, o por la tarde cuando se pone, te cruzas con muchísimas personas distintas, cada una con su propio propósito. Veo su disciplina, y me inspira y me motiva. Corres solo y, sin embargo, formas parte de algo mucho más grande. Eso es lo que me apasiona del running, y así encontré mi propio propósito."],
+ "why.p2":["Meiner ist, stark zu sein für die Menschen in meinem Leben, die zu kämpfen haben, ob mit ihrer körperlichen oder ihrer mentalen Gesundheit.","El mío es ser fuerte por las personas de mi vida que lo están pasando mal, ya sea por su salud física o mental."],
+ "why.p3":["MS ist in meiner Familie Realität, seit ich denken kann. Ich bin selbst nicht betroffen, aber die Krankheit begleitet mich in gewisser Weise mein ganzes Leben. Deshalb will ich stark sein für die, denen es nicht so gut geht. Und ich will wertschätzen, was ich habe: dass ich gesund bin, dass ich mein Leben so gestalten kann, wie ich es möchte, dass ich mir Ziele setzen und sie erreichen kann und auf so etwas hintrainieren darf.","La EM es una realidad en mi familia desde que tengo memoria. Yo no la padezco, pero en cierto modo me ha acompañado toda la vida. Por eso quiero ser fuerte por quienes no están tan bien. Y quiero valorar lo que tengo: que estoy sano, que puedo construir mi vida como quiero, ponerme metas y alcanzarlas, y entrenar para algo así."],
+ "why.k":["Stärke zeigen, mich selbst herausfordern und jetzt einen Teil davon zurückgeben. Das ist mein Purpose.","Mostrar fortaleza, retarme a mí mismo y ahora devolver una parte. Ese es mi propósito."],
+ "pu.q":["Nach all den Kilometern weißt du, warum du das tust.","Después de todos los kilómetros, sabes por qué lo haces."],
+ "pu.s":["Seit zwei Jahren setze ich mir Läufe als persönliche Ziele. Wenn sich etwas bequem anfühlt, suche ich den nächsten Schritt.","Desde hace dos años me pongo carreras como metas personales. Cuando algo se vuelve cómodo, busco el siguiente paso."],
+ "g.h":["Was ich mir davon erhoffe","Lo que quiero conseguir"],
+ "g1.h":["Das Ziel erreichen","Llegar a la meta"],"g1.p":["42,195 km in Barcelona finishen und alle 42 Kilometer für die MS-Forschung finanzieren.","Terminar los 42,195 km en Barcelona y financiar los 42 kilómetros para investigar la EM."],
+ "g2.n":["KI","IA"],"g2.h":["Durch Machen lernen","Aprender haciendo"],"g2.p":["Echte Dinge mit KI bauen, von der Trainings-App bis zu dieser Seite, und meine eigenen KI-Fähigkeiten weiter ausbauen.","Construir cosas reales con IA, de una app de entrenamiento a esta web, y seguir mejorando mis habilidades en IA."],
+ "g3.h":["Weitergeben","Compartirlo"],"g3.p":["Teilen, was funktioniert und was nicht, damit andere ihre eigenen Ziele neu angehen können.","Contar lo que funciona y lo que no, para que otros afronten sus propias metas de otra manera."],
+ "ar.l":["Artikel auf LinkedIn","Artículos en LinkedIn"],
+ "ft.1":["Run for Purpose · ein privates, nicht-kommerzielles Projekt","Run for Purpose · un proyecto personal sin ánimo de lucro"],"ft.2":["Spenden gehen direkt an die Fundació Esclerosi Múltiple","Las donaciones van directamente a la Fundació Esclerosi Múltiple"],
+ "r.back":["Zurück zum Blog","Volver al blog"]
+};
+
+// ---- Text built by the script: [en, de, es] ----
+const T = {
+ wkN:["Week {n}","Woche {n}","Semana {n}"], race:["Race day","Renntag","Día de carrera"],
+ wkOf:["Week {w} of 15","Woche {w} von 15","Semana {w} de 15"], fk:["{k} of 42 km · {r}","{k} von 42 km · {r}","{k} de 42 km · {r}"],
+ me:["Me · week {w}","Ich · Woche {w}","Yo · semana {w}"],
+ fund:["{r} raised · {k} of 42 km funded","{r} gesammelt · {k} von 42 km finanziert","{r} recaudados · {k} de 42 km financiados"],
+ soon:["Donation page opens soon","Spendenseite folgt in Kürze","Las donaciones abren pronto"],
+ now:["Donate now","Jetzt spenden","Dona ahora"], donate:["Donate","Spenden","Donar"],
+ soonShort:["Donation page soon","Spendenseite folgt","Donaciones pronto"],
+ follow:["Follow on LinkedIn","Auf LinkedIn folgen","Sígueme en LinkedIn"],
+ coming:["coming soon","demnächst","próximamente"], min:["{n} min read","{n} Min. Lesezeit","{n} min de lectura"]
+};
+const FACETS = [
+ {id:'all', n:['All','Alle','Todo']}, {id:'purpose', n:['Purpose','Purpose','Propósito']},
+ {id:'training', n:['Training','Training','Entrenamiento']}, {id:'ai', n:['Human × AI','Mensch × KI','Humano × IA']},
+ {id:'impact', n:['Impact','Impact','Impacto']}
+];
+const SYMPTOMS = [
+ ['Fatigue','Tingling','Blurred vision','Dizziness','Pain','Sleep problems','Mood changes'],
+ ['Fatigue','Kribbeln','Sehstörungen','Schwindel','Schmerzen','Schlafprobleme','Stimmungsschwankungen'],
+ ['Fatiga','Hormigueo','Visión borrosa','Mareos','Dolor','Problemas de sueño','Cambios de humor']
+];
+const POSTS = [
+ {id:'why-i-run', facet:'purpose', min:3, feat:true,
+  date:['14 Dec 2026','14. Dez. 2026','14 dic. 2026'],
+  title:['Why I am running 42.195 km for MS research','Warum ich 42,195 km für die MS-Forschung laufe','Por qué corro 42,195 km por la investigación de la EM'],
+  teaser:['The first post: what this project is, why it matters to me, and why I am planning all of it with AI.','Der erste Beitrag: worum es in diesem Projekt geht, warum es mir wichtig ist und warum ich alles mit KI plane.','La primera entrada: de qué va este proyecto, por qué me importa y por qué lo planifico todo con IA.'],
+  body:[
+   [['p',"In three months I will stand at the start of the Zurich Marató Barcelona. 42.195 kilometres, my first marathon with a purpose that is bigger than my finishing time."],
+    ['h',"Why MS"],
+    ['p',"Multiple sclerosis has been real in my family for as long as I can remember. It is often called the disease with a thousand faces, because it looks different in every person, and so many of its symptoms are invisible. Its cause is still not fully understood. Over the years I have learned a lot about it, and I keep learning. What I have also learned: it gets far too little attention."],
+    ['p',"So I want to use this marathon for three things. Explain what MS is, from my own perspective. Raise money for research, together with the Fundació Esclerosi Múltiple in Barcelona. And send a positive signal."],
+    ['h',"€50 for every kilometre"],
+    ['p',"My goal is €2,110: €50 for each kilometre of the marathon. Every amount counts, from €1. I will show the progress in kilometres, so you can watch the race get funded, metre by metre."],
+    ['h',"Why AI is part of the story"],
+    ['p',"My job is helping organisations work with data and AI. So I did what I would recommend to any client: I treated this as a real initiative and set it up AI-native from the start. One project with Claude, the context written down once, then research, partner outreach, the donation model, the design of my race shirt and the communication plan, all built step by step with AI as my companion. Even this website, and my own training app."],
+    ['p',"AI will not run a single kilometre for me. But it takes the friction out of everything around the running. In this blog I will share exactly how, including what does not work."],
+    ['h',"Out of the comfort zone"],
+    ['p',"For two years I have used races as my personal strategic goals. Comfort is where growth quietly stops, so when something starts feeling easy, I look for the next step. Right now that step is 42.195 km. Thank you for following along."]],
+   [['p',"In drei Monaten stehe ich an der Startlinie des Zurich Marató Barcelona. 42,195 Kilometer, mein erster Marathon mit einem Purpose, der größer ist als meine Zielzeit."],
+    ['h',"Warum MS"],
+    ['p',"Multiple Sklerose ist in meiner Familie Realität, seit ich denken kann. Man nennt sie die Krankheit mit den 1000 Gesichtern, weil sie bei jedem Menschen anders aussieht und so viele Symptome unsichtbar sind. Ihre Ursache ist bis heute nicht vollständig geklärt. Über die Jahre habe ich viel über sie gelernt, und ich lerne weiter. Was ich auch gelernt habe: Sie bekommt viel zu wenig Aufmerksamkeit."],
+    ['p',"Deshalb will ich diesen Marathon für drei Dinge nutzen. Erklären, was MS ist, aus meiner eigenen Sicht. Geld für die Forschung sammeln, gemeinsam mit der Fundació Esclerosi Múltiple in Barcelona. Und ein positives Zeichen setzen."],
+    ['h',"50 € für jeden Kilometer"],
+    ['p',"Mein Ziel sind 2.110 €: 50 € für jeden Kilometer des Marathons. Jeder Betrag zählt, schon ab 1 €. Den Fortschritt zeige ich in Kilometern, damit ihr seht, wie der Lauf Meter für Meter finanziert wird."],
+    ['h',"Warum KI Teil der Geschichte ist"],
+    ['p',"In meinem Job helfe ich Organisationen, mit Daten und KI zu arbeiten. Also habe ich gemacht, was ich jedem Kunden empfehlen würde: Ich habe das hier wie eine echte Initiative behandelt und von Anfang an KI-nativ aufgesetzt. Ein Projekt mit Claude, der Kontext einmal aufgeschrieben, dann Recherche, Partnersuche, Spendenmodell, das Design meines Trikots und der Kommunikationsplan, Schritt für Schritt mit KI als Begleiter gebaut. Sogar diese Website und meine eigene Trainings-App."],
+    ['p',"KI wird keinen einzigen Kilometer für mich laufen. Aber sie nimmt die Reibung aus allem, was rund ums Laufen passiert. In diesem Blog zeige ich genau, wie, auch das, was nicht funktioniert."],
+    ['h',"Raus aus der Komfortzone"],
+    ['p',"Seit zwei Jahren nutze ich Läufe als meine persönlichen strategischen Ziele. In der Komfortzone hört Wachstum leise auf. Wenn sich also etwas leicht anfühlt, suche ich den nächsten Schritt. Gerade ist dieser Schritt 42,195 km lang. Danke, dass ihr dabei seid."]],
+   [['p',"Dentro de tres meses estaré en la salida de la Zurich Marató Barcelona. 42,195 kilómetros, mi primera maratón con un propósito más grande que mi tiempo final."],
+    ['h',"Por qué la EM"],
+    ['p',"La esclerosis múltiple es una realidad en mi familia desde que tengo memoria. La llaman la enfermedad de las mil caras, porque es distinta en cada persona y muchos de sus síntomas no se ven. Su causa aún no se conoce del todo. Con los años he aprendido mucho sobre ella y sigo aprendiendo. Y también he aprendido esto: recibe muy poca atención."],
+    ['p',"Por eso quiero usar esta maratón para tres cosas. Explicar qué es la EM, desde mi propia perspectiva. Recaudar fondos para la investigación, junto con la Fundació Esclerosi Múltiple de Barcelona. Y lanzar un mensaje positivo."],
+    ['h',"50 € por cada kilómetro"],
+    ['p',"Mi objetivo son 2.110 €: 50 € por cada kilómetro de la maratón. Cualquier cantidad cuenta, desde 1 €. Mostraré el progreso en kilómetros, para que veáis cómo se financia la carrera metro a metro."],
+    ['h',"Por qué la IA forma parte de la historia"],
+    ['p',"En mi trabajo ayudo a organizaciones a trabajar con datos e IA. Así que hice lo que le recomendaría a cualquier cliente: tratar esto como una iniciativa real y montarlo de forma AI-native desde el principio. Un proyecto con Claude, el contexto escrito una sola vez y, después, la investigación, el contacto con la FEM, el modelo de donación, el diseño de mi camiseta y el plan de comunicación, todo construido paso a paso con la IA como compañera. Incluso esta web y mi propia app de entrenamiento."],
+    ['p',"La IA no va a correr ni un solo kilómetro por mí. Pero quita fricción a todo lo que rodea a la carrera. En este blog contaré exactamente cómo, también lo que no funciona."],
+    ['h',"Fuera de la zona de confort"],
+    ['p',"Desde hace dos años uso las carreras como mis metas estratégicas personales. En la comodidad, el crecimiento se detiene sin hacer ruido; así que, cuando algo empieza a resultar fácil, busco el siguiente paso. Ahora mismo, ese paso mide 42,195 km. Gracias por acompañarme."]]
+  ]},
+ {id:'kick-off-10k', facet:'training', soon:true, date:['20 Dec 2026','20. Dez. 2026','20 dic. 2026'],
+  title:['Kick-off: 10K at Montmeló','Auftakt: 10K in Montmeló','Arranque: 10K en Montmeló'],
+  teaser:['Week 3 of training, my first race for MS, and the official start of the campaign.','Trainingswoche 3, mein erster Lauf für MS und der offizielle Start der Kampagne.','Semana 3 de entrenamiento, mi primera carrera por la EM y el inicio oficial de la campaña.']},
+ {id:'why-barcelona', facet:'purpose', soon:true, date:['December','Dezember','Diciembre'],
+  title:['Why my first marathon is Barcelona','Warum mein erster Marathon Barcelona ist','Por qué mi primera maratón es Barcelona'],
+  teaser:['Germany, Portugal, Spain, and the city that feels like home.','Deutschland, Portugal, Spanien und die Stadt, in der ich mich zu Hause fühle.','Alemania, Portugal, España y la ciudad donde me siento en casa.']},
+ {id:'marathon-lab', facet:'ai', soon:true, date:['January','Januar','Enero'],
+  title:['Marathon Lab: how I built my own training app','Marathon Lab: wie ich meine eigene Trainings-App gebaut habe','Marathon Lab: cómo construí mi propia app de entrenamiento'],
+  teaser:['A Ben Parkes plan, Garmin data via athletedata and MCP, dashboards and an AI coach. The full build story.','Ein Plan von Ben Parkes, Garmin-Daten über athletedata und MCP, Dashboards und ein KI-Coach. Die ganze Geschichte.','Un plan de Ben Parkes, datos de Garmin vía athletedata y MCP, paneles y un coach de IA. Toda la historia.']},
+ {id:'ai-native-setup', facet:'ai', soon:true, date:['December','Dezember','Diciembre'],
+  title:['How I set up a charity campaign AI-native','Wie ich eine Spendenkampagne KI-nativ aufgesetzt habe','Cómo monté una campaña solidaria de forma AI-native'],
+  teaser:['Context first, then research, outreach and design. The playbook, step by step.','Erst der Kontext, dann Recherche, Partnersuche und Design. Das Playbook, Schritt für Schritt.','Primero el contexto; después la investigación, el contacto con la FEM y el diseño. El método, paso a paso.']},
+ {id:'project-cockpit', facet:'ai', soon:true, date:['January','Januar','Enero'],
+  title:['Claude as my project companion: the cockpit we built','Claude als mein Projekt-Companion: das Cockpit, das wir gebaut haben','Claude como compañero de proyecto: el cockpit que construimos'],
+  teaser:['Eight workstreams, three months, one shared plan. How I manage the whole campaign together with Claude, and why we built our own project management app for it.','Acht Workstreams, drei Monate, ein gemeinsamer Plan. Wie ich die ganze Kampagne zusammen mit Claude manage und warum wir dafür eine eigene Projektmanagement-App gebaut haben.','Ocho líneas de trabajo, tres meses, un plan compartido. Cómo gestiono toda la campaña junto con Claude y por qué construimos nuestra propia app de gestión de proyectos.']},
+ {id:'thousand-faces', facet:'impact', soon:true, date:['January','Januar','Enero'],
+  title:['MS explained: why a thousand faces?','MS erklärt: Warum 1000 Gesichter?','La EM explicada: ¿por qué mil caras?'],
+  teaser:['What happens in the body, why every course is different, and what research has already changed.','Was im Körper passiert, warum jeder Verlauf anders ist und was die Forschung schon verändert hat.','Qué ocurre en el cuerpo, por qué cada caso es distinto y qué ha cambiado ya la investigación.']},
+ {id:'race-shirt', facet:'purpose', soon:true, date:['February','Februar','Febrero'],
+  title:['From prompt to fabric: the race shirt','Vom Prompt zum Stoff: das Trikot','Del prompt a la tela: la camiseta'],
+  teaser:['Designing a race shirt with a QR code, and finding someone to make a single one.','Ein Lauftrikot mit QR-Code entwerfen und jemanden finden, der genau eins herstellt.','Diseñar una camiseta de carrera con código QR y encontrar a alguien que haga solo una.']}
+];
+const ARTS = [
+ {t:['I built my charity campaign AI-native','Wie ich meine Spendenkampagne KI-nativ aufgebaut habe','Cómo monté mi campaña solidaria de forma AI-native'], url:null}
+];
+
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const okUrl = u => typeof u === 'string' && u.startsWith('https://');
+let lang = 'en', L = 0;
+const t = (k, v = {}) => T[k][L].replace(/\{(\w)\}/g, (_, x) => v[x]);
+const eur = n => new Intl.NumberFormat(['en-GB','de-DE','es-ES'][L], {style:'currency', currency:'EUR', maximumFractionDigits:0}).format(n);
+
+// photo
+$$('.ph').forEach(el => {
+  const src = el.classList.contains('avatar') ? CONFIG.avatar : CONFIG.photo;
+  if (!src) return;
+  const img = new Image(); img.alt = 'Philip in Barcelona, in front of the Arc de Triomf';
+  img.onload = () => { el.textContent = ''; el.appendChild(img); };
+  img.src = src;
+});
+
+// countdown + week
+const week = Math.min(15, Math.max(1, Math.floor((Date.now() - PLAN_START) / 864e5 / 7) + 1));
+function tick(){
+  const s = Math.max(0, (RACE - Date.now()) / 1000);
+  $('#cd-d').textContent = Math.floor(s / 86400);
+  $('#cd-h').textContent = Math.floor(s % 86400 / 3600);
+  $('#cd-m').textContent = Math.floor(s % 3600 / 60);
+}
+const DAYS = Math.round((new Date(2027, 2, 14) - PLAN_START) / 864e5);
+const dayNow = Math.min(DAYS, Math.max(0, Math.floor((Date.now() - PLAN_START) / 864e5)));
+$('#sg-t').innerHTML = Array.from({length:15}, (_, i) => `<i class="${i + 1 < week ? 'd' : i + 1 === week ? 'n' : ''}"></i>`).join('');
+tick(); setInterval(tick, 30000);
+
+// scene geometry
+const blocks = [];
+for (let x = 300, i = 0; x < 1200; x += 26, i++) {
+  if ((x > 380 && x < 456) || (x > 500 && x < 636) || (x > 690 && x < 780) || (x > 950 && x < 1060)) continue;
+  const h = 16 + ((i * 37) % 44);
+  blocks.push(`<rect x="${x}" y="${362 - h}" width="22" height="${h}" rx="2"/>`);
+}
+$('#blocks').innerHTML = blocks.join('');
+$('#glories').innerHTML = Array.from({length: 24}, (_, i) => `<circle cx="${710 + (i % 4) * 17}" cy="${222 + Math.floor(i / 4) * 22}" r="3" fill="${i % 3 ? '#ff9a5a' : '#6fb0ff'}"/>`).join('');
+$('#hotelarts').innerHTML = Array.from({length: 4}, (_, i) => `<path d="M958 ${210 + i * 38}L996 ${248 + i * 38}M996 ${210 + i * 38}L958 ${248 + i * 38}"/>`).join('');
+const route = $('#route'), RL = route.getTotalLength();
+const at = f => route.getPointAtLength(Math.min(RL - 40, Math.max(40, RL * f)));
+const MARKS = [[0,1],[28,5],[63,10],[DAYS,0]].map(([d, w]) => ({d, w, p: at(d / DAYS)}));
+const mp = at(Math.max(.05, dayNow / DAYS));
+$('#others').innerHTML = [[.5,'#fff'],[.66,'#0b5cad'],[.8,'#ffc37a']].map(([f, c]) => { const q = at(f); return `<g transform="translate(${q.x} ${q.y}) scale(.8)"><use href="#rn" style="color:${c}"/></g>`; }).join('');
+$('#me').setAttribute('transform', `translate(${mp.x} ${mp.y})`);
+$('#me-tag').setAttribute('x', mp.x); $('#me-tag').setAttribute('y', mp.y - 82);
+
+// weeks (rough build-up profile)
+const H = [40,46,52,56,50,60,66,72,64,78,84,92,80,60,44];
+$('#weeks').innerHTML = H.map((h, i) => `<div class="wk ${i + 1 < week ? 'done' : i + 1 === week ? 'now' : ''}" style="height:${h * 1.4}px">${i + 1}</div>`).join('');
+
+// 1000 faces
+$('#dots').innerHTML = '<i></i>'.repeat(1000);
+const dotEls = $$('#dots i');
+let sym = -1;
+const hash = n => { n = (n ^ 61) ^ (n >>> 16); n = Math.imul(n, 9); n ^= n >>> 4; n = Math.imul(n, 0x27d4eb2d); return (n ^ (n >>> 15)) >>> 0; };
+function paint(){
+  dotEls.forEach((d, i) => d.classList.toggle('o', sym < 0 ? hash(i * 7 + 3) % 100 < 7 : hash(i * 31 + sym * 997 + 11) % 100 < 22));
+  $('#sym').innerHTML = SYMPTOMS[L].map((s, i) => `<button type="button" aria-pressed="${i === sym}" data-i="${i}">${esc(s)}</button>`).join('');
+}
+$('#sym').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const i = +b.dataset.i; sym = sym === i ? -1 : i; paint(); });
+
+// posts
+const PAL = {purpose:['#ff6a13','#fff','#1d1515'], training:['#0b5cad','#fff','#ff6a13'], ai:['#fdeee0','#ff6a13','#0b5cad'], impact:['#ffc37a','#1d1515','#ff6a13']};
+const art = (p, big) => {
+  const [bg, ln, dt] = PAL[p.facet]; const Hh = big ? 240 : 160, seed = p.id.length;
+  const dots = Array.from({length: 11}, (_, i) => `<circle cx="${50 + i * 56}" cy="${Hh * .42 + Math.sin(i * 1.3 + seed) * Hh * .2}" r="${5 + (i * seed) % 10}" fill="${dt}" opacity="${i % 3 ? .35 : 1}"/>`).join('');
+  return `<svg class="art" viewBox="0 0 640 ${Hh}" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="640" height="${Hh}" fill="${bg}"/><circle cx="${480 + seed * 6}" cy="${Hh * .3}" r="${Hh * .32}" fill="#fff" opacity=".18"/>${dots}<path d="M-10 ${Hh * .8}C150 ${Hh * .5} 300 ${Hh * .95} 650 ${Hh * .55}" fill="none" stroke="${ln}" stroke-width="7" stroke-dasharray="1 16" stroke-linecap="round"/></svg>`;
+};
+const facetName = id => FACETS.find(f => f.id === id).n[L];
+const card = (p, feat) => {
+  const inner = `${art(p, feat)}<div><span class="meta">${esc(facetName(p.facet))} · ${esc(p.date[L])} · ${p.soon ? t('coming') : t('min', {n: p.min})}</span><h3>${esc(p.title[L])}</h3><p>${esc(p.teaser[L])}</p></div>`;
+  return p.soon ? `<div class="post soon">${inner}</div>` : `<a class="post${feat ? ' feat' : ''}" href="#post-${esc(p.id)}">${inner}</a>`;
+};
+let filter = 'all';
+function renderBlog(){
+  $('#latest').innerHTML = POSTS.slice(0, 2).map(p => card(p, !!p.feat)).join('');
+  $('#chips').innerHTML = FACETS.map(f => `<button type="button" aria-pressed="${f.id === filter}" data-f="${f.id}">${esc(f.n[L])}</button>`).join('');
+  $('#posts').innerHTML = POSTS.filter(p => filter === 'all' || p.facet === filter).map(p => card(p, p.feat && filter === 'all')).join('');
+}
+$('#chips').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { filter = b.dataset.f; renderBlog(); } });
+
+// everything that depends on language
+const EN = {};
+function render(){
+  $$('[data-t]').forEach(el => {
+    const k = el.dataset.t;
+    if (!(k in EN)) EN[k] = el.innerHTML;
+    el.innerHTML = L === 0 ? EN[k] : (D[k] ? D[k][L - 1] : EN[k]);
+  });
+  document.documentElement.lang = lang;
+  $$('#lang button').forEach(b => b.setAttribute('aria-pressed', b.dataset.l === lang));
+  $('#marks').innerHTML = MARKS.map(({d, w, p}) => `<circle cx="${p.x}" cy="${p.y}" r="7" fill="${w ? '#fff' : '#ff6a13'}" stroke="#1d1515" stroke-width="3"/><text class="km" x="${p.x}" y="${p.y + 34}" text-anchor="${d === 0 ? 'start' : w ? 'middle' : 'end'}">${esc(w ? t('wkN', {n: w}) : t('race'))}</text>`).join('');
+  $('#pr-t').textContent = t('wkOf', {w: week});
+  $('#me-tag').textContent = t('me', {w: week});
+  const km = Math.min(42, Math.floor(CONFIG.raised / 50));
+  $('#fund-h').textContent = t('fund', {r: eur(CONFIG.raised), k: km});
+  $('#pr-f').textContent = t('fk', {k: km, r: eur(CONFIG.raised)});
+  $('#sg-f').innerHTML = Array.from({length:42}, (_, i) => `<i class="${i < km ? 'on' : ''}"></i>`).join('');
+  $('#kms').innerHTML = Array.from({length:42}, (_, i) => `<i class="${i < km ? 'on' : ''}"></i>`).join('');
+  $$('.donate-btn').forEach(b => {
+    if (okUrl(CONFIG.donateUrl)) { b.href = CONFIG.donateUrl; b.removeAttribute('aria-disabled'); b.target = '_blank'; b.rel = 'noopener'; b.textContent = t('now'); }
+    else b.textContent = t('soon');
+  });
+  const cl = [okUrl(CONFIG.donateUrl) ? `<a class="btn or" href="${esc(CONFIG.donateUrl)}" target="_blank" rel="noopener">${t('donate')}</a>` : `<a class="btn or" href="#donate">${t('soonShort')}</a>`];
+  if (okUrl(CONFIG.linkedin)) cl.push(`<a class="btn ghost" href="${esc(CONFIG.linkedin)}" target="_blank" rel="noopener">${t('follow')}</a>`);
+  $$('.cl-links').forEach(el => el.innerHTML = cl.join(''));
+  $('#arts').innerHTML = ARTS.map(a => {
+    const inner = `<span>${esc(a.t[L])}</span><small>${esc(a.url ? '' : T.coming[L])}</small>`;
+    return okUrl(a.url) ? `<a class="art-row" href="${esc(a.url)}" target="_blank" rel="noopener">${inner}</a>` : `<div class="art-row">${inner}</div>`;
+  }).join('');
+  paint(); renderBlog();
+  if ($('#reader').classList.contains('open')) go();
+}
+function setLang(l){
+  lang = LANGS.includes(l) ? l : 'en'; L = LANGS.indexOf(lang);
+  try { localStorage.setItem('rfp-lang', lang); } catch (e) {}
+  render();
+}
+$('#lang').addEventListener('click', e => { const b = e.target.closest('button'); if (b) setLang(b.dataset.l); });
+
+// routing
+const VIEWS = ['home', 'blog', 'ms', 'human-ai', 'about'];
+let last = null;
+function show(v){
+  $$('main').forEach(m => m.hidden = m.dataset.view !== v);
+  $$('#links a[data-v]').forEach(a => { if (a.dataset.v === v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+}
+function go(){
+  const h = location.hash.slice(1);
+  const r = $('#reader');
+  const m = h.match(/^post-([a-z0-9-]+)$/);
+  const p = m && POSTS.find(x => x.id === m[1] && !x.soon);
+  if (p) {
+    show('blog');
+    $('#r-art').innerHTML = art(p, true);
+    $('#r-meta').textContent = `${facetName(p.facet)} · ${p.date[L]} · ${t('min', {n: p.min})}`;
+    $('#r-title').textContent = p.title[L];
+    $('#r-body').innerHTML = p.body[L].map(([k, s]) => k === 'h' ? `<h3>${esc(s)}</h3>` : `<p>${esc(s)}</p>`).join('');
+    if (!r.classList.contains('open')) { r.classList.add('open'); r.scrollTop = 0; document.body.style.overflow = 'hidden'; $('#r-close').focus(); }
+    last = 'post'; return;
+  }
+  r.classList.remove('open'); document.body.style.overflow = '';
+  if (h === 'donate') { show('home'); $('#fund').scrollIntoView({block:'start'}); last = 'home'; return; }
+  const v = VIEWS.includes(h) ? h : 'home';
+  const wasPost = last === 'post';
+  show(v);
+  if (!(wasPost && v === 'blog')) window.scrollTo(0, 0);
+  last = v;
+}
+$('#r-close').addEventListener('click', () => { location.hash = 'blog'; });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('#reader').classList.contains('open')) location.hash = 'blog'; });
+window.addEventListener('hashchange', go);
+
+// start
+let saved = null;
+try { saved = localStorage.getItem('rfp-lang'); } catch (e) {}
+const nav = (navigator.language || 'en').toLowerCase();
+setLang(saved || (nav.startsWith('de') ? 'de' : nav.startsWith('es') || nav.startsWith('ca') ? 'es' : 'en'));
+go();
+}
+</script>
+</body>
+</html>

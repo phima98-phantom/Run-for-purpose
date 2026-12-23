@@ -859,7 +859,6 @@ function renderDon(){
   g.textContent = t('toFem');
   g.hidden = !live; $('#don-sh').hidden = live; $('#don-sh2').hidden = !live;
   $('#don-soon').hidden = live; $('#don-qr').hidden = !live;
-  $('#don-wa').href = 'https://wa.me/?text=' + encodeURIComponent(t('shareTxt') + ' ' + SITE);
 }
 function openDon(){
   closeMenu(); renderDon();

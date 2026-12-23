@@ -288,9 +288,8 @@ a.pcard:hover h3{color:var(--ord)}
 .kms i:nth-child(10n){box-shadow:inset 0 -7px 0 rgba(255,255,255,.4)}
 .scale{display:flex;justify-content:space-between;font-size:13px;font-weight:700;margin:6px 0 24px}
 .give{display:flex;flex-wrap:wrap;gap:16px 24px;align-items:center}
-.qrm{display:flex;gap:14px;align-items:center;background:#fff;border-radius:18px;padding:12px 16px 12px 12px;max-width:340px}
-.qrm div{width:84px;height:84px;flex:none;border:3px dashed var(--ink);border-radius:10px;display:grid;place-items:center;font:900 22px "Big Shoulders Display",Impact,sans-serif}
-.qrm p{margin:0;font-size:14px;font-weight:600;color:var(--ink)}
+.qrm{display:flex;gap:16px;align-items:center;background:#fff;border-radius:18px;padding:12px 18px 12px 12px;max-width:350px;text-decoration:none;font-size:15px;font-weight:600;line-height:1.45;color:var(--ink)}
+.qrm img{width:132px;height:132px;flex:none;display:block}
 @media(max-width:820px){.fund .wrap{grid-template-columns:minmax(0,1fr)}.bib{max-width:380px}.kms{gap:2px}.kms i{height:24px}}
 </style>
 <section class="band fund" id="fund" aria-labelledby="fund-h">
@@ -308,8 +307,9 @@ a.pcard:hover h3{color:var(--ord)}
    <div class="scale"><span data-t="s.0">Start</span><span>10</span><span data-t="s.h">Half</span><span>30</span><span data-t="s.f">Finish</span></div>
    <div class="give">
     <a class="btn donate-btn" href="#donate" aria-disabled="true"></a>
-    <div class="qrm"><div aria-hidden="true">QR</div><p data-t="qr.m">The QR code to scan and donate appears here, together with the donation page. Same code as on my race shirt.</p></div>
+    <a class="qrm fem-link" href="#donate" target="_blank" rel="noopener"><img src="donate-qr.svg" width="132" height="132" alt="QR code: donation page of the FEM for this run"><span data-t="qr.m">Scan with your phone or tap to go straight to the donation page.</span></a>
    </div>
+   <a class="more" href="#how-to-donate" style="color:var(--ink);margin-top:10px" data-t="g.lk">How to donate, step by step →</a>
   </div>
  </div>
 </section>
@@ -533,11 +533,12 @@ a.post:hover h3{color:var(--ord)}
 
 <style>
 .cta{background:var(--sea);color:#fff}
-.cta .wrap{display:block}
+.cta .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(28px,5vw,72px);align-items:center}
 .cta h2{font-size:clamp(48px,8vw,96px);font-weight:900}
 .cta p{font-weight:500;margin-top:14px;color:#dbe8f7;font-size:18px}
 .qr{background:#fff;border-radius:24px;padding:20px;text-align:center;color:var(--ink);transform:rotate(2deg)}
-.qr div{aspect-ratio:1;border:3px dashed var(--ink);border-radius:14px;display:grid;place-items:center;font:700 15px Manrope,sans-serif;padding:18px}
+.qr{display:block;width:250px;text-decoration:none}
+.qr img{display:block;width:100%;height:auto}
 .qr small{display:block;margin-top:10px;font-size:13px;font-weight:600}
 .cl{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
 .cta .btn.ghost{color:#fff;border-color:#fff}
@@ -550,6 +551,7 @@ a.post:hover h3{color:var(--ord)}
    <p data-t="c.p">Donate, share the link, or follow the journey.</p>
    <div class="cl cl-links"></div>
   </div>
+  <a class="qr fem-link" href="#donate" target="_blank" rel="noopener"><img src="donate-qr.svg" width="132" height="132" alt="QR code: donation page of the FEM for this run"><small data-t="qr.s">Scan and donate</small></a>
  </div>
 </section>
 
@@ -1202,9 +1204,97 @@ footer{padding:28px max(5vw,16px);font-size:14px;color:var(--mute);display:flex;
    <h3 data-t="mt.h">First stop: Mou-te</h3>
    <p data-t="mt.p">On 20 December I ran the 10K at “Mou-te per l'esclerosi múltiple”, the FEM's charity day at the Circuit de Barcelona-Catalunya in Montmeló. The proceeds go to neurorehabilitation and research. It was the official start of my campaign, 12 weeks before the marathon.</p>
    <div class="ctas"><a class="btn" href="#donate" data-t="h.c1">Support the run</a></div>
+   <div class="ctas"><a class="qrm fem-link" href="#donate" target="_blank" rel="noopener"><img src="donate-qr.svg" width="132" height="132" alt="QR code: donation page of the FEM for this run"><span data-t="qr.m">Scan with your phone or tap to go straight to the donation page.</span></a></div>
+   <a class="more" href="#how-to-donate" style="color:var(--ink)" data-t="g.lk">How to donate, step by step →</a><br>
    <a class="more" href="#post-kick-off-10k" style="color:var(--ink)" data-t="mt.b">Read the blog post →</a><br>
    <a class="more" href="https://www.fem.es" target="_blank" rel="noopener" style="color:var(--ink)" data-t="mt.l">Visit fem.es →</a>
   </div>
+ </div>
+</section>
+</main>
+
+<!-- ================= HOW TO DONATE ================= -->
+<main id="v-how" data-view="how-to-donate" hidden>
+<style>
+.ghero{background:linear-gradient(#fff4e8,#ffd9b3)}
+.ghero .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(28px,5vw,72px);align-items:center}
+.ghero h1{font-size:clamp(56px,9vw,112px);font-weight:900;line-height:.92}
+.ghero .lede{font-size:18px;max-width:56ch;color:#3d2c26}
+.ghero .eyebrow{font-weight:800;color:var(--ord);font-size:15px;margin-bottom:12px}
+.ghero .ctas,.gnote .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.ghero .qr{transform:none}
+.gready{background:var(--sand);border-radius:28px;padding:clamp(22px,3vw,32px);align-self:start}
+.gform{margin-top:36px}
+.gready h2,.gnote h2,.gform h2{font-size:clamp(32px,4vw,44px);margin-bottom:14px}
+.gready ul{margin:0;padding-left:20px;display:grid;gap:10px;font-weight:600}
+.gsteps{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:22px;counter-reset:g}
+.gsteps li{counter-increment:g;display:grid;grid-template-columns:52px minmax(0,1fr);gap:14px;align-items:start}
+.gsteps li::before{content:counter(g);font:900 48px/1 "Big Shoulders Display",Impact,sans-serif;color:var(--or)}
+.gsteps h3{font-size:28px;margin-bottom:6px}
+.gsteps p{margin:0;color:#4d3d36}
+.gsteps b{color:var(--ink);background:var(--sand);border-radius:6px;padding:1px 7px;white-space:nowrap}
+.gtab{width:100%;border-collapse:collapse;background:#fff;border-radius:20px;overflow:hidden}
+.gtab th,.gtab td{text-align:left;vertical-align:top;padding:13px 18px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+.gtab tr:last-child>*{border-bottom:0}
+.gtab thead th{font-size:14px;color:var(--mute)}
+.gtab tbody th{width:34%;font-weight:700}
+.gnotes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,48px)}
+.gnote p{color:#4d3d36}
+.gnote a{display:inline-block;padding:4px 0}
+@media(max-width:860px){.gside{display:contents}.gready{order:-1}.gform{margin-top:0}.ghero .wrap,.gnotes{grid-template-columns:minmax(0,1fr)}.ghero .qr{width:210px}}
+@media(max-width:480px){.gtab th,.gtab td{padding:11px 12px;font-size:15px}}
+</style>
+<section class="band ghero" aria-labelledby="g-h">
+ <div class="wrap">
+  <div>
+   <p class="eyebrow" data-t="g.e">For donors in Spain and Catalonia</p>
+   <h1 id="g-h" data-t="g.h">How to donate</h1>
+   <p class="lede" data-t="g.p">You donate directly on the FEM's page. It only takes a few minutes, and this guide shows you what to have ready and what to tap.</p>
+   <div class="ctas"><a class="btn or fem-link" href="#donate" target="_blank" rel="noopener" data-t="g.b1">Donation page in Spanish</a><a class="btn ghost fem-link-ca" href="#donate" target="_blank" rel="noopener" data-t="g.b2">Donation page in Catalan</a></div>
+  </div>
+  <a class="qr fem-link" href="#donate" target="_blank" rel="noopener"><img src="donate-qr.svg" width="132" height="132" alt="QR code: donation page of the FEM for this run"><small data-t="qr.s">Scan and donate</small></a>
+ </div>
+</section>
+<section class="band" aria-labelledby="gs-h">
+ <div class="wrap two">
+  <div>
+   <h2 id="gs-h" data-t="g.sh">Five steps</h2>
+   <ol class="gsteps">
+    <li><div><h3 data-t="g.s1h">Open the page</h3><p data-t="g.s1">Scan the QR code or use the button above. On the page “FEM 42 Zurich Marató Barcelona”, tap the red button <b>Colabora</b> (Catalan: <b>Col·labora</b>) below the amount raised. The yellow one in the menu leads to the FEM's general page, not to this run.</p></div></li>
+    <li><div><h3 data-t="g.s2h">Choose your amount</h3><p data-t="g.s2">Pick €30, €50 or €100, or <b>Una altra quantitat</b> for any other amount. €50 is one kilometre, €5 is 100 metres. Then tap <b>Donar</b>.</p></div></li>
+    <li><div><h3 data-t="g.s3h">Check the amount</h3><p data-t="g.s3">Your amount appears under <b>Tu donación</b>. The basket may show €20 when you first open the page. That is only a default: what counts is the amount you see here.</p></div></li>
+    <li><div><h3 data-t="g.s4h">Enter your details</h3><p data-t="g.s4">All fields marked with * are required. The table on this page shows what goes where.</p></div></li>
+    <li><div><h3 data-t="g.s5h">Pay</h3><p data-t="g.s5">Choose <b>Tarjeta bancaria</b> (card) or <b>PayPal</b>, accept the legal notice and privacy policy, and tap <b>Finalizar</b>.</p></div></li>
+   </ol>
+  </div>
+  <div class="gside">
+  <div class="gready">
+   <h2 data-t="g.rh">Have this ready</h2>
+   <ul><li data-t="g.r1">Your NIF (the number on your DNI) or your NIE</li><li data-t="g.r2">Your phone number and e-mail address</li><li data-t="g.r3">A bank card or your PayPal account</li></ul>
+  </div>
+  <div class="gform">
+  <h2 id="gt-h" data-t="g.th">What the form asks for</h2>
+  <table class="gtab">
+   <thead><tr><th scope="col" data-t="g.c1">Field on the page</th><th scope="col" data-t="g.c2">What to enter</th></tr></thead>
+   <tbody>
+     <tr><th scope="row" lang="es">Nombre / Apellidos</th><td data-t="g.f1">Your first name and surname(s)</td></tr>
+     <tr><th scope="row" lang="es">Tipo de cuenta</th><td data-t="g.f2">“Personal” for private donors, “Empresa” for companies</td></tr>
+     <tr><th scope="row" lang="es">NIF / NIE</th><td data-t="g.f3">DNI: 8 digits and a letter. NIE: a letter, 7 digits and a letter</td></tr>
+     <tr><th scope="row" lang="es">País / Región</th><td data-t="g.f4">“España” is already selected</td></tr>
+     <tr><th scope="row" lang="es">Provincia</th><td data-t="g.f5">Your province. Girona is listed as “Gerona”, Lleida as “Lérida”</td></tr>
+     <tr><th scope="row" lang="es">Teléfono</th><td data-t="g.f6">Your phone number</td></tr>
+     <tr><th scope="row" lang="es">Correo electrónico</th><td data-t="g.f7">Your e-mail address</td></tr>
+   </tbody>
+  </table>
+  </div>
+  </div>
+ </div>
+</section>
+<section class="band" style="background:var(--sand)">
+ <div class="wrap gnotes">
+  <div class="gnote"><h2 data-t="g.nh">No NIF or NIE?</h2><p data-t="g.n">The form asks for this number even if you select another country, such as Germany. I'm clarifying with the FEM how you can donate from abroad and will update this page. Please don't enter a made-up number. Until then, sharing the page helps too.</p><div class="ctas"><button type="button" class="btn ghost share-btn">Share the page</button></div></div>
+  <div class="gnote"><h2 data-t="g.xh">Tax relief in Spain</h2><p data-t="g.x">According to the FEM, private donors can deduct 80% of the first €250 they donate per year, and 40% of anything above that. This is general information, not tax advice. For your donation certificate, ask the FEM.</p><a href="https://www.fem.es/es/colabora/haz-un-donativo/" target="_blank" rel="noopener">fem.es</a></div>
+  <div class="gnote"><h2 data-t="g.qh">Need help?</h2><p data-t="g.q">The FEM is happy to help in Spanish and Catalan:</p><a href="tel:+34932289699">932 289 699</a><br><a href="mailto:info@fem.es">info@fem.es</a></div>
  </div>
 </section>
 </main>
@@ -1227,7 +1317,7 @@ footer .flogo{display:block;width:150px;height:auto}
 <section class="band legal" aria-labelledby="legal-h"><div class="wrap" id="legal-body"></div></section>
 </main>
 
-<footer><a href="#fem"><img class="flogo" src="fem-benefici.webp" width="960" height="363" alt="A benefici de FEM, Fundació Esclerosi Múltiple" loading="lazy"></a><span data-t="ft.1">Runs for Purpose · a private, non-commercial project</span><span data-t="ft.2">Donations go directly to the Fundació Esclerosi Múltiple</span><a href="#legal" data-t="ft.3">Legal notice &amp; privacy</a></footer>
+<footer><a href="#fem"><img class="flogo" src="fem-benefici.webp" width="960" height="363" alt="A benefici de FEM, Fundació Esclerosi Múltiple" loading="lazy"></a><span data-t="ft.1">Runs for Purpose · a private, non-commercial project</span><span data-t="ft.2">Donations go directly to the Fundació Esclerosi Múltiple</span><a href="#how-to-donate" data-t="g.ft">How to donate</a><a href="#legal" data-t="ft.3">Legal notice &amp; privacy</a></footer>
 
 <div id="reader" role="dialog" aria-modal="true" aria-labelledby="r-title">
  <div class="bar"><span class="logo" style="font-size:22px">Runs for Purpose</span><button class="btn ghost" id="r-close" style="min-height:44px" data-t="r.back">Back to the blog</button></div>
@@ -1236,6 +1326,7 @@ footer .flogo{display:block;width:150px;height:auto}
    <h2 id="rc-h" data-t="rc2.h">Every kilometre counts</h2>
    <p data-t="rc2.p">€50 funds one kilometre, and any amount from €1 helps MS research. Or pass this page on to someone who might want to join in.</p>
    <div class="ctas"><a class="btn or" href="#donate" data-t="h.c1">Support the run</a><button type="button" class="btn ghost share-btn">Share the page</button></div>
+   <div class="ctas" style="margin-top:18px"><a class="qrm fem-link" href="#donate" target="_blank" rel="noopener"><img src="donate-qr.svg" width="132" height="132" alt="QR code: donation page of the FEM for this run"><span data-t="qr.m">Scan with your phone or tap to go straight to the donation page.</span></a></div>
   </aside>
  </article>
 </div>
@@ -1244,7 +1335,7 @@ footer .flogo{display:block;width:150px;height:auto}
 .rcta{margin-top:44px;background:var(--sand);border-radius:28px;padding:clamp(22px,4vw,34px)}
 .rcta h2{font-size:clamp(36px,5vw,48px);margin-bottom:10px}
 .rcta p{color:#4d3d36}
-dialog.don{border:0;border-radius:28px;padding:0;max-width:min(520px,calc(100vw - 24px));width:100%;background:var(--paper);color:var(--ink);box-shadow:0 30px 60px -20px rgba(60,20,0,.5)}
+dialog.don{border:0;border-radius:28px;padding:0;max-width:min(600px,calc(100vw - 24px));width:100%;background:var(--paper);color:var(--ink);box-shadow:0 30px 60px -20px rgba(60,20,0,.5)}
 dialog.don::backdrop{background:rgba(29,21,21,.55);backdrop-filter:blur(3px)}
 .don .dtop{background:var(--or);padding:26px 26px 22px;position:relative}
 .don .dtop small{display:block;font-weight:800;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#4a1d05;margin-bottom:8px}
@@ -1256,13 +1347,18 @@ dialog.don::backdrop{background:rgba(29,21,21,.55);backdrop-filter:blur(3px)}
 .dsteps{list-style:none;padding:0;margin:0 0 20px;display:grid;gap:10px;counter-reset:s}
 .dsteps li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;align-items:start;font-size:15px;color:#4d3d36}
 .dsteps li::before{counter-increment:s;content:counter(s);width:28px;height:28px;border-radius:50%;background:var(--sand);display:grid;place-items:center;font-weight:800;font-size:14px;color:var(--ord)}
+.dqr{display:flex;gap:16px;align-items:center;margin:0 0 16px}
+.dqr a{flex:none}
+.dqr img{display:block;width:156px;height:156px}
+.dqr p{margin:0;font-size:15px;font-weight:600}
+@media(max-width:700px){.dqr{display:none}}
 .dact{display:flex;flex-wrap:wrap;gap:10px}
-.dact .btn{flex:1 1 200px}
+.dact .btn{flex:1 1 200px;text-align:center}
 .dsoon{margin:0 0 16px;font-size:14px;color:var(--mute);background:var(--sand);border-radius:14px;padding:12px 14px}
 .dshare{display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px;margin-top:14px;font-size:14px;font-weight:700}
 .dshare span{color:var(--mute);font-weight:600}
 @media(max-width:480px){.don .dtop{padding:20px 20px 16px}.don .dbody{padding:18px 20px 20px}.don h2{font-size:34px}}
-.dact [hidden],.dshare [hidden]{display:none}
+.dact [hidden],.dshare [hidden],.dqr[hidden]{display:none}
 .dshare a,.dshare button{color:var(--ord);background:none;border:0;padding:6px 0;font:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 </style>
 <dialog class="don" id="don" aria-labelledby="don-h">
@@ -1276,9 +1372,11 @@ dialog.don::backdrop{background:rgba(29,21,21,.55);backdrop-filter:blur(3px)}
   <p data-t="dm.p">You'll now be taken to the donation page of the Fundació Esclerosi Múltiple (FEM) in Barcelona. Your donation goes directly to the foundation; I never handle the money.</p>
   <ol class="dsteps">
    <li data-t="dm.s1">Choose any amount, from €1. €50 funds one kilometre.</li>
-   <li data-t="dm.s2">The page is in Spanish and Catalan, and the steps are simple.</li>
-   <li data-t="dm.s3">Pay securely on the FEM's page. It takes about a minute.</li>
+   <li data-t="dm.s2">Have your Spanish NIF or NIE ready. The form requires it, plus your name, phone number and e-mail.</li>
+   <li data-t="dm.s3">Pay by card or PayPal on the FEM's page. It only takes a few minutes.</li>
   </ol>
+  <div class="dqr" id="don-qr"><a class="fem-link" href="#donate" target="_blank" rel="noopener"><img src="donate-qr.svg" width="132" height="132" alt="QR code: donation page of the FEM for this run"></a><p data-t="dm.qr">Prefer your phone? Scan the code and donate there.</p></div>
+  <p class="dsoon"><span data-t="dm.nif">No NIF or NIE, for example because you live in Germany? I'm clarifying this with the FEM.</span> <a href="#how-to-donate" id="don-guide" data-t="g.lk">How to donate, step by step →</a></p>
   <p class="dsoon" id="don-soon" data-t="dm.soon">The donation page with the FEM opens in January. Until then, sharing this page helps just as much.</p>
   <div class="dact"><a class="btn or" id="don-go" href="#donate" target="_blank" rel="noopener"></a><button type="button" class="btn or share-btn" id="don-sh">Share the page</button><button type="button" class="btn ghost" id="don-back" data-t="dm.back">Back to the page</button></div>
   <div class="dshare"><span data-t="dm.or">Or pass it on:</span><a id="don-wa" href="#" target="_blank" rel="noopener">WhatsApp</a><button type="button" class="share-btn" id="don-sh2">Share the page</button></div>

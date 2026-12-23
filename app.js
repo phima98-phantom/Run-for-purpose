@@ -2,7 +2,8 @@
 // ---- Edit here: campaign settings ----
 const CONFIG = {
   raised: 0,            // € collected so far
-  donateUrl: null,      // FEM donation page, https://...
+  donateUrl: 'https://www.fem.es/es/campana/fem/reto/fem-42-marato-barcelona/',  // FEM donation page; also encoded in donate-qr.svg
+  donateUrlCa: 'https://www.fem.es/campanya/fem/repte/fem-42-marato-barcelona/',     // same page in Catalan
   linkedin: null,       // https://www.linkedin.com/in/...
   photo: 'philip.webp',          // portrait on Who am I
   avatar: 'philip-avatar.webp',  // round photo on the home page
@@ -121,7 +122,7 @@ const D = {
  "sym.n":["Tippe auf ein Symptom. Jeder Punkt ist ein anderer Mensch, und keine zwei leuchten gleich auf. Zur Veranschaulichung, keine echten Daten.","Toca un síntoma. Cada punto es una persona distinta y no hay dos que se iluminen igual. Ilustrativo, no son datos reales."],
  "c.h":["Jeder Kilometer zählt","Cada kilómetro cuenta"],
  "c.p":["Spende, teile den Link oder begleite mich auf dem Weg.","Dona, comparte el enlace o sigue el camino."],
- "qr.m":["Hier erscheint der QR-Code zum Scannen und Spenden, zusammen mit der Spendenseite. Derselbe Code wie auf meinem Trikot.","Aquí aparecerá el código QR para escanear y donar, junto con la página de donaciones. El mismo código que en mi camiseta."],
+ "qr.m":["Mit dem Handy scannen oder antippen: Du landest direkt auf der Spendenseite.", "Escanea con el móvil o pulsa aquí para ir directamente a la página de donaciones."],
  "b.h":["Der Blog","El blog"],
  "b.p":["Fünfzehn Wochen, ein Marathon, ein Purpose. Geschichten, Zahlen und Erkenntnisse vom Weg nach Barcelona, geschrieben, während sie passieren.","Quince semanas, una maratón, un propósito. Historias, cifras y lecciones del camino a Barcelona, escritas mientras suceden."],
  "a.p1":["Bei Runs for Purpose geht es um die MS-Forschung und um die Menschen, die mit MS leben. KI ist nicht die Geschichte. Sie ist die Hilfe im Hintergrund, die es möglich macht, dass eine Person neben Vollzeitjob und fünfzehn Wochen Training eine ganze Spendenkampagne stemmt.","Runs for Purpose trata de la investigación de la EM y de las personas que viven con ella. La IA no es la historia. Es la ayuda en segundo plano que hace posible que una sola persona saque adelante toda una campaña solidaria junto a un trabajo a tiempo completo y quince semanas de entrenamiento."],
@@ -213,7 +214,7 @@ const D = {
  "jb.l":["So hilft mir KI dabei →","Así me ayuda la IA →"],
  "why.h":["Warum ich laufe","Por qué corro"],
  "pu.q":["Nach all den Kilometern weißt du, warum du das tust.","Después de todos los kilómetros, sabes por qué lo haces."],
- "g.h":["Was ich mir davon erhoffe","Lo que quiero conseguir"],
+ "g.h":["So spendest du", "Cómo donar"],
  "g1.h":["Das Ziel erreichen","Llegar a la meta"],
  "g1.p":["42,195 km in Barcelona finishen und alle 42 Kilometer für die MS-Forschung finanzieren.","Terminar los 42,195 km en Barcelona y financiar los 42 kilómetros para investigar la EM."],
  "g2.n":["KI","IA"],
@@ -303,8 +304,48 @@ const D = {
  "dm.h":["Danke, dass du die MS-Forschung unterstützt","Gracias por apoyar la investigación de la EM"],
  "dm.p":["Du wirst jetzt zur Spendenseite der Fundació Esclerosi Múltiple (FEM) in Barcelona weitergeleitet. Deine Spende geht direkt an die Stiftung; ich komme mit dem Geld nie in Berührung.","Ahora irás a la página de donaciones de la Fundació Esclerosi Múltiple (FEM) de Barcelona. Tu donación va directamente a la fundación; yo nunca toco el dinero."],
  "dm.s1":["Wähle einen beliebigen Betrag, schon ab 1 €. 50 € finanzieren einen Kilometer.","Elige la cantidad que quieras, desde 1 €. 50 € financian un kilómetro."],
- "dm.s2":["Die Seite ist auf Spanisch und Katalanisch, die Schritte sind einfach.","La página está en castellano y catalán, y los pasos son sencillos."],
- "dm.s3":["Sicher auf der Seite der FEM bezahlen. Das dauert etwa eine Minute.","Paga de forma segura en la página de la FEM. Se tarda alrededor de un minuto."],
+ "dm.s2":["Halte deine spanische NIF oder NIE bereit. Das Formular verlangt sie, dazu Name, Telefonnummer und E-Mail.", "Ten a mano tu NIF o NIE. El formulario lo pide, junto con tu nombre, teléfono y correo."],
+ "dm.s3":["Auf der Seite der FEM mit Karte oder PayPal bezahlen. Das dauert nur wenige Minuten.", "Paga con tarjeta o PayPal en la página de la FEM. Solo son unos minutos."],
+ "g.lk":["So spendest du, Schritt für Schritt →", "Cómo donar, paso a paso →"],
+ "g.ft":["So spendest du", "Cómo donar"],
+ "g.e":["Für Spender:innen aus Spanien und Katalonien", "Para donantes de España y Cataluña"],
+ "g.p":["Du spendest direkt auf der Seite der FEM. Das dauert nur wenige Minuten. Hier siehst du, was du brauchst und worauf du tippst.", "Donas directamente en la página de la FEM. Solo son unos minutos, y aquí ves qué necesitas y dónde pulsar."],
+ "g.b1":["Spendenseite auf Spanisch", "Página en castellano"],
+ "g.b2":["Spendenseite auf Katalanisch", "Página en catalán"],
+ "g.rh":["Das brauchst du", "Ten esto a mano"],
+ "g.r1":["Deine NIF (die Nummer auf dem DNI) oder deine NIE", "Tu NIF (el número del DNI) o tu NIE"],
+ "g.r2":["Deine Telefonnummer und E-Mail-Adresse", "Tu teléfono y tu correo electrónico"],
+ "g.r3":["Eine Bankkarte oder dein PayPal-Konto", "Una tarjeta bancaria o tu cuenta de PayPal"],
+ "g.sh":["Fünf Schritte", "Cinco pasos"],
+ "g.s1h":["Seite öffnen", "Abre la página"],
+ "g.s1":["Scanne den QR-Code oder nutze den Button oben. Tippe auf der Seite „FEM 42 Zurich Marató Barcelona“ auf den roten Button <b>Colabora</b> (Katalanisch: <b>Col·labora</b>) unter dem Spendenstand. Der gelbe im Menü führt zur allgemeinen Seite der FEM, nicht zu diesem Lauf.", "Escanea el código QR o usa el botón de arriba. En la página «FEM 42 Zurich Marató Barcelona», pulsa el botón rojo <b>Colabora</b> (en catalán, <b>Col·labora</b>), debajo de lo recaudado. El amarillo del menú lleva a la página general de la FEM, no a esta carrera."],
+ "g.s2h":["Betrag wählen", "Elige la cantidad"],
+ "g.s2":["Wähle 30 €, 50 € oder 100 €, oder <b>Una altra quantitat</b> für jeden anderen Betrag. 50 € sind ein Kilometer, 5 € sind 100 Meter. Tippe dann auf <b>Donar</b>.", "Elige 30 €, 50 € o 100 €, o <b>Una altra quantitat</b> para cualquier otro importe. 50 € son un kilómetro, 5 € son 100 metros. Después pulsa <b>Donar</b>."],
+ "g.s3h":["Betrag prüfen", "Revisa el importe"],
+ "g.s3":["Unter <b>Tu donación</b> steht dein Betrag. Beim Öffnen der Seite können im Warenkorb schon 20 € liegen. Das ist nur eine Voreinstellung: Es zählt der Betrag, den du hier siehst.", "En <b>Tu donación</b> aparece tu importe. Al abrir la página, la cesta puede mostrar 20 €. Es solo un valor predeterminado: cuenta el importe que ves aquí."],
+ "g.s4h":["Daten eintragen", "Rellena tus datos"],
+ "g.s4":["Alle Felder mit * sind Pflicht. Die Tabelle auf dieser Seite zeigt, was wohin gehört.", "Todos los campos con * son obligatorios. En la tabla de esta página ves qué poner en cada uno."],
+ "g.s5h":["Bezahlen", "Paga"],
+ "g.s5":["Wähle <b>Tarjeta bancaria</b> (Karte) oder <b>PayPal</b>, akzeptiere rechtliche Hinweise und Datenschutz und tippe auf <b>Finalizar</b>.", "Elige <b>Tarjeta bancaria</b> o <b>PayPal</b>, acepta el aviso legal y la política de privacidad y pulsa <b>Finalizar</b>."],
+ "g.th":["Was das Formular abfragt", "Qué pide el formulario"],
+ "g.c1":["Feld auf der Seite", "Campo"],
+ "g.c2":["Was du einträgst", "Qué poner"],
+ "g.f1":["Dein Vorname und Nachname", "Tu nombre y tus apellidos"],
+ "g.f2":["„Personal“ für Privatpersonen, „Empresa“ für Firmen", "«Personal» si donas a título particular, «Empresa» si dona una empresa"],
+ "g.f3":["DNI: 8 Ziffern und ein Buchstabe. NIE: ein Buchstabe, 7 Ziffern und ein Buchstabe", "DNI: 8 cifras y una letra. NIE: una letra, 7 cifras y una letra"],
+ "g.f4":["„España“ ist schon ausgewählt", "«España» ya está seleccionado"],
+ "g.f5":["Deine Provinz. Girona steht als „Gerona“ in der Liste, Lleida als „Lérida“", "Tu provincia. Girona aparece como «Gerona» y Lleida como «Lérida»"],
+ "g.f6":["Deine Telefonnummer", "Tu número de teléfono"],
+ "g.f7":["Deine E-Mail-Adresse", "Tu dirección de correo"],
+ "g.xh":["Steuervorteil in Spanien", "Desgravación en España"],
+ "g.x":["Laut FEM können Privatpersonen 80 % der ersten 250 € absetzen, die sie pro Jahr spenden, und 40 % von allem darüber. Das ist eine allgemeine Information, keine Steuerberatung. Fragen zur Spendenbescheinigung beantwortet die FEM.", "Según la FEM, los particulares pueden desgravar el 80 % de los primeros 250 € que donan al año y el 40 % de lo que pase de ahí. Es información general, no asesoramiento fiscal. Para el certificado de donación, consulta a la FEM."],
+ "g.nh":["Keine NIF oder NIE?", "¿No tienes NIF ni NIE?"],
+ "g.n":["Das Formular fragt diese Nummer auch ab, wenn du ein anderes Land wie Deutschland auswählst. Ich kläre mit der FEM, wie du aus dem Ausland spenden kannst, und aktualisiere dann diese Seite. Bitte trage keine erfundene Nummer ein. Bis dahin hilft es auch, die Seite zu teilen.", "El formulario pide este número aunque elijas otro país, como Alemania. Estoy aclarando con la FEM cómo donar desde el extranjero y actualizaré esta página. Por favor, no pongas un número inventado. Mientras tanto, compartir la página también ayuda."],
+ "g.qh":["Brauchst du Hilfe?", "¿Necesitas ayuda?"],
+ "g.q":["Die FEM hilft dir auf Spanisch und Katalanisch:", "La FEM te ayuda en castellano y catalán:"],
+ "dm.qr":["Lieber am Handy? Scanne den Code und spende dort.", "¿Prefieres el móvil? Escanea el código y dona desde allí."],
+ "dm.nif":["Keine NIF oder NIE, zum Beispiel weil du in Deutschland lebst? Das kläre ich gerade mit der FEM.", "¿No tienes NIF ni NIE, por ejemplo porque vives en Alemania? Lo estoy aclarando con la FEM."],
+ "qr.s":["Scannen und spenden", "Escanea y dona"],
  "dm.back":["Zurück zur Seite","Volver a la página"],
  "dm.soon":["Die Spendenseite mit der FEM öffnet im Januar. Bis dahin hilft es genauso, diese Seite zu teilen.","La página de donaciones con la FEM abre en enero. Hasta entonces, compartir esta página ayuda igual."],
  "dm.or":["Oder weitergeben:","O compártela:"],
@@ -383,7 +424,7 @@ const SYMPTOMS = [
 ];
 const POSTS = [
  {id:'why-i-run', facet:'purpose', min:4, feat:true,
-  upd:['18 Dec 2026','18. Dez. 2026','18 dic. 2026'],
+  upd:['23 Dec 2026','23. Dez. 2026','23 dic. 2026'],
   date:['14 Dec 2026','14. Dez. 2026','14 dic. 2026'],
   title:['Why I am running 42.195 km for MS research','Warum ich 42,195 km für die MS-Forschung laufe','Por qué corro 42,195 km por la investigación de la EM'],
   teaser:['The first post: what this project is, why it matters to me, my partnership with the FEM and what comes next.','Der erste Beitrag: worum es in diesem Projekt geht, warum es mir wichtig ist, die Partnerschaft mit der FEM und wie es weitergeht.','La primera entrada: de qué va este proyecto, por qué me importa, la colaboración con la FEM y lo que viene.'],
@@ -402,7 +443,7 @@ const POSTS = [
     ['h',"Out of the comfort zone"],
     ['p',"For two years I have used races as my personal strategic goals. Comfort is where growth quietly stops, so when something starts feeling easy, I look for the next step. Right now that step is 42.195 km."],
     ['h',"What happens next"],
-    ['p',"On 20 December I run my first race for MS: the 10K at “Mou-te per l'esclerosi múltiple”, the FEM's own charity run at the Circuit de Barcelona-Catalunya. It's week 3 of my training and the official start of the campaign. In January the donation page goes live, with a link and QR code here and on my race shirt."],
+    ['p',"On 20 December I run my first race for MS: the 10K at “Mou-te per l'esclerosi múltiple”, the FEM's own charity run at the Circuit de Barcelona-Catalunya. It's week 3 of my training and the official start of the campaign. The donation page is now live, with a link and QR code on this website and later on my race shirt."],
     ['p',"Until then, the best way to help is to share this page with someone who might want to join in. Thank you for following along."]],
    [['p',"In drei Monaten stehe ich an der Startlinie des Zurich Marató Barcelona. 42,195 Kilometer, mein erster Marathon mit einem Purpose, der größer ist als meine Zielzeit."],
     ['h',"Warum MS"],
@@ -418,7 +459,7 @@ const POSTS = [
     ['h',"Raus aus der Komfortzone"],
     ['p',"Seit zwei Jahren nutze ich Läufe als meine persönlichen strategischen Ziele. In der Komfortzone hört Wachstum leise auf. Wenn sich also etwas leicht anfühlt, suche ich den nächsten Schritt. Gerade ist dieser Schritt 42,195 km lang."],
     ['h',"Wie es weitergeht"],
-    ['p',"Am 20. Dezember laufe ich mein erstes Rennen für MS: die 10 km beim „Mou-te per l'esclerosi múltiple“, dem Spendenlauf der FEM auf dem Circuit de Barcelona-Catalunya. Es ist meine dritte Trainingswoche und der offizielle Start der Kampagne. Im Januar geht die Spendenseite online, mit Link und QR-Code hier und auf meinem Trikot."],
+    ['p',"Am 20. Dezember laufe ich mein erstes Rennen für MS: die 10 km beim „Mou-te per l'esclerosi múltiple“, dem Spendenlauf der FEM auf dem Circuit de Barcelona-Catalunya. Es ist meine dritte Trainingswoche und der offizielle Start der Kampagne. Die Spendenseite ist jetzt online, mit Link und QR-Code auf dieser Website und später auf meinem Trikot."],
     ['p',"Bis dahin hilft es am meisten, diese Seite mit jemandem zu teilen, der vielleicht mitmachen möchte. Danke, dass ihr dabei seid."]],
    [['p',"Dentro de tres meses estaré en la salida de la Zurich Marató Barcelona. 42,195 kilómetros, mi primera maratón con un propósito más grande que mi tiempo final."],
     ['h',"Por qué la EM"],
@@ -434,7 +475,7 @@ const POSTS = [
     ['h',"Fuera de la zona de confort"],
     ['p',"Desde hace dos años uso las carreras como mis metas estratégicas personales. En la comodidad, el crecimiento se detiene sin hacer ruido; así que, cuando algo empieza a resultar fácil, busco el siguiente paso. Ahora mismo, ese paso mide 42,195 km."],
     ['h',"Lo que viene"],
-    ['p',"El 20 de diciembre corro mi primera carrera por la EM: los 10 km de «Mou-te per l'esclerosi múltiple», la carrera solidaria de la FEM en el Circuit de Barcelona-Catalunya. Es mi tercera semana de entrenamiento y el inicio oficial de la campaña. En enero se abre la página de donaciones, con enlace y código QR aquí y en mi camiseta."],
+    ['p',"El 20 de diciembre corro mi primera carrera por la EM: los 10 km de «Mou-te per l'esclerosi múltiple», la carrera solidaria de la FEM en el Circuit de Barcelona-Catalunya. Es mi tercera semana de entrenamiento y el inicio oficial de la campaña. La página de donaciones ya está abierta, con enlace y código QR en esta web y más adelante en mi camiseta."],
     ['p',"Hasta entonces, la mejor forma de ayudar es compartir esta página con alguien que quiera sumarse. Gracias por acompañarme."]]
   ]},
  {id:'kick-off-10k', facet:'training', min:4,
@@ -463,7 +504,7 @@ const POSTS = [
     ["p", "What I take away from the day is the solidarity. MS often isn't talked about enough. On Sunday, for a few hours, it was what brought 3,000 people together. That gives me hope."],
     ["a", "More about Mou-te on the FEM website →", "https://www.fem.es/campanya/mou-te/"],
     ["h", "42.195 kilometres to go"],
-    ["p", "For me, the road now leads to 14 March and the Zurich Marató Barcelona. In January my donation page with the FEM goes live. My goal: €50 for every kilometre. I'm happy about everyone who joins me on the way there."],
+    ["p", "For me, the road now leads to 14 March and the Zurich Marató Barcelona. My donation page with the FEM is now live. My goal: €50 for every kilometre. I'm happy about everyone who joins me on the way there."],
     ["p", "And if you're near Barcelona next December, come along to Mou-te! Run, walk or dance, it really doesn't matter."],
     ["p", "Until then, I wish you a merry Christmas. And don't forget: mou-te. Move!"]],
    [["p", "Wo sonst Formel-1-Autos starten, standen am Sonntag rund 3.000 Menschen, die meisten in roten T-Shirts und viele mit Weihnachtsmütze. Und mittendrin wir: meine Partnerin mit 5 Kilometern vor sich, ich mit 10."],
@@ -487,7 +528,7 @@ const POSTS = [
     ["p", "Ich nehme von diesem Tag vor allem die Solidarität mit. Über MS wird oft zu wenig gesprochen. Am Sonntag war sie für ein paar Stunden das, was 3.000 Menschen zusammengebracht hat. Das macht Mut."],
     ["a", "Mehr über den Mou-te bei der FEM →", "https://www.fem.es/campanya/mou-te/"],
     ["h", "Noch 42,195 Kilometer"],
-    ["p", "Für mich geht es jetzt weiter Richtung 14. März, zum Zurich Marató Barcelona. Im Januar geht meine Spendenseite mit der FEM online. Mein Ziel: 50 € für jeden Kilometer. Ich freue mich über alle, die mich auf dem Weg dorthin begleiten."],
+    ["p", "Für mich geht es jetzt weiter Richtung 14. März, zum Zurich Marató Barcelona. Meine Spendenseite mit der FEM ist jetzt online. Mein Ziel: 50 € für jeden Kilometer. Ich freue mich über alle, die mich auf dem Weg dorthin begleiten."],
     ["p", "Und falls ihr nächstes Jahr im Dezember in der Nähe von Barcelona seid: Kommt mit zum Mou-te! Ob ihr lauft, geht oder tanzt, ist ganz egal."],
     ["p", "Bis dahin wünsche ich euch schöne Weihnachten. Und nicht vergessen: Mou-te. Beweg dich!"]],
    [["p", "Donde normalmente salen los coches de Fórmula 1, el domingo había unas 3.000 personas, la mayoría con camiseta roja y muchas con gorro de Papá Noel. Y allí en medio, nosotros: mi pareja con 5 kilómetros por delante y yo con 10."],
@@ -511,7 +552,7 @@ const POSTS = [
     ["p", "De ese día me llevo sobre todo la solidaridad. De la EM se habla muchas veces demasiado poco. El domingo, durante unas horas, fue lo que unió a 3.000 personas. Eso da esperanza."],
     ["a", "Más sobre el Mou-te en la web de la FEM →", "https://www.fem.es/campanya/mou-te/"],
     ["h", "Quedan 42,195 kilómetros"],
-    ["p", "Ahora mi camino sigue hacia el 14 de marzo, hacia la Zurich Marató Barcelona. En enero se abre mi página de donaciones con la FEM. Mi objetivo: 50 € por cada kilómetro. Me alegra cada persona que me acompañe hasta allí."],
+    ["p", "Ahora mi camino sigue hacia el 14 de marzo, hacia la Zurich Marató Barcelona. Mi página de donaciones con la FEM ya está abierta. Mi objetivo: 50 € por cada kilómetro. Me alegra cada persona que me acompañe hasta allí."],
     ["p", "Y si el próximo diciembre estáis cerca de Barcelona, ¡venid al Mou-te! Corriendo, caminando o bailando, da igual."],
     ["p", "Hasta entonces, os deseo una feliz Navidad. Y no lo olvidéis: mou-te. ¡Muévete!"]]
   ]},
@@ -786,6 +827,8 @@ function render(){
     return okUrl(a.url) ? `<a class="art-row" href="${esc(a.url)}" target="_blank" rel="noopener">${inner}</a>` : `<div class="art-row">${inner}</div>`;
   }).join('');
   $$('.share-btn').forEach(b => b.textContent = t('shareL'));
+  if (live) $$('.fem-link').forEach(x => { x.href = CONFIG.donateUrl; });
+  if (okUrl(CONFIG.donateUrlCa)) $$('.fem-link-ca').forEach(x => { x.href = CONFIG.donateUrlCa; });
   renderDon();
   $('#legal-body').innerHTML = legalHtml();
   paint(); renderBlog();
@@ -814,7 +857,7 @@ function renderDon(){
   if (live) g.href = CONFIG.donateUrl;
   g.textContent = t('toFem');
   g.hidden = !live; $('#don-sh').hidden = live; $('#don-sh2').hidden = !live;
-  $('#don-soon').hidden = live;
+  $('#don-soon').hidden = live; $('#don-qr').hidden = !live;
   $('#don-wa').href = 'https://wa.me/?text=' + encodeURIComponent(t('shareTxt') + ' ' + SITE);
 }
 function openDon(){
@@ -825,6 +868,7 @@ function openDon(){
 const closeDon = () => { if (typeof dlg.close === 'function') dlg.close(); else dlg.removeAttribute('open'); };
 $('#don-x').addEventListener('click', closeDon);
 $('#don-back').addEventListener('click', closeDon);
+$('#don-guide').addEventListener('click', closeDon);
 dlg.addEventListener('click', e => { if (e.target === dlg) closeDon(); });
 $('#don-go').addEventListener('click', e => { if (!okUrl(CONFIG.donateUrl)) { e.preventDefault(); return; } setTimeout(closeDon, 150); });
 document.addEventListener('click', e => {
@@ -841,7 +885,7 @@ async function share(b){
 document.addEventListener('click', e => { const b = e.target.closest('.share-btn'); if (b) share(b); });
 
 // routing
-const VIEWS = ['home', 'blog', 'ms', 'fem', 'ai', 'about', 'legal'];
+const VIEWS = ['home', 'blog', 'ms', 'fem', 'ai', 'about', 'how-to-donate', 'legal'];
 let last = null;
 function show(v){
   $$('main').forEach(m => m.hidden = m.dataset.view !== v);

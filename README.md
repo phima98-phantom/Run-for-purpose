@@ -13,4 +13,4 @@ Statische Website zu Philips Spendenlauf für die MS-Forschung beim Zurich Marat
 Hosting: Cloudflare Workers mit Static Assets (`wrangler.jsonc`), kein Build-Schritt. `staging` = Vorschau, `main` = live. Nicht öffentliche Dateien stehen in `.assetsignore`.
 
 
-Spendenlink: Sobald die Seite der FEM live ist, in `app.js` `CONFIG.donateUrl` setzen. Alle Spenden-Buttons öffnen ein Pop-up, das die Weiterleitung zur FEM erklärt; ohne Link zeigt es „öffnet im Januar“ und bietet Teilen an.
+Spendenlink: steht in `app.js` (`CONFIG.donateUrl`, Katalanisch: `CONFIG.donateUrlCa`). `donate-qr.svg` enthält dieselbe Adresse: Ändert sich der Link, muss der QR-Code neu erzeugt werden. Anleitung zum Spenden: `#how-to-donate`.
